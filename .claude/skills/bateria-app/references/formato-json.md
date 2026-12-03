@@ -158,3 +158,12 @@ As músicas que a igreja toca, iguais para todos que usam o app (cada pessoa ain
 - `link`: só `https://`, para página oficial ou que o usuário mandou. Nada de partitura, cifra ou letra de terceiros no repositório.
 - O validador recusa id repetido, BPM fora da faixa, exercício que não existe, link sem https e campo desconhecido.
 
+
+## 10. plano.json (Meu treino)
+
+O treino de um Play só, no topo do início:
+```json
+{"nome":"Meu treino","treinos":[{"id":"A","nome":"Simples e duplos","blocos":[{"nome":"Ostinato","min":4,"ids":["ro1-1","ro2-1","ro3-1","ro4-1"]}]}]}
+```
+- Os treinos se revezam na ordem da lista. `ids` é a ordem de progressão do bloco: o app toca o primeiro que ainda não está dominado.
+- `min` de 1 a 60. Os ids precisam existir e não podem ser da área separada (Alunos). O validador confere.

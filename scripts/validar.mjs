@@ -167,6 +167,32 @@ export function validar() {
     }
   }
 
+  // Meu treino (opcional): treinos A, B, C… com blocos de minutos; cada bloco tem a lista de exercícios em ordem de progressão
+  if (fs.existsSync(path.join(raiz, 'conteudo/plano.json'))) {
+    const pl = lerJson('conteudo/plano.json', null);
+    const PL = m => erros.push(`plano.json: ${m}`);
+    if (!pl || !Array.isArray(pl.treinos) || !pl.treinos.length) PL('precisa de "treinos" com pelo menos um treino');
+    else {
+      const idsT = new Set();
+      pl.treinos.forEach((t, i) => {
+        const P = `treino ${(t && t.id) || '#' + (i + 1)}`;
+        if (!t || !t.id || /\s/.test(t.id)) { PL(`${P}: "id" vazio ou com espaço`); return; }
+        if (idsT.has(t.id)) PL(`${P}: id repetido`); idsT.add(t.id);
+        if (!t.nome) PL(`${P}: falta "nome"`);
+        if (!Array.isArray(t.blocos) || !t.blocos.length) { PL(`${P}: precisa de "blocos"`); return; }
+        t.blocos.forEach((b, j) => {
+          const Q = `${P}, bloco ${j + 1}`;
+          if (!(Number.isInteger(b.min) && b.min >= 1 && b.min <= 60)) PL(`${Q}: "min" precisa ser inteiro de 1 a 60`);
+          if (!Array.isArray(b.ids) || !b.ids.length) PL(`${Q}: precisa de "ids"`);
+          else for (const id of b.ids) {
+            if (!idsExercicio.has(id)) PL(`${Q}: o exercício "${id}" não existe`);
+            else if (idsSeparados.has(id)) PL(`${Q}: "${id}" é de um aluno (área separada)`);
+          }
+        });
+      });
+    }
+  }
+
   // Trilha de estudo: etapas com os exercícios na ordem de estudo (cada exercício entra uma vez só)
   const avisos = [];
   let nEtapas = 0;

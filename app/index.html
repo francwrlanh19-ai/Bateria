@@ -782,6 +782,19 @@ body.foco .partitura{gap:10px}
 .hub .btn-linha:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
 
 /* semana e continuar */
+.meu-treino{background:var(--painel);color:var(--painel-txt);border-radius:26px;padding:16px 16px 18px;display:grid;gap:12px;margin-bottom:6px;min-width:0}
+.mt-cab{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.mt-cab .mini-rot{color:inherit;opacity:.75;font-size:13px;font-weight:600;letter-spacing:.02em}
+.mt-cab h2{font-family:var(--f-display);font-size:24px;line-height:1.15;margin-top:2px}
+.mt-cab p{font-size:14px;opacity:.8;margin-top:2px}
+.mt-letra{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:22px;background:color-mix(in srgb,var(--painel-txt) 14%,transparent)}
+.mt-play{appearance:none;border:0;width:100%;min-height:64px;border-radius:20px;background:var(--pad);color:var(--pad-txt);font-family:var(--f-display);font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 6px 0 var(--pad-borda);transition:transform .06s ease-out,box-shadow .06s ease-out}
+.mt-play svg{width:30px;height:30px}
+.mt-play:active{transform:translateY(5px);box-shadow:0 1px 0 var(--pad-borda)}
+.mt-lista{font-size:14px}
+.mt-lista summary{cursor:pointer;opacity:.85;min-height:32px;display:flex;align-items:center}
+.mt-lista ol{margin:6px 0 0;padding-left:22px;display:grid;gap:4px}
+.mt-lista li small{opacity:.7}
 .continuar-fino{appearance:none;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:20px;padding:10px 16px 10px 10px;background:var(--painel);color:var(--painel-txt);box-shadow:0 5px 0 color-mix(in srgb,var(--painel) 70%,#000);margin-bottom:5px;transition:transform .06s ease-out,box-shadow .06s ease-out}
 .continuar-fino:active{transform:translateY(4px);box-shadow:0 1px 0 color-mix(in srgb,var(--painel) 70%,#000)}
 .cf-play{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--pad);color:var(--pad-txt)}
@@ -1799,7 +1812,7 @@ function agendaPasso(){
   /* a contagem dura um compasso da fórmula, mesmo quando o exercício tem 2 compassos */
   if(eng.passo>=(eng.tipo==='contagem'?porComp:n)){
     eng.passo=0;fimCompasso();
-    if(eng.fim)fila.push({t:eng.t,fim:true,fimRotina:!!eng.fimRotina,sessao:eng.rotina?{tipo:eng.rotina.tipo,nome:eng.rotina.nome,n:eng.rotina.itens.length,min:minDe(eng.rotina.itens)}:null,bpm:eng.bpm,lista:eng.lista,ex:eng.ex});
+    if(eng.fim)fila.push({t:eng.t,fim:true,fimRotina:!!eng.fimRotina,sessao:eng.rotina?{tipo:eng.rotina.tipo,plano:eng.rotina.plano,nome:eng.rotina.nome,n:eng.rotina.itens.length,min:minDe(eng.rotina.itens)}:null,bpm:eng.bpm,lista:eng.lista,ex:eng.ex});
   }
 }
 function inicioCompasso(){
@@ -1892,7 +1905,8 @@ function aplica(ev){
     const ex=exDe(ev.lista,ev.ex);parar();
     const av=$('#aviso'),ss=ev.sessao;
     if(ev.fimRotina&&ss&&ss.tipo==='hoje')concluiHoje();
-    av.textContent=ev.fimRotina&&ss?`${ss.tipo==='hoje'?'Treino de hoje concluído':ss.tipo==='musica'?`"${ss.nome}" treinada no andamento da música`:`Rotina "${ss.nome}" concluída`}: ${ss.n} ${ss.n===1?'exercício':'exercícios'}, ${ss.min} minutos.`:cfg.lista?`Meta concluída: a folha inteira a ${ev.bpm} BPM.`:`Meta concluída: ${ex.nome} a ${ev.bpm} BPM.`;av.hidden=false;
+    if(ev.fimRotina&&ss&&ss.tipo==='plano')concluiPlano(ss.plano);
+    av.textContent=ev.fimRotina&&ss?`${ss.tipo==='hoje'?'Treino de hoje concluído':ss.tipo==='plano'?`${ss.nome} concluído`:ss.tipo==='musica'?`"${ss.nome}" treinada no andamento da música`:`Rotina "${ss.nome}" concluída`}: ${ss.n} ${ss.n===1?'exercício':'exercícios'}, ${ss.min} minutos.`:cfg.lista?`Meta concluída: a folha inteira a ${ev.bpm} BPM.`:`Meta concluída: ${ex.nome} a ${ev.bpm} BPM.`;av.hidden=false;
     return;
   }
   if(ev.releitura){renderPartitura();return;}
@@ -1922,7 +1936,7 @@ function aplica(ev){
       const vir=!!lista(ev.lista).virada;
       $('#estado').textContent=cfg.ouvir?(ev.ouvindo?'Ouça':'Sua vez'):(vir?'Virada':'Tocando');
       if(ev.calado)$('#estado').textContent='Sem clique';
-      $('#rep').textContent=ev.rt?`${ev.rt.tipo==='hoje'?'Treino':ev.rt.tipo==='musica'?'Música':'Rotina'} ${ev.rt.i+1} de ${ev.rt.n}, faltam ${Math.floor(ev.rt.resta/60)}:${String(Math.floor(ev.rt.resta%60)).padStart(2,'0')}`:`Repetição ${r} de ${cfg.reps}`;
+      $('#rep').textContent=ev.rt?`${ev.rt.tipo==='hoje'||ev.rt.tipo==='plano'?'Treino':ev.rt.tipo==='musica'?'Música':'Rotina'} ${ev.rt.i+1} de ${ev.rt.n}, faltam ${Math.floor(ev.rt.resta/60)}:${String(Math.floor(ev.rt.resta%60)).padStart(2,'0')}`:`Repetição ${r} de ${cfg.reps}`;
     }
   }
   if(ev.inicioComp&&ev.passo!==0&&ev.tipo==='toca'&&cfg.gap){
@@ -2970,12 +2984,13 @@ function renderHub(){
   acs.append(b1,b2);cp.append(info,acs);
   const li=linhaInstalar();if(li)cel.append(li);
   cel.append(cp,linhaVersao());
-  const cont=barraContinuar(),ferr=blocoFerramentas(),hoje=cartaoHoje(),sem=cartaoSemana();
+  const mt=cartaoMeuTreino(),cont=barraContinuar(),ferr=blocoFerramentas(),hoje=cartaoHoje(),sem=cartaoSemana();
   if(largo){
     const princ=el('div','hub-col hub-princ'),lado=el('div','hub-col hub-lado');
-    princ.append(cont,...secs);lado.append(ferr,hoje,sem,cel);grade.append(princ,lado);
+    princ.append(...(mt?[mt]:[]),cont,...secs);lado.append(ferr,hoje,sem,cel);grade.append(princ,lado);
   }else{
     let k=0;while(k<secs.length&&secs[k].classList.contains('area-principal'))k++;
+    if(mt)grade.append(mt);
     grade.append(cont,...secs.slice(0,k),ferr,...secs.slice(k),hoje,sem,cel);
   }
   h.append(grade);
@@ -4228,6 +4243,43 @@ function textoVagas(){
 function saudacao(){const h=new Date().getHours();return h>=5&&h<12?'Bom dia':h>=12&&h<18?'Boa tarde':'Boa noite';}
 function concluiHoje(){const p=planoDeHoje();p.feito=true;LS.set('hoje',p);const d=diaDoDiario();d.treinos=(d.treinos||0)+1;LS.set('diario',diario);}
 function novoPlanoHoje(){planoHoje=null;LS.set('hoje',null);}
+
+/* ---------- Meu treino: um Play que toca o treino do dia (A, B, C… de conteudo/plano.json) ----------
+   Os treinos se revezam: passa para o próximo só depois de terminar um (guardado em "plano": {ult, dia}).
+   Em cada bloco toca o primeiro exercício ainda não dominado (novo ou treinando), depois um para revisar, senão o último. */
+const PLANO=CONTEUDO.plano&&Array.isArray(CONTEUDO.plano.treinos)?CONTEUDO.plano:null;
+function treinoDoDia(){
+  if(!PLANO||!PLANO.treinos.length)return null;
+  const T=PLANO.treinos,st=LS.get('plano',{})||{},iu=T.findIndex(t=>t.id===st.ult);
+  if(iu>=0&&st.dia===diaHoje())return {t:T[iu],feito:true};
+  return {t:T[(iu+1)%T.length],feito:false};
+}
+function itensDoTreino(t){
+  return t.blocos.map(b=>{
+    const cs=b.ids.map(id=>({id,p:ondeEsta(id)})).filter(x=>x.p).map(x=>{const l=lista(x.p.lista),ex=l.exercicios[x.p.ex];return {id:x.id,p:x.p,l,ex,est:estadoDe(ex,l).est};});
+    if(!cs.length)return null;
+    const c=cs.find(x=>x.est==='novo'||x.est==='treinando')||cs.find(x=>x.est==='revisar')||cs[cs.length-1];
+    const f=faixaHoje(c.ex,c.l);
+    return {id:c.id,lista:c.p.lista,ex:c.p.ex,min:b.min,ini:f.ini,fim:f.fim,bloco:b.nome||''};
+  }).filter(Boolean);
+}
+function concluiPlano(id){if(!id)return;LS.set('plano',{ult:id,dia:diaHoje()});const d=diaDoDiario();d.treinos=(d.treinos||0)+1;LS.set('diario',diario);}
+function cartaoMeuTreino(){
+  const td=treinoDoDia();if(!td)return null;
+  const t=td.t,itens=itensDoTreino(t);if(!itens.length)return null;
+  const total=minDe(itens),nome=`Treino ${t.id}: ${t.nome}`;
+  const sec=el('section','meu-treino');sec.setAttribute('aria-labelledby','mtTit');
+  sec.innerHTML=`<div class="mt-cab"><div><span class="mini-rot">${esc(PLANO.nome||'Meu treino')}</span><h2 id="mtTit">${esc(nome)}</h2><p>${td.feito?'Feito hoje. Amanhã vem o próximo; se quiser, dá para repetir.':`${itens.length} ${itens.length===1?'exercício':'exercícios'}, ${total} minutos`}</p></div><span class="mt-letra" aria-hidden="true">${esc(t.id)}</span></div>`;
+  const go=el('button','mt-play');go.type='button';
+  go.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>${td.feito?'Treinar de novo':'Começar'}`;
+  go.setAttribute('aria-label',`${td.feito?'Treinar de novo':'Começar'} o ${nome}, ${total} minutos`);
+  go.addEventListener('click',()=>comecaSessao(itensDoTreino(t),{tipo:'plano',plano:t.id,nome}));
+  sec.append(go);
+  const det=el('details','mt-lista');
+  det.innerHTML=`<summary>Ver os exercícios de hoje</summary><ol>${itens.map(it=>{const l=lista(it.lista),ex=l.exercicios[it.ex];return `<li><b>${esc(it.bloco)}, ${it.min} min:</b> ${esc(ex.nome)} <small>(${esc(l.titulo)}, ${it.ini<it.fim?`${it.ini} a ${it.fim}`:it.fim} BPM)</small></li>`;}).join('')}</ol>`;
+  sec.append(det);
+  return sec;
+}
 
 /* ---------- Semana: últimos 7 dias, dias seguidos e meta diária ---------- */
 const METAS=[10,15,20,30,45,60];

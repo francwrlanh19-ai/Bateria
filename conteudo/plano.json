@@ -1,0 +1,36 @@
+{
+  "nome": "Meu treino",
+  "descricao": "Rudimentos nas mãos, com ostinato nos pés, aplicados em viradas, um sistema e uma levada. O app reveza os treinos A, B e C e só passa para o próximo quando você termina. Em cada bloco, quando um exercício chega na meta, o app passa para o seguinte.",
+  "treinos": [
+    {"id": "A", "nome": "Simples e duplos", "blocos": [
+      {"nome": "Mãos", "min": 3, "ids": ["mc-1"]},
+      {"nome": "Mãos", "min": 3, "ids": ["mc-2"]},
+      {"nome": "Ostinato", "min": 4, "ids": ["ro1-1", "ro2-1", "ro3-1", "ro4-1"]},
+      {"nome": "Ostinato", "min": 4, "ids": ["ro1-2", "ro2-2", "ro3-2", "ro4-2"]},
+      {"nome": "Virada", "min": 3, "ids": ["ra-1"]},
+      {"nome": "Virada", "min": 3, "ids": ["ra-2"]},
+      {"nome": "Sistema", "min": 6, "ids": ["lb-1", "lb-2", "lb-3", "lb-4", "lb-5", "lb-6", "lb-7"]},
+      {"nome": "Levada", "min": 4, "ids": ["rl-1"]}
+    ]},
+    {"id": "B", "nome": "Paradiddles", "blocos": [
+      {"nome": "Mãos", "min": 3, "ids": ["rb-1", "rb-2"]},
+      {"nome": "Mãos", "min": 3, "ids": ["rb-3"]},
+      {"nome": "Ostinato", "min": 8, "ids": ["ro1-3", "ro2-3", "ro3-3", "ro4-3"]},
+      {"nome": "Virada", "min": 4, "ids": ["ra-3"]},
+      {"nome": "Sistema", "min": 6, "ids": ["lc-1", "lc-2", "lc-3", "lc-4", "lce-1", "lce-2", "lce-3"]},
+      {"nome": "Levada", "min": 3, "ids": ["pd-1", "pd-2", "pd-3", "pd-4", "pd-5"]},
+      {"nome": "Levada", "min": 3, "ids": ["rl-3"]}
+    ]},
+    {"id": "C", "nome": "Flams e rulos", "blocos": [
+      {"nome": "Mãos", "min": 2, "ids": ["rb-4", "rb-5"]},
+      {"nome": "Mãos", "min": 2, "ids": ["rb-6"]},
+      {"nome": "Mãos", "min": 2, "ids": ["rb-7", "rb-8"]},
+      {"nome": "Ostinato", "min": 4, "ids": ["ro1-4", "ro2-4", "ro3-4", "ro4-4"]},
+      {"nome": "Ostinato", "min": 4, "ids": ["ro1-5", "ro2-5", "ro1-6", "ro3-5", "ro2-6", "ro4-5", "ro3-6", "ro4-6"]},
+      {"nome": "Virada", "min": 3, "ids": ["ra-4"]},
+      {"nome": "Virada", "min": 3, "ids": ["ra-5", "ra-6"]},
+      {"nome": "Sistema", "min": 6, "ids": ["lp-1", "lp-2", "lp-3", "lp-4"]},
+      {"nome": "Levada", "min": 4, "ids": ["rl-2"]}
+    ]}
+  ]
+}
