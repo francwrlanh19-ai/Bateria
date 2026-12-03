@@ -1,0 +1,24 @@
+{
+  "id": "ostinato-baiao",
+  "categoria": "rudimentos",
+  "ordem": 40,
+  "nivel": 4,
+  "andamento": {
+    "inicio": 50,
+    "fim": 90,
+    "passo": 4,
+    "reps": 8
+  },
+  "maosPes": true,
+  "panMao": true,
+  "titulo": "Ostinato 4: baião",
+  "descricao": "O pé do baião: bumbo no 1, no \"a\" do 1, no 3 e no \"a\" do 3, com o chimbal no 2 e no 4. O bumbo no \"a\" é o que mais trava: comece bem devagar. Os pés repetem o mesmo desenho em todos os exercícios; só o rudimento muda. Passe para o próximo rudimento quando o anterior sair limpo na meta.",
+  "exercicios": [
+    {"id":"ro4-1","num":"1","nome":"Toques simples","compasso":[4,4],"sub":4,"mao":"DedeDedeDedeDede","trilhas":{"sn":"XxxxXxxxXxxxXxxx","bd":"x..x....x..x....","hp":"....x.......x..."}},
+    {"id":"ro4-2","num":"2","nome":"Toques duplos","compasso":[4,4],"sub":4,"mao":"DdeeDdeeDdeeDdee","trilhas":{"sn":"XxxxXxxxXxxxXxxx","bd":"x..x....x..x....","hp":"....x.......x..."}},
+    {"id":"ro4-3","num":"3","nome":"Paradiddle","compasso":[4,4],"sub":4,"mao":"DeddEdeeDeddEdee","trilhas":{"sn":"XxxxXxxxXxxxXxxx","bd":"x..x....x..x....","hp":"....x.......x..."}},
+    {"id":"ro4-4","num":"4","nome":"Flam tap","compasso":[4,4],"sub":4,"mao":["eD","d","dE","e","eD","d","dE","e","eD","d","dE","e","eD","d","dE","e"],"trilhas":{"sn":"fxfxfxfxfxfxfxfx","bd":"x..x....x..x....","hp":"....x.......x..."}},
+    {"id":"ro4-5","num":"5","nome":"Rulo de 5 toques","compasso":[4,4],"sub":8,"mao":"ddeeD...eeddE...ddeeD...eeddE...","trilhas":{"sn":"xxxxX...xxxxX...xxxxX...xxxxX...","bd":"x.....x.........x.....x.........","hp":"........x...............x......."}},
+    {"id":"ro4-6","num":"6","nome":"Rulo de 6 toques","compasso":[4,4],"sub":8,"mao":"D.eeddE.D.eeddE.D.eeddE.D.eeddE.","trilhas":{"sn":"X.xxxxX.X.xxxxX.X.xxxxX.X.xxxxX.","bd":"x.....x.........x.....x.........","hp":"........x...............x......."}}
+  ]
+}

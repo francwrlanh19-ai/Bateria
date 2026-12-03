@@ -1,0 +1,20 @@
+{
+  "id": "rudimentos-levadas",
+  "categoria": "rudimentos",
+  "ordem": 60,
+  "nivel": 3,
+  "andamento": {
+    "inicio": 55,
+    "fim": 95,
+    "passo": 5,
+    "reps": 4
+  },
+  "vozUnica": true,
+  "titulo": "Rudimentos aplicados: levadas",
+  "descricao": "O rudimento dividido entre o chimbal (direita) e a caixa (esquerda, em nota fantasma, bem baixinha). No 2 e no 4 a direita sai do chimbal e acentua a caixa. Para o paradiddle, veja também Paradiddle aplicado. A 3 é em 6/8: o metrônomo conta colcheias.",
+  "exercicios": [
+    {"id":"rl-1","num":"1","nome":"Toques simples na levada","compasso":[4,4],"sub":4,"mao":"dedeDedededeDede","trilhas":{"hh":"x.x...x.x.x...x.","sn":".g.gXg.g.g.gXg.g","bd":"x.......x.x....."}},
+    {"id":"rl-2","num":"2","nome":"Toques duplos na levada","compasso":[4,4],"sub":4,"mao":"ddeeDdeeddeeDdee","trilhas":{"hh":"xx...x..xx...x..","sn":"..ggX.gg..ggX.gg","bd":"x......xx......."}},
+    {"id":"rl-3","num":"3","nome":"Paradiddle-diddle na levada 6/8","compasso":[6,8],"sub":2,"mao":"DeddeeDeddee","trilhas":{"hh":"X.xx....xx..","sn":".g..ggXg..gg","bd":"x..........."}}
+  ]
+}

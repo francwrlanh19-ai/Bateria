@@ -1,0 +1,36 @@
+{
+  "id": "rudimentos-viradas",
+  "categoria": "rudimentos",
+  "ordem": 50,
+  "nivel": 3,
+  "andamento": {
+    "inicio": 55,
+    "fim": 100
+  },
+  "vozUnica": true,
+  "virada": true,
+  "levadas": [
+    "rk-5",
+    "rk-6",
+    "rk-7",
+    "rk-8",
+    "rk-9",
+    "rk-10",
+    "rk-11",
+    "rk-12",
+    "rk-13",
+    "rk-14",
+    "rk-15",
+    "rk-16"
+  ],
+  "titulo": "Rudimentos aplicados: viradas",
+  "descricao": "Cada rudimento vira uma virada de um compasso, tocada depois da levada (escolha uma do Rock Beats 2) e com o prato no 1 depois. A manulação é a mesma do rudimento de base: só muda o tambor de cada nota.",
+  "exercicios": [
+    {"id":"ra-1","num":"1","nome":"Simples descendo pelos tons","compasso":[4,4],"sub":4,"mao":"DedeDedeDedeDede","trilhas":{"sn":"Xxxx............","t1":"....Xxxx........","t2":"........Xxxx....","ft":"............Xxxx","bd":"x..............."}},
+    {"id":"ra-2","num":"2","nome":"Duplos descendo pelos tons","compasso":[4,4],"sub":4,"mao":"DdeeDdeeDdeeDdee","trilhas":{"sn":"Xxxx............","t1":"....Xxxx........","t2":"........Xxxx....","ft":"............Xxxx","bd":"x..............."}},
+    {"id":"ra-3","num":"3","nome":"Paradiddle: direita nos tons, esquerda na caixa","compasso":[4,4],"sub":4,"mao":"DeddEdeeDeddEdee","trilhas":{"sn":".x..X.xx.x..X.xx","t1":"X.xx............","t2":".....x..........","ft":"........X.xx.x..","bd":"x..............."}},
+    {"id":"ra-4","num":"4","nome":"Flam tap: flam na caixa, toque nos tons","compasso":[4,4],"sub":4,"mao":["eD","d","dE","e","eD","d","dE","e","eD","d","dE","e","eD","d","dE","e"],"trilhas":{"sn":"f.f.f.f.f.f.f.f.","t1":".x.x............","t2":".....x.x........","ft":".........x.x.x.x","bd":"x..............."}},
+    {"id":"ra-5","num":"5","nome":"Rulo de 5: duplos na caixa, acento nos tons","compasso":[4,4],"sub":8,"mao":"ddeeD...eeddE...ddeeD...eeddE...","trilhas":{"sn":"xxxx....xxxx....xxxx....xxxx....","t1":"....X...........................","t2":"............X...................","ft":"....................X.......X...","bd":"x..............................."}},
+    {"id":"ra-6","num":"6","nome":"Rulo de 6: acentos no surdo e no tom","compasso":[4,4],"sub":8,"mao":"D.eeddE.D.eeddE.D.eeddE.D.eeddE.","trilhas":{"sn":"..xxxx....xxxx....xxxx....xxxx..","t1":"......X.......X.......X.......X.","ft":"X.......X.......X.......X.......","bd":"x..............................."}}
+  ]
+}

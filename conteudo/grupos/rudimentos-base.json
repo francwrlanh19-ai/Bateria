@@ -1,0 +1,26 @@
+{
+  "id": "rudimentos-base",
+  "categoria": "rudimentos",
+  "ordem": 10,
+  "nivel": 2,
+  "andamento": {
+    "inicio": 60,
+    "fim": 120,
+    "passo": 4,
+    "reps": 8
+  },
+  "vozUnica": true,
+  "panMao": true,
+  "titulo": "Rudimentos de base",
+  "descricao": "Os rudimentos que mais aparecem em viradas e levadas, só nas mãos, na caixa ou no pad. Toque os acentos altos e as outras notas baixas. Nos rulos de 5 e 6 toques, os duplos (as fusas) são duas notas iguais na mesma mão. Com fone, a direita soa do lado direito e a esquerda do esquerdo.",
+  "exercicios": [
+    {"id":"rb-1","num":"1","nome":"Paradiddle","compasso":[4,4],"sub":4,"mao":"DeddEdeeDeddEdee","trilhas":{"sn":"XxxxXxxxXxxxXxxx"}},
+    {"id":"rb-2","num":"2","nome":"Paradiddle duplo","compasso":[4,4],"sub":3,"mao":"DededdEdedee","trilhas":{"sn":"XxxxxxXxxxxx"}},
+    {"id":"rb-3","num":"3","nome":"Paradiddle-diddle","compasso":[4,4],"sub":3,"mao":"DeddeeDeddee","trilhas":{"sn":"XxxxxxXxxxxx"}},
+    {"id":"rb-4","num":"4","nome":"Flam alternado","compasso":[4,4],"sub":2,"mao":["eD","dE","eD","dE","eD","dE","eD","dE"],"trilhas":{"sn":"ffffffff"}},
+    {"id":"rb-5","num":"5","nome":"Flam tap","compasso":[4,4],"sub":4,"mao":["eD","d","dE","e","eD","d","dE","e","eD","d","dE","e","eD","d","dE","e"],"trilhas":{"sn":"fxfxfxfxfxfxfxfx"}},
+    {"id":"rb-6","num":"6","nome":"Flam accent","compasso":[4,4],"sub":3,"mao":["eD","e","d","dE","d","e","eD","e","d","dE","d","e"],"trilhas":{"sn":"fxxfxxfxxfxx"}},
+    {"id":"rb-7","num":"7","nome":"Rulo de 5 toques","compasso":[4,4],"sub":8,"mao":"ddeeD...eeddE...ddeeD...eeddE...","trilhas":{"sn":"xxxxX...xxxxX...xxxxX...xxxxX..."}},
+    {"id":"rb-8","num":"8","nome":"Rulo de 6 toques","compasso":[4,4],"sub":8,"mao":"D.eeddE.D.eeddE.D.eeddE.D.eeddE.","trilhas":{"sn":"X.xxxxX.X.xxxxX.X.xxxxX.X.xxxxX."}}
+  ]
+}

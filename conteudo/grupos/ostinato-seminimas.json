@@ -1,0 +1,24 @@
+{
+  "id": "ostinato-seminimas",
+  "categoria": "rudimentos",
+  "ordem": 10,
+  "nivel": 3,
+  "andamento": {
+    "inicio": 50,
+    "fim": 90,
+    "passo": 4,
+    "reps": 8
+  },
+  "maosPes": true,
+  "panMao": true,
+  "titulo": "Ostinato 1: bumbo nas semínimas",
+  "descricao": "O bumbo marca os quatro tempos o tempo todo. É o primeiro passo: as mãos tocam o rudimento e o pé não pode acompanhar o acento das mãos. Os pés repetem o mesmo desenho em todos os exercícios; só o rudimento muda. Passe para o próximo rudimento quando o anterior sair limpo na meta.",
+  "exercicios": [
+    {"id":"ro1-1","num":"1","nome":"Toques simples","compasso":[4,4],"sub":4,"mao":"DedeDedeDedeDede","trilhas":{"sn":"XxxxXxxxXxxxXxxx","bd":"x...x...x...x..."}},
+    {"id":"ro1-2","num":"2","nome":"Toques duplos","compasso":[4,4],"sub":4,"mao":"DdeeDdeeDdeeDdee","trilhas":{"sn":"XxxxXxxxXxxxXxxx","bd":"x...x...x...x..."}},
+    {"id":"ro1-3","num":"3","nome":"Paradiddle","compasso":[4,4],"sub":4,"mao":"DeddEdeeDeddEdee","trilhas":{"sn":"XxxxXxxxXxxxXxxx","bd":"x...x...x...x..."}},
+    {"id":"ro1-4","num":"4","nome":"Flam tap","compasso":[4,4],"sub":4,"mao":["eD","d","dE","e","eD","d","dE","e","eD","d","dE","e","eD","d","dE","e"],"trilhas":{"sn":"fxfxfxfxfxfxfxfx","bd":"x...x...x...x..."}},
+    {"id":"ro1-5","num":"5","nome":"Rulo de 5 toques","compasso":[4,4],"sub":8,"mao":"ddeeD...eeddE...ddeeD...eeddE...","trilhas":{"sn":"xxxxX...xxxxX...xxxxX...xxxxX...","bd":"x.......x.......x.......x......."}},
+    {"id":"ro1-6","num":"6","nome":"Rulo de 6 toques","compasso":[4,4],"sub":8,"mao":"D.eeddE.D.eeddE.D.eeddE.D.eeddE.","trilhas":{"sn":"X.xxxxX.X.xxxxX.X.xxxxX.X.xxxxX.","bd":"x.......x.......x.......x......."}}
+  ]
+}

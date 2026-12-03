@@ -24,13 +24,13 @@
       "id": "grooves-e-paradiddle",
       "nome": "Grooves e paradiddle",
       "objetivo": "Levadas de rock mais cheias, os grooves de semicolcheia e o paradiddle dividido entre chimbal e caixa. No ritmo, quintinas e sextinas: com respiro, sozinhas e ligadas à colcheia e à tercina. E as tercinas com o bumbo e a caixa no \"&\", entre as notas da tercina.",
-      "itens": ["mc-6", "aa-4", "f57-1", "fg-5", "fc-5-2", "fc-5-3", "fc-6-1", "fg-6", "fc-6-2", "fc-6-3", "pd-1", "pd-2", "pd-3", "pd-4", "pd-5", "tb-2", "tb-3", "rk-11", "f1-e1", "wv-3", "rk-12", "f1-e2", "rk-13", "f1-e3", "wv-6", "rk-14", "f1-e4", "rk-15", "rk-16"]
+      "itens": ["mc-6", "aa-4", "f57-1", "fg-5", "fc-5-2", "fc-5-3", "fc-6-1", "fg-6", "fc-6-2", "fc-6-3", "pd-1", "pd-2", "pd-3", "pd-4", "pd-5", "tb-2", "tb-3", "rk-11", "f1-e1", "wv-3", "rk-12", "f1-e2", "rk-13", "f1-e3", "wv-6", "rk-14", "f1-e4", "rk-15", "rk-16", "rb-1", "rb-2", "rb-3", "rb-4", "rb-5", "rb-6", "rb-7", "rb-8", "ra-1", "ra-2", "ra-3", "ra-4", "ra-5", "ra-6", "rl-1", "rl-2", "rl-3"]
     },
     {
       "id": "pes-fixos",
       "nome": "Pés fixos, mãos livres",
       "objetivo": "Independência: os pés repetem o padrão do samba enquanto as mãos mudam. Começa o afrobeat, com o chimbal em colcheia e duas semicolcheias. No ritmo, a septina com respiro, sozinha e ligada à colcheia e à tercina.",
-      "itens": ["tc-2", "tc-3", "f57-4", "fg-7", "fc-7-2", "fc-7-3", "ft-2", "ost-1", "si2-17", "si2-18", "si2-19", "si2-20", "si2-21", "si2-22", "ab-1", "ab-2", "wv-5", "ab-3", "ab-4", "ab-5", "ab-6"]
+      "itens": ["tc-2", "tc-3", "f57-4", "fg-7", "fc-7-2", "fc-7-3", "ft-2", "ost-1", "si2-17", "si2-18", "si2-19", "si2-20", "si2-21", "si2-22", "ab-1", "ab-2", "wv-5", "ab-3", "ab-4", "ab-5", "ab-6", "ro1-1", "ro1-2", "ro1-3", "ro1-4", "ro1-5", "ro1-6", "ro2-1", "ro2-2", "ro2-3", "ro2-4", "ro2-5", "ro2-6", "ro3-1", "ro3-2", "ro3-3", "ro3-4", "ro3-5", "ro3-6", "ro4-1", "ro4-2", "ro4-3", "ro4-4", "ro4-5", "ro4-6"]
     },
     {
       "id": "samba-e-afrobeat",

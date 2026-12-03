@@ -59,6 +59,13 @@
     "cor": "--ft"
   },
   {
+    "id": "rudimentos",
+    "area": "outros",
+    "nome": "Rudimentos",
+    "descricao": "De base, com ostinato nos pés e aplicados em viradas e levadas",
+    "cor": "--tom"
+  },
+  {
     "id": "independencia",
     "area": "outros",
     "nome": "Independência",
