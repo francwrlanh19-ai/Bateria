@@ -129,6 +129,13 @@
     "cor": "--sn"
   },
   {
+    "id": "francerlan",
+    "area": "alunos",
+    "nome": "Francerlan",
+    "descricao": "Curso de coordenação: baião nos pés e os 16 padrões de acento",
+    "cor": "--bd"
+  },
+  {
     "id": "trilha",
     "nome": "Trilha de estudo",
     "descricao": "Os exercícios em nove etapas",

@@ -1,0 +1,43 @@
+{
+  "id": "coord-baiao",
+  "categoria": "francerlan",
+  "ordem": 10,
+  "nivel": 3,
+  "andamento": {
+    "inicio": 50,
+    "fim": 80,
+    "passo": 4,
+    "reps": 4
+  },
+  "maosPes": true,
+  "panMao": true,
+  "titulo": "Baião nos pés + 16 padrões de acento",
+  "descricao": "Compasso 2/4. Pés: bumbo no 1, no \"a\" do 1 e no \"&\" do 2; chimbal com o pé nos dois \"&\". Primeiro decore os pés em loop (P1 e P2). Depois as mãos fazem semicolcheias D E D E na caixa, e o acento anda pelos 16 padrões, na ordem do vídeo. Acento alto (uns 25 cm), nota fraca bem baixa (uns 3 cm). Se as mãos errarem, as mãos param e os pés continuam.",
+  "fonte": "Método do vídeo \"Give Me 10 Minutes, I'll Save You 29 YEARS of WASTED PRACTICE\" (YouTube)",
+  "exercicios": [
+    {"id":"cb-p1","num":"P1","nome":"Só o bumbo","compasso":[2,4],"sub":4,"trilhas":{"bd":"x..x..x."}},
+    {"id":"cb-p2","num":"P2","nome":"Pés completos","compasso":[2,4],"sub":4,"trilhas":{"bd":"x..x..x.","hp":"..x...x."}},
+    {"id":"cb-16","num":"16","nome":"Padrão 16: sem acento","compasso":[2,4],"sub":4,"mao":"dededede","trilhas":{"sn":"xxxxxxxx","bd":"x..x..x.","hp":"..x...x."}},
+    {"id":"cb-1","num":"1","nome":"Padrão 1: acento no 1","compasso":[2,4],"sub":4,"mao":"DedeDede","trilhas":{"sn":"XxxxXxxx","bd":"x..x..x.","hp":"..x...x."}},
+    {"id":"cb-2","num":"2","nome":"Padrão 2: acento no e","compasso":[2,4],"sub":4,"mao":"dEdedEde","trilhas":{"sn":"xXxxxXxx","bd":"x..x..x.","hp":"..x...x."}},
+    {"id":"cb-3","num":"3","nome":"Padrão 3: acento no &","compasso":[2,4],"sub":4,"mao":"deDedeDe","trilhas":{"sn":"xxXxxxXx","bd":"x..x..x.","hp":"..x...x."}},
+    {"id":"cb-4","num":"4","nome":"Padrão 4: acento no a","compasso":[2,4],"sub":4,"mao":"dedEdedE","trilhas":{"sn":"xxxXxxxX","bd":"x..x..x.","hp":"..x...x."}},
+    {"id":"cb-5","num":"5","nome":"Padrão 5: acento no 1, e","compasso":[2,4],"sub":4,"mao":"DEdeDEde","trilhas":{"sn":"XXxxXXxx","bd":"x..x..x.","hp":"..x...x."}},
+    {"id":"cb-6","num":"6","nome":"Padrão 6: acento no e, &","compasso":[2,4],"sub":4,"mao":"dEDedEDe","trilhas":{"sn":"xXXxxXXx","bd":"x..x..x.","hp":"..x...x."}},
+    {"id":"cb-7","num":"7","nome":"Padrão 7: acento no &, a","compasso":[2,4],"sub":4,"mao":"deDEdeDE","trilhas":{"sn":"xxXXxxXX","bd":"x..x..x.","hp":"..x...x."}},
+    {"id":"cb-8","num":"8","nome":"Padrão 8: acento no 1, a","compasso":[2,4],"sub":4,"mao":"DedEDedE","trilhas":{"sn":"XxxXXxxX","bd":"x..x..x.","hp":"..x...x."}},
+    {"id":"cb-9","num":"9","nome":"Padrão 9: acento no 1, &","compasso":[2,4],"sub":4,"mao":"DeDeDeDe","trilhas":{"sn":"XxXxXxXx","bd":"x..x..x.","hp":"..x...x."}},
+    {"id":"cb-10","num":"10","nome":"Padrão 10: acento no e, a","compasso":[2,4],"sub":4,"mao":"dEdEdEdE","trilhas":{"sn":"xXxXxXxX","bd":"x..x..x.","hp":"..x...x."}},
+    {"id":"cb-11","num":"11","nome":"Padrão 11: acento no 1, e, &","compasso":[2,4],"sub":4,"mao":"DEDeDEDe","trilhas":{"sn":"XXXxXXXx","bd":"x..x..x.","hp":"..x...x."}},
+    {"id":"cb-12","num":"12","nome":"Padrão 12: acento no e, &, a","compasso":[2,4],"sub":4,"mao":"dEDEdEDE","trilhas":{"sn":"xXXXxXXX","bd":"x..x..x.","hp":"..x...x."}},
+    {"id":"cb-13","num":"13","nome":"Padrão 13: acento no 1, &, a","compasso":[2,4],"sub":4,"mao":"DeDEDeDE","trilhas":{"sn":"XxXXXxXX","bd":"x..x..x.","hp":"..x...x."}},
+    {"id":"cb-14","num":"14","nome":"Padrão 14: acento no 1, e, a","compasso":[2,4],"sub":4,"mao":"DEdEDEdE","trilhas":{"sn":"XXxXXXxX","bd":"x..x..x.","hp":"..x...x."}},
+    {"id":"cb-15","num":"15","nome":"Padrão 15: os quatro acentuados","compasso":[2,4],"sub":4,"mao":"DEDEDEDE","trilhas":{"sn":"XXXXXXXX","bd":"x..x..x.","hp":"..x...x."}},
+    {"id":"cb-c2-6","num":"2+6","nome":"Padrões 2 e 6","compasso":[2,4],"sub":4,"mao":"dEdedEDe","trilhas":{"sn":"xXxxxXXx","bd":"x..x..x.","hp":"..x...x."}},
+    {"id":"cb-c4-10","num":"4+10","nome":"Padrões 4 e 10","compasso":[2,4],"sub":4,"mao":"dedEdEdE","trilhas":{"sn":"xxxXxXxX","bd":"x..x..x.","hp":"..x...x."}},
+    {"id":"cb-c8-12","num":"8+12","nome":"Padrões 8 e 12","compasso":[2,4],"sub":4,"mao":"DedEdEDE","trilhas":{"sn":"XxxXxXXX","bd":"x..x..x.","hp":"..x...x."}},
+    {"id":"cb-c9-14","num":"9+14","nome":"Padrões 9 e 14","compasso":[2,4],"sub":4,"mao":"DeDeDEdE","trilhas":{"sn":"XxXxXXxX","bd":"x..x..x.","hp":"..x...x."}},
+    {"id":"cb-c5-13","num":"5+13","nome":"Padrões 5 e 13","compasso":[2,4],"sub":4,"mao":"DEdeDeDE","trilhas":{"sn":"XXxxXxXX","bd":"x..x..x.","hp":"..x...x."}},
+    {"id":"cb-c7-11","num":"7+11","nome":"Padrões 7 e 11","compasso":[2,4],"sub":4,"mao":"deDEDEDe","trilhas":{"sn":"xxXXXXXx","bd":"x..x..x.","hp":"..x...x."}}
+  ]
+}

@@ -166,4 +166,4 @@ O treino de um Play só, no topo do início:
 {"nome":"Meu treino","treinos":[{"id":"A","nome":"Simples e duplos","blocos":[{"nome":"Ostinato","min":4,"ids":["ro1-1","ro2-1","ro3-1","ro4-1"]}]}]}
 ```
 - Os treinos se revezam na ordem da lista. `ids` é a ordem de progressão do bloco: o app toca o primeiro que ainda não está dominado.
-- `min` de 1 a 60. Os ids precisam existir e não podem ser da área separada (Alunos). O validador confere.
+- `min` de 1 a 60. Os ids precisam existir (podem ser de qualquer área, inclusive Alunos, como o curso do Francerlan). O validador confere.

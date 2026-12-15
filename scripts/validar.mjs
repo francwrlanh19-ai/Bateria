@@ -186,7 +186,6 @@ export function validar() {
           if (!Array.isArray(b.ids) || !b.ids.length) PL(`${Q}: precisa de "ids"`);
           else for (const id of b.ids) {
             if (!idsExercicio.has(id)) PL(`${Q}: o exercício "${id}" não existe`);
-            else if (idsSeparados.has(id)) PL(`${Q}: "${id}" é de um aluno (área separada)`);
           }
         });
       });
