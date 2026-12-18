@@ -792,6 +792,16 @@ body.foco .partitura{gap:10px}
 .mt-play svg{width:30px;height:30px}
 .mt-play:active{transform:translateY(5px);box-shadow:0 1px 0 var(--pad-borda)}
 .mt-lista{font-size:14px}
+.mt-pergunta{display:grid;gap:10px;background:color-mix(in srgb,var(--painel-txt) 9%,transparent);border-radius:16px;padding:12px}
+.mt-perg-tit{font-weight:700;font-size:16px}
+.mt-perg{display:grid;gap:8px}
+.mt-perg>span{font-size:15px}
+.mt-perg-ac{display:flex;flex-wrap:wrap;gap:8px}
+.mt-perg-ac button{appearance:none;border:0;border-radius:12px;min-height:44px;padding:8px 14px;font-weight:700;font-size:15px}
+.mt-sim{background:var(--pad);color:var(--pad-txt)}
+.mt-nao{background:color-mix(in srgb,var(--painel-txt) 18%,transparent);color:inherit}
+.mt-pular{background:none!important;color:inherit;opacity:.75;text-decoration:underline;font-weight:500!important}
+.mt-perg-dica{font-size:13px;opacity:.75;line-height:1.4}
 .mt-lista summary{cursor:pointer;opacity:.85;min-height:32px;display:flex;align-items:center}
 .mt-lista ol{margin:6px 0 0;padding-left:22px;display:grid;gap:4px}
 .mt-lista li small{opacity:.7}
@@ -1240,7 +1250,12 @@ const ORDEM=['cr','rd','rb','hh','ho','hm','t1','t2','sn','ft','bd','hp'];
 const NOME_PRATO=[['Chimbal',['hh','ho','hm']],['Cond.',['rd']],['Cúpula',['rb']],['Ataque',['cr']]];
 /* tambores com o nome à esquerda da pauta, bem apagado, na tela de leitura (na altura da linha ou do espaço de cada um) */
 const NOME_TAMBOR=[['t1','Tom 1'],['t2','Tom 2'],['sn','Caixa'],['ft','Surdo'],['bd','Bumbo'],['hp','Pé']];
-const VEL={x:0.8,X:1,g:0.3,f:0.8};
+const VEL={x:0.8,X:1,g:0.3,f:0.8,t:0.45,G:0.18};
+/* Contraste de acento: numa peça de mão (caixa e tons) que tem acento no exercício, a nota sem acento é um toque baixo (t)
+   e a fantasma fica ainda mais baixa (G), como na vida real (baqueta a uns 25 cm no acento e a uns 3 cm no toque). */
+const PECAS_AC=new Set(['sn','t1','t2','ft']);
+const comContraste=(k,trk)=>PECAS_AC.has(k)&&typeof trk==='string'&&trk.includes('X');
+const notaContraste=(c,ac)=>!ac?c:c==='x'?'t':c==='g'?'G':c;
 /* clique que some: [compassos com clique, compassos em silêncio] para cada opção de cfg.gap */
 const GAP={1:[3,1],2:[2,2],3:[1,3]};
 const PROX={'.':'x','x':'X','X':'g','g':'f','f':'.'};
@@ -1707,8 +1722,14 @@ function abafaAberto(t){
 function tocaGravado(k,t,c,pan){
   const m=AMOSTRA_DE[k],cams=m&&kit[m[0]];if(!cams)return false;
   if(c==='f'){tocaGravado(k,t-0.03,'g',pan);return tocaGravado(k,t,'x',pan);}
+  /* toque baixo (t) e fantasma no contraste (G): a camada fraca da gravação, cerca de 13 e 22 dB abaixo do acento */
+  if(c==='t'||c==='G'){const fr=cams.g?'g':'x',gn=fr==='g'?(c==='t'?1.6:0.55):(c==='t'?0.25:0.08);return tocaCamada(k,t,fr,gn,pan,m,cams);}
   let lv=c==='X'||(k==='rb'&&c!=='g')?'X':c==='g'?'g':'x',ganho=k==='rb'&&c!=='X'?0.75:1;
   if(!cams[lv]){ganho=lv==='g'?0.3:1.4;lv='x';}
+  return tocaCamada(k,t,lv,ganho,pan,m,cams,c);
+}
+function tocaCamada(k,t,lv,ganho,pan,m,cams,c){
+  c=c||lv;
   const lista=cams[lv],i=rrIdx[k+lv]=((rrIdx[k+lv]||0)+1)%lista.length,a=lista[i];
   const src=ac.createBufferSource(),g=ac.createGain(),af=AF[k],taxa=m[1]*(af?af.r:1);
   src.buffer=a.buf;if(taxa!==1)src.playbackRate.value=taxa;
@@ -1760,7 +1781,7 @@ function iniciar(op){
   eng={lista:sel.lista,ex:sel.ex,passo:0,t:ac.currentTime+0.1,bpm:cfg.progressao?cfg.inicio:cfg.bpmFixo,
        noDegrau:0,contagem:cfg.contagem,tipo:'contagem',ouvindo:true,fim:false,pend:null,fase:0,crashProx:true,crashAgora:false};
   if(cfg.lista&&cfg.sorteio&&!(op&&op.sessao)&&lista(sel.lista).exercicios.length>1){eng.ordem=novaOrdem(lista(sel.lista).exercicios.length,sel.ex);eng.iOrdem=0;}
-  if(op&&op.sessao){eng.rotina=Object.assign({i:0,inicioT:eng.t},op.sessao);eng.faixa=faixaDe(eng.rotina.itens[0]);if(eng.faixa&&(cfg.progressao||eng.rotina.tipo==='musica'))eng.bpm=eng.faixa.ini;}
+  if(op&&op.sessao){eng.rotina=Object.assign({i:0,inicioT:eng.t},op.sessao);eng.faixa=faixaDe(eng.rotina.itens[0]);if(eng.faixa&&(cfg.progressao||eng.rotina.tipo==='musica'||eng.rotina.tipo==='plano'))eng.bpm=eng.faixa.ini;}
   fila.length=0;$('#aviso').hidden=true;
   $('#estado').textContent=cfg.contagem?'Contagem':'Tocando';$('#rep').textContent='';
   relogio=setInterval(agenda,25);agenda();
@@ -1802,7 +1823,7 @@ function agendaPasso(){
         if(nLevada(eng.lista)>0&&p<inicioVirada(ex))tocaLevada(p,sub,t,false);
         const tr=trilhas(ex);
         const lado=lista(eng.lista).panMao?{D:0.45,d:0.45,E:-0.45,e:-0.45}[maoEm(ex,p).slice(-1)]:undefined;
-        for(const k in tr){const c=tr[k][p];if(hit(c)&&!mudo[k]&&INSTR[k])toca(k,t,c,lado);}
+        for(const k in tr){const c=tr[k][p];if(hit(c)&&!mudo[k]&&INSTR[k])toca(k,t,notaContraste(c,comContraste(k,tr[k])),lado);}
       }
     }
   }
@@ -1835,7 +1856,8 @@ function fimCompasso(){
       const n=its[prox];eng.rotina.i=prox;eng.rotina.inicioT=eng.t;
       carregaAndamento(n.lista);eng.faixa=faixaDe(n);
       eng.lista=n.lista;eng.ex=n.ex;eng.noDegrau=0;eng.fase=0;eng.crashProx=true;eng.contagem=1;
-      eng.bpm=cfg.progressao||(eng.rotina.tipo==='musica'&&eng.faixa)?iniBpm():cfg.bpmFixo;
+      eng.bpm=cfg.progressao||((eng.rotina.tipo==='musica'||eng.rotina.tipo==='plano')&&eng.faixa)?iniBpm():cfg.bpmFixo;
+      if(eng.rotina.tipo==='plano')marcaPend(n);
       fila.push({t:eng.t,troca:{lista:n.lista,ex:n.ex},rotina:prox});
       return;
     }
@@ -3410,6 +3432,7 @@ function acertaItens(itens){
     const p=resolve(it);if(!p)return null;
     const r={id:exDe(p.lista,p.ex).id,lista:p.lista,ex:p.ex,min:clamp(Math.round(+it.min)||5,1,60)};
     if(Number.isFinite(it.ini)&&Number.isFinite(it.fim)){r.ini=it.ini;r.fim=it.fim;}
+    if(Number.isFinite(it.meta))r.meta=it.meta;if(Number.isFinite(it.passo))r.passo=it.passo;
     return r;
   }).filter(Boolean);
 }
@@ -4254,16 +4277,73 @@ function treinoDoDia(){
   if(iu>=0&&st.dia===diaHoje())return {t:T[iu],feito:true};
   return {t:T[(iu+1)%T.length],feito:false};
 }
+/* Progressão do Meu treino, por exercício, guardada em "planoEx": {id: {bpm, ok}}.
+   Durante o treino o andamento fica parado no "andamento do dia". No fim, a pessoa diz como foi:
+   "Saiu limpo" sobe o passo (4 BPM) para o próximo treino; na meta, conta um dia limpo (ok).
+   "Ainda não" repete o mesmo andamento. O exercício só fica firme com FIRMAR dias limpos na meta;
+   aí o bloco passa para o próximo, que começa um pouco abaixo de onde o anterior parou. */
+const FIRMAR=2;
+let planoEx=LS.get('planoEx',{})||{};
+const salvaPlanoEx=()=>LS.set('planoEx',planoEx);
+function regraBloco(b,l){
+  const v=Object.assign({},AND_PADRAO,l.andamento||{},cfg.porLista[l.id]||{});
+  const meta=Number.isFinite(b.meta)?b.meta:Math.max(v.fim,v.inicio);
+  return {ini:Math.min(meta,v.inicio),meta,passo:Number.isFinite(b.passo)?b.passo:(v.passo||4)};
+}
+const firme=(id,r)=>{const e=planoEx[id];return !!e&&(e.pulou||(e.bpm>=r.meta&&(e.ok||0)>=FIRMAR));};
 function itensDoTreino(t){
   return t.blocos.map(b=>{
-    const cs=b.ids.map(id=>({id,p:ondeEsta(id)})).filter(x=>x.p).map(x=>{const l=lista(x.p.lista),ex=l.exercicios[x.p.ex];return {id:x.id,p:x.p,l,ex,est:estadoDe(ex,l).est};});
+    const cs=b.ids.map(id=>({id,p:ondeEsta(id)})).filter(x=>x.p).map(x=>{const l=lista(x.p.lista);return {id:x.id,p:x.p,l,r:regraBloco(b,l)};});
     if(!cs.length)return null;
-    const c=cs.find(x=>x.est==='novo'||x.est==='treinando')||cs.find(x=>x.est==='revisar')||cs[cs.length-1];
-    const f=faixaHoje(c.ex,c.l);
-    return {id:c.id,lista:c.p.lista,ex:c.p.ex,min:b.min,ini:f.ini,fim:f.fim,bloco:b.nome||''};
+    let n=cs.findIndex(x=>!firme(x.id,x.r));if(n<0)n=cs.length-1;
+    const c=cs[n],e=planoEx[c.id];
+    /* andamento do dia: o guardado; se o exercício é novo no plano, 8 abaixo de onde o anterior do bloco ficou */
+    let bpm=e&&e.bpm?e.bpm:c.r.ini;
+    if(!(e&&e.bpm)&&n>0){const ant=planoEx[cs[n-1].id];if(ant&&ant.bpm)bpm=Math.max(c.r.ini,Math.min(c.r.meta,ant.bpm-8));}
+    return {id:c.id,lista:c.p.lista,ex:c.p.ex,min:b.min,ini:bpm,fim:bpm,bloco:b.nome||'',meta:c.r.meta,passo:c.r.passo,pos:n+1,de:cs.length};
   }).filter(Boolean);
 }
-function concluiPlano(id){if(!id)return;LS.set('plano',{ult:id,dia:diaHoje()});const d=diaDoDiario();d.treinos=(d.treinos||0)+1;LS.set('diario',diario);}
+function concluiPlano(id){
+  if(!id)return;LS.set('plano',{ult:id,dia:diaHoje()});
+  const d=diaDoDiario();d.treinos=(d.treinos||0)+1;LS.set('diario',diario);
+}
+/* depois de tocar (até o fim ou parando no meio), o cartão pergunta como foi cada exercício tocado */
+let planoPend=LS.get('planoPend',null);
+function marcaPend(it){
+  if(!it||!it.id)return;
+  if(!planoPend||planoPend.dia!==diaHoje())planoPend={dia:diaHoje(),itens:[]};
+  if(!planoPend.itens.some(x=>x.id===it.id))planoPend.itens.push({id:it.id,bpm:it.ini,meta:it.meta,passo:it.passo});
+  LS.set('planoPend',planoPend);
+}
+function respondePlano(id,resp){
+  const p=planoPend&&planoPend.itens.find(x=>x.id===id);if(!p)return;
+  const e=planoEx[id]||(planoEx[id]={bpm:p.bpm,ok:0});
+  if(resp==='limpo'){if(p.bpm>=p.meta)e.ok=(e.ok||0)+1;e.bpm=Math.min(p.meta,Math.max(e.bpm||0,p.bpm)+p.passo);if(p.bpm>=p.meta)e.bpm=p.meta;}
+  else if(resp==='ainda'){e.bpm=p.bpm;}
+  else if(resp==='pular'){e.pulou=true;e.bpm=Math.max(e.bpm||0,p.bpm);}
+  salvaPlanoEx();
+  planoPend.itens=planoPend.itens.filter(x=>x.id!==id);
+  if(!planoPend.itens.length)planoPend=null;
+  LS.set('planoPend',planoPend);
+}
+function perguntaPlano(){
+  if(!planoPend||!planoPend.itens.length)return null;
+  const box=el('div','mt-pergunta');
+  box.innerHTML='<p class="mt-perg-tit">Como foi o último treino?</p>';
+  planoPend.itens.forEach(p=>{
+    const pos=ondeEsta(p.id);if(!pos)return;
+    const ex=lista(pos.lista).exercicios[pos.ex];
+    const lin=el('div','mt-perg');
+    lin.innerHTML=`<span><b>${esc(ex.nome)}</b> a ${p.bpm} BPM</span>`;
+    const ac=el('div','mt-perg-ac');
+    [['limpo','Saiu limpo'],['ainda','Ainda não']].forEach(([r,t])=>{const b=el('button',r==='limpo'?'mt-sim':'mt-nao');b.type='button';b.textContent=t;b.addEventListener('click',()=>{respondePlano(p.id,r);renderHub();});ac.append(b);});
+    const pl=el('button','mt-pular');pl.type='button';pl.textContent='Já domino, pular';pl.addEventListener('click',()=>{respondePlano(p.id,'pular');renderHub();});
+    ac.append(pl);lin.append(ac);box.append(lin);
+  });
+  const ex=el('p','mt-perg-dica');ex.textContent='Limpo é tocar 3 vezes seguidas de 4 compassos sem erro de mão, com o pé firme e o acento bem claro. Se saiu limpo, o próximo treino sobe 4 BPM. Se não, repete o mesmo andamento.';
+  box.append(ex);
+  return box;
+}
 function cartaoMeuTreino(){
   const td=treinoDoDia();if(!td)return null;
   const t=td.t,itens=itensDoTreino(t);if(!itens.length)return null;
@@ -4273,10 +4353,11 @@ function cartaoMeuTreino(){
   const go=el('button','mt-play');go.type='button';
   go.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>${td.feito?'Treinar de novo':'Começar'}`;
   go.setAttribute('aria-label',`${td.feito?'Treinar de novo':'Começar'} o ${nome}, ${total} minutos`);
-  go.addEventListener('click',()=>comecaSessao(itensDoTreino(t),{tipo:'plano',plano:t.id,nome}));
+  go.addEventListener('click',()=>{const its=itensDoTreino(t);if(its[0])marcaPend(its[0]);comecaSessao(its,{tipo:'plano',plano:t.id,nome});});
+  const pg=perguntaPlano();if(pg)sec.append(pg);
   sec.append(go);
   const det=el('details','mt-lista');
-  det.innerHTML=`<summary>Ver os exercícios de hoje</summary><ol>${itens.map(it=>{const l=lista(it.lista),ex=l.exercicios[it.ex];return `<li><b>${esc(it.bloco)}, ${it.min} min:</b> ${esc(ex.nome)} <small>(${esc(l.titulo)}, ${it.ini<it.fim?`${it.ini} a ${it.fim}`:it.fim} BPM)</small></li>`;}).join('')}</ol>`;
+  det.innerHTML=`<summary>Ver os exercícios de hoje</summary><ol>${itens.map(it=>{const l=lista(it.lista),ex=l.exercicios[it.ex];return `<li><b>${esc(it.bloco)}, ${it.min} min:</b> ${esc(ex.nome)} <small>(${it.pos} de ${it.de}, a ${it.ini} BPM; meta ${it.meta})</small></li>`;}).join('')}</ol>`;
   sec.append(det);
   return sec;
 }

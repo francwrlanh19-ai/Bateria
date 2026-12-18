@@ -1,6 +1,6 @@
 {
   "nome": "Meu treino",
-  "descricao": "Coordenação: baião nos pés e os 16 padrões de acento nas mãos. Primeiro os pés em loop; quando um exercício chega na meta, o app passa para o seguinte.",
+  "descricao": "Coordenação: baião nos pés e os 16 padrões de acento nas mãos. Cada exercício toca parado no andamento do dia. No fim, diga como foi: se saiu limpo, o próximo treino sobe 4 BPM; o padrão só passa depois de sair limpo na meta em dois dias.",
   "treinos": [
     {
       "id": "A",
@@ -40,7 +40,8 @@
             "cb-c9-14",
             "cb-c5-13",
             "cb-c7-11"
-          ]
+          ],
+          "meta": 70
         }
       ]
     }

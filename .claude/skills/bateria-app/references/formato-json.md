@@ -165,5 +165,6 @@ O treino de um Play só, no topo do início:
 ```json
 {"nome":"Meu treino","treinos":[{"id":"A","nome":"Simples e duplos","blocos":[{"nome":"Ostinato","min":4,"ids":["ro1-1","ro2-1","ro3-1","ro4-1"]}]}]}
 ```
-- Os treinos se revezam na ordem da lista. `ids` é a ordem de progressão do bloco: o app toca o primeiro que ainda não está dominado.
+- Os treinos se revezam na ordem da lista. `ids` é a ordem de progressão do bloco: o app toca o primeiro que ainda não está firme (2 dias limpos na meta, pela resposta da pessoa no fim do treino).
+- O bloco pode ter `meta` (BPM em que o exercício conta como firme; sem ela, o fim do andamento da lista) e `passo` (quanto sobe por treino limpo; sem ele, o passo da lista).
 - `min` de 1 a 60. Os ids precisam existir (podem ser de qualquer área, inclusive Alunos, como o curso do Francerlan). O validador confere.

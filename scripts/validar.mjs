@@ -183,6 +183,8 @@ export function validar() {
         t.blocos.forEach((b, j) => {
           const Q = `${P}, bloco ${j + 1}`;
           if (!(Number.isInteger(b.min) && b.min >= 1 && b.min <= 60)) PL(`${Q}: "min" precisa ser inteiro de 1 a 60`);
+          if (b.meta != null && !(Number.isInteger(b.meta) && b.meta >= 30 && b.meta <= 300)) PL(`${Q}: "meta" precisa ser inteiro de 30 a 300`);
+          if (b.passo != null && !(Number.isInteger(b.passo) && b.passo >= 1 && b.passo <= 30)) PL(`${Q}: "passo" precisa ser inteiro de 1 a 30`);
           if (!Array.isArray(b.ids) || !b.ids.length) PL(`${Q}: precisa de "ids"`);
           else for (const id of b.ids) {
             if (!idsExercicio.has(id)) PL(`${Q}: o exercício "${id}" não existe`);
