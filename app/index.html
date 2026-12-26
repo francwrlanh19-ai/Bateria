@@ -883,6 +883,86 @@ a.cat{text-decoration:none;color:inherit}
 .aviso-pc p{font-size:15px;line-height:1.4}
 .aviso-pc .btn-linha{justify-self:start;min-height:44px}
 @media (prefers-reduced-motion:reduce){.hub .btn-primario,.hub .btn-linha{transition:none}}
+/* ===== Início no celular (.hub-celular, abaixo de 960px) =====
+   Uma coluna enxuta: o curso (Leitura, Levadas e viradas) com passos baixos, ferramentas lado a lado,
+   Alunos e Outros em cartões pequenos, duas por linha, e Neste celular fechado. O computador não muda. */
+.hub-celular{gap:12px}
+.hub-celular .meu-treino{padding:14px 14px 16px;gap:10px;margin-bottom:0}
+.hub-celular .mt-cab h2{font-size:21px}
+.hub-celular .mt-cab p{font-size:13px}
+.hub-celular .mt-letra{width:38px;height:38px;font-size:19px}
+.hub-celular .mt-play{min-height:54px;font-size:20px;border-radius:18px}
+.hub-celular .mt-play svg{width:24px;height:24px}
+.hub-celular .continuar-fino{padding-top:8px;padding-bottom:8px}
+.hub-celular .cf-txt b{font-size:19px}
+.hub-celular .area{padding:12px 10px}
+.hub-celular .area-topo{grid-template-columns:38px minmax(0,1fr);column-gap:10px;padding:0 4px 10px}
+.hub-celular .area-ico{width:38px;height:38px;border-radius:12px;font-size:21px}
+.hub-celular .area-topo h2{font-size:22px}
+.hub-celular .area-topo p{font-size:13px;line-height:1.3}
+.hub-celular .cats{gap:8px}
+.hub-celular .cat{padding:10px 12px;row-gap:2px;column-gap:10px}
+.hub-celular .cat h3{font-size:19px}
+.hub-celular .cat p{font-size:12.5px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.hub-celular .cat-info{font-size:12px}
+.hub-celular .cat-barra{width:44px;height:7px}
+.hub-celular .cat[data-passo]{grid-template-columns:26px minmax(0,1fr) auto}
+.hub-celular .cat[data-passo]::before{width:26px;height:26px;font-size:14px}
+/* Alunos e Outros: dois cartões por linha, só nome, contagem e barra */
+.hub-celular .area-compacta .area-topo p{display:none}
+.hub-celular .area-compacta .cats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hub-celular .area-compacta .cat{grid-template-columns:10px minmax(0,1fr);grid-template-rows:auto auto auto;align-content:start;padding:10px 10px 11px;row-gap:3px}
+.hub-celular .area-compacta .cat::before{grid-row:1;width:10px;height:10px}
+.hub-celular .area-compacta .cat h3{font-size:16.5px;line-height:1.15}
+.hub-celular .area-compacta .cat p{display:none}
+.hub-celular .area-compacta .cat-info{grid-column:1 / -1;grid-row:2;font-size:11.5px}
+.hub-celular .area-compacta .cat-barra{grid-column:1 / -1;grid-row:3;justify-self:stretch;width:auto;height:6px}
+/* Ferramentas: três botões lado a lado, ícone em cima e nome embaixo */
+.hub-celular .ferramentas .area-topo p{display:none}
+.hub-celular .ferramentas .area-topo{row-gap:0}
+.hub-celular .ferr-grade{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hub-celular .ferr{grid-template-columns:minmax(0,1fr);justify-items:center;align-content:start;text-align:center;row-gap:6px;padding:10px 6px 11px}
+.hub-celular .ferr-ico{width:40px;height:40px;font-size:21px}
+.hub-celular .ferr b{font-size:14.5px;line-height:1.15}
+.hub-celular .ferr small{font-size:11.5px;line-height:1.2}
+/* Treino de hoje mais baixo */
+.hub-celular .hoje-card{padding:14px 12px 16px;gap:10px;border-radius:22px}
+.hub-celular .hoje-cab h2{font-size:26px}
+.hub-celular .hoje-cab p{font-size:13px}
+.hub-celular .hoje-dur button{min-height:36px}
+.hub-celular .hoje-trilha{font-size:12.5px;padding:6px 6px 6px 12px}
+.hub-celular .hoje-lista::before{left:19px;top:30px;bottom:30px}
+.hub-celular .hoje-item{grid-template-columns:40px minmax(0,1fr) auto;column-gap:10px;padding:6px 0}
+.hub-celular .hi-pad{width:40px;height:40px;font-size:20px}
+.hub-celular .hi-area{font-size:11.5px}
+.hub-celular .hi-abre b{font-size:17px}
+.hub-celular .hi-abre small{font-size:12px}
+.hub-celular .hi-troca{min-height:32px;font-size:13px}
+.hub-celular .mini{padding:12px}
+/* Neste celular: fechado, abre ao tocar */
+.cel-det>summary{list-style:none;cursor:pointer;position:relative}
+.cel-det>summary::-webkit-details-marker{display:none}
+.cel-det>summary .area-topo{padding-bottom:0;padding-right:28px}
+.cel-det>summary::after{content:"";position:absolute;right:10px;top:50%;width:9px;height:9px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.cel-det[open]>summary::after{transform:translateY(-30%) rotate(-135deg)}
+.cel-det[open]>summary .area-topo{padding-bottom:10px}
+.cel-det>.copia,.cel-det>.inst-linha{margin-top:8px}
+/* Novidades no celular: título e resumo, e a lista só ao tocar */
+@media (max-width:959px){
+  .hub>.novidades{padding:12px 14px;gap:6px}
+  .hub>.novidades h2{font-size:20px}
+  .hub>.novidades p{font-size:13px}
+  .nov-det>summary{list-style:none;cursor:pointer;font-weight:700;font-size:14px;color:var(--sn);min-height:36px;display:flex;align-items:center}
+  .nov-det>summary::-webkit-details-marker{display:none}
+  .nov-det>summary::after{content:" ›";margin-left:4px}
+  .nov-det[open]>summary::after{content:" ‹"}
+  .nov-det ul{margin-top:4px}
+  .hub>.novidades .btn-linha{min-height:40px}
+}
+/* aviso do site para computador: a página aparece reduzida, então o aviso vem bem maior */
+.aviso-pc{zoom:2.1;border-width:2px}
+.aviso-pc h2{font-family:var(--f-display);font-weight:800;font-size:21px;line-height:1.15}
+.aviso-pc ol{margin:0;padding-left:22px;display:grid;gap:4px;font-size:15px;line-height:1.4}
 
 /* Pad de louvor no treino: pad.html#painel num painel que não para o treino */
 .btn-pad{display:inline-flex;align-items:center;gap:7px}
@@ -2116,7 +2196,9 @@ function notacao(){
       chaveL.forEach(o=>{o.dx=o.col?w0+10:0;});
       if(chaveL.length)ML=Math.ceil(8+w0+(w1?10+w1:0));
     }
-    const W=ML+470+Math.max(0,semi*BL/barras-4)*105+(sub>=8?150:0);larguraCursor=16/W*100;
+    /* flam: a apojatura ocupa espaço antes da nota; cada flam da linha mais cheia ganha um pouco de largura */
+    const flamsL=LB.map((_,li)=>{let n=0;for(let q=iniL[li];q<iniL[li]+LB[li]*porComp;q++)if(Object.values(tr).some(t=>t[q]==='f'))n++;return n;});
+    const W=ML+470+Math.max(0,semi*BL/barras-4)*105+(sub>=8?150:0)+Math.max(0,...flamsL)*16;larguraCursor=16/W*100;
     const maosPes=!!L.maosPes,vozDe=k=>maosPes?(k==='bd'||k==='hp'?-1:1):INSTR[k].voz;
     const unica=!!L.vozUnica,porCompasso=bpc*sub,ACIMA=VF.Modifier.Position.ABOVE,ABAIXO=VF.Modifier.Position.BELOW;
     const fechaEm=fechamentosChimbal(tr,total);
@@ -2981,12 +3063,12 @@ function renderHub(){
      que o usuário pediu no topo), Ferramentas, as outras áreas, o Treino de hoje, os últimos 7 dias e Neste celular.
      No computador (HUB_LARGO), o estudo fica à esquerda e o dia à direita, cada coluna com a sua altura. */
   const largo=HUB_LARGO.matches;
-  const grade=el('div','hub-grade'+(largo?' hub-largo':''));grade.id='areasHub';
+  const grade=el('div','hub-grade'+(largo?' hub-largo':' hub-celular'));grade.id='areasHub';
   const cats=CONTEUDO.categorias.filter(c=>(!c.especial||c.id==='ditado'||c.id==='repertorio')&&c.id!=='pad');
   const grupos=AREAS.length?AREAS:[{id:'',nome:'Categorias'}],secs=[];
   grupos.forEach(ar=>{
     const cs=cats.filter(c=>!ar.id||c.area===ar.id);if(!cs.length)return;
-    const sec=el('section','area'+(ar.principal?' area-principal':''));sec.style.setProperty('--c',`var(${ar.cor||'--muted'})`);
+    const sec=el('section','area'+(ar.principal?' area-principal':(largo?'':' area-compacta')));sec.style.setProperty('--c',`var(${ar.cor||'--muted'})`);
     sec.dataset.area=ar.id||'todas';
     const hid='area-'+(ar.id||'todas');sec.setAttribute('aria-labelledby',hid);
     sec.innerHTML=`<div class="area-topo"><span class="area-ico" aria-hidden="true">${esc(ar.icone||'')}</span><h2 id="${esc(hid)}">${esc(ar.nome)}</h2>${ar.descricao?`<p>${esc(ar.descricao)}</p>`:''}</div>`;
@@ -3006,14 +3088,19 @@ function renderHub(){
   acs.append(b1,b2);cp.append(info,acs);
   const li=linhaInstalar();if(li)cel.append(li);
   cel.append(cp,linhaVersao());
+  let celBloco=cel;
+  if(!largo){
+    const det=el('details','area area-celular cel-det');det.style.setProperty('--c','var(--muted)');
+    const sm=el('summary');sm.append(cel.querySelector('.area-topo'));det.append(sm,...cel.childNodes);celBloco=det;
+  }
   const mt=cartaoMeuTreino(),cont=barraContinuar(),ferr=blocoFerramentas(),hoje=cartaoHoje(),sem=cartaoSemana();
   if(largo){
     const princ=el('div','hub-col hub-princ'),lado=el('div','hub-col hub-lado');
-    princ.append(...(mt?[mt]:[]),cont,...secs);lado.append(ferr,hoje,sem,cel);grade.append(princ,lado);
+    princ.append(...(mt?[mt]:[]),cont,...secs);lado.append(ferr,hoje,sem,celBloco);grade.append(princ,lado);
   }else{
     let k=0;while(k<secs.length&&secs[k].classList.contains('area-principal'))k++;
     if(mt)grade.append(mt);
-    grade.append(cont,...secs.slice(0,k),ferr,...secs.slice(k),hoje,sem,cel);
+    grade.append(cont,...secs.slice(0,k),ferr,...secs.slice(k),hoje,sem,celBloco);
   }
   h.append(grade);
   aplicaBusca();
@@ -3048,8 +3135,12 @@ function cartaoModoPc(){
   const sw=screen.width||0,lw=document.documentElement.clientWidth||innerWidth;
   if(!sw||sw>=600||lw<sw*1.5||LS.get('avisoPc','')===diaHoje())return null;
   const sec=el('section','recebida aviso-pc');sec.setAttribute('role','note');
-  sec.innerHTML='<p><b>O celular está abrindo a versão para computador</b>, por isso fica tudo miúdo e fora do lugar. No Chrome, toque nos três pontinhos ⋮ e desmarque <b>Site para computador</b>.</p>';
-  const ok=el('button','btn-linha');ok.type='button';ok.textContent='Entendi';
+  /* no app instalado não há os três pontinhos: a opção fica nas configurações do Chrome */
+  const passos=rodandoComoApp()
+    ?'<ol><li>Abra o <b>Chrome</b> (o navegador).</li><li>Toque nos três pontinhos <b>⋮</b> › <b>Configurações</b> › <b>Configurações do site</b> › <b>Site para computador</b>.</li><li>Desligue a opção. Se o endereço do app aparecer na lista, remova.</li><li>Feche este app e abra de novo.</li></ol>'
+    :'<ol><li>Toque nos três pontinhos <b>⋮</b> do Chrome.</li><li>Desmarque <b>Site para computador</b>.</li></ol>';
+  sec.innerHTML='<h2>O celular está abrindo a versão de computador</h2><p>Por isso fica tudo miúdo e em duas colunas. Para ver a versão feita para o celular:</p>'+passos;
+  const ok=el('button','btn-linha');ok.type='button';ok.textContent='Agora não';
   ok.addEventListener('click',()=>{LS.set('avisoPc',diaHoje());sec.remove();});
   sec.append(ok);
   return sec;
@@ -4631,7 +4722,8 @@ function cartaoNovidades(){
       li.append(b);ul.append(li);
     });
     if(nov.length>8){const li=el('li');li.textContent=`e mais ${nov.length-8} listas`;ul.append(li);}
-    sec.append(ul);
+    if(HUB_LARGO.matches)sec.append(ul);
+    else{const det=el('details','nov-det'),sm=el('summary');sm.textContent=`Ver ${nov.length===1?'a lista':`as ${nov.length} listas`}`;det.append(sm,ul);sec.append(det);}
   }
   const ok=el('button','btn-linha');ok.type='button';ok.textContent='Entendi';
   ok.addEventListener('click',()=>{LS.set('vistos',idsConteudo());SS.set('atualizou','');sec.remove();});
