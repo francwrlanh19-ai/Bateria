@@ -1,0 +1,263 @@
+{
+ "id": "culto-ruja",
+ "categoria": "culto-musicas",
+ "ordem": 20,
+ "titulo": "Ruja o Leão + Que se abram os céus",
+ "descricao": "Isaias Saad e Nívea Soares, 69 BPM. As partes, na ordem: Verso 1 e refrão 1 sem bateria, verso 2 (1, 2), refrão 2 (3, 4, 5, 6), instrumental (5, 6), ponte baixa e depois sobe (7), refrão 3 (5, 6), instrumental (8), Que se abram os céus (9, 10), repete (11, 12), instrumental (13). Tirado da gravação por computador: confira de ouvido.",
+ "fonte": "Gravação de Isaias Saad e Nívea Soares",
+ "andamento": {
+  "inicio": 48,
+  "fim": 69,
+  "bpmFixo": 69
+ },
+ "audio": "2 Ruja o Leao + Que se abram os ceus - com voz.mp3",
+ "exercicios": [
+  {
+   "id": "crl-1",
+   "num": 1,
+   "nome": "Verso 2, a bateria entra",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "trilhas": {
+    "hh": "x.x.x...x.x.x...",
+    "sn": "....X.......X...",
+    "bd": "X......XX......."
+   },
+   "trecho": [
+    83.48,
+    107.83
+   ]
+  },
+  {
+   "id": "crl-2",
+   "num": 2,
+   "nome": "Virada para o refrão 2",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "trilhas": {
+    "sn": "....X...X.......",
+    "t1": ".........x......",
+    "ft": "..........xxx...",
+    "bd": "X......x....x..."
+   },
+   "trecho": [
+    104.35,
+    111.3
+   ]
+  },
+  {
+   "id": "crl-3",
+   "num": 3,
+   "nome": "Refrão 2, primeira vez: bumbo em colcheia (conferir)",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "trilhas": {
+    "bd": "X.X.X.X.X.X.X.X."
+   },
+   "trecho": [
+    125.22,
+    135.65
+   ]
+  },
+  {
+   "id": "crl-4",
+   "num": 4,
+   "nome": "Virada longa do refrão",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "trilhas": {
+    "sn": "X.....xxXXX.X...",
+    "ft": ".............xxx",
+    "bd": ".xxxxxxxxxxx...x"
+   },
+   "trecho": [
+    135.65,
+    139.13
+   ]
+  },
+  {
+   "id": "crl-5",
+   "num": 5,
+   "nome": "Levada do refrão e do instrumental",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "barras": 2,
+   "trilhas": {
+    "ho": "x...x...x...x...x...x...x...x...",
+    "sn": "....X.X..X..X.......X.......X...",
+    "bd": "X.X....XX.XX...XX..X....X.X..X.X"
+   },
+   "trecho": [
+    166.96,
+    180.87
+   ]
+  },
+  {
+   "id": "crl-6",
+   "num": 6,
+   "nome": "Virada da levada do refrão",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "trilhas": {
+    "sn": ".X..X..X..XXX...",
+    "ft": ".............xxx",
+    "bd": "X.XX.XX.XX.....X"
+   },
+   "trecho": [
+    173.91,
+    180.87
+   ]
+  },
+  {
+   "id": "crl-7",
+   "num": 7,
+   "nome": "Ponte, quando sobe: com tons (conferir)",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "trilhas": {
+    "sn": "....X.......X...",
+    "t1": "..x.............",
+    "t2": ".x..............",
+    "ft": "x..x...xxx......",
+    "bd": "X.X..XX.X.XX.X.X"
+   },
+   "trecho": [
+    222.61,
+    236.52
+   ]
+  },
+  {
+   "id": "crl-8",
+   "num": 8,
+   "nome": "Instrumental 2: tons no fim do compasso",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "trilhas": {
+    "cr": "x...............",
+    "ft": ".............xxx",
+    "bd": "X..X....X...X..."
+   },
+   "trecho": [
+    278.26,
+    306.09
+   ]
+  },
+  {
+   "id": "crl-9",
+   "num": 9,
+   "nome": "Que se abram os céus, começo",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "trilhas": {
+    "hh": "x.x.x.x.x.x.x.x.",
+    "bd": "X.X.X.X.X.X.X.X."
+   },
+   "trecho": [
+    306.09,
+    333.91
+   ]
+  },
+  {
+   "id": "crl-10",
+   "num": 10,
+   "nome": "Virada para a repetição",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "trilhas": {
+    "sn": "X..X..X.........",
+    "ft": "............xx..",
+    "bd": ".XX.XX.XXXXX...."
+   },
+   "trecho": [
+    354.78,
+    361.74
+   ]
+  },
+  {
+   "id": "crl-11",
+   "num": 11,
+   "nome": "Que se abram, repete: caixa em grupos de 3",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "trilhas": {
+    "sn": "...X..X.X...X..X",
+    "bd": "X.X.X.X.X.X.X.X."
+   },
+   "trecho": [
+    361.74,
+    382.61
+   ]
+  },
+  {
+   "id": "crl-12",
+   "num": 12,
+   "nome": "Que se abram, repete: mais forte",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "barras": 2,
+   "trilhas": {
+    "sn": "X..X..X.X..X..X....X..X.X..X..X.",
+    "bd": ".XX.XX.X.XX.XX..XXX.XX.X.XX.XX.X"
+   },
+   "trecho": [
+    403.48,
+    413.91
+   ]
+  },
+  {
+   "id": "crl-13",
+   "num": 13,
+   "nome": "Instrumental 3: caixa a cada 3",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "trilhas": {
+    "sn": "X..X..X..X..X...",
+    "ft": ".............xxx",
+    "bd": ".XX.XX.XX.XX...X"
+   },
+   "trecho": [
+    417.39,
+    431.3
+   ]
+  }
+ ]
+}

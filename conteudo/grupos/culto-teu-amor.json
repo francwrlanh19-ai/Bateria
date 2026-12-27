@@ -1,0 +1,198 @@
+{
+ "id": "culto-teu-amor",
+ "categoria": "culto-musicas",
+ "ordem": 10,
+ "titulo": "Teu amor não falha",
+ "descricao": "Nívea Soares, 114 BPM. As partes, na ordem: Intro (1, 2, 3), versos 1 e 2 sem bateria, refrão 1 (1 e 2), instrumental (3), verso 3 (4 e 5), refrão 2 (6, 7), instrumental (3), ponte (8, 1, 2, 6), refrão 3 (6, 9), final (10). Tirado da gravação por computador: confira de ouvido.",
+ "fonte": "Gravação de Nívea Soares",
+ "andamento": {
+  "inicio": 80,
+  "fim": 114,
+  "bpmFixo": 114
+ },
+ "audio": "1 Teu amor nao falha - com voz.mp3",
+ "exercicios": [
+  {
+   "id": "cta-1",
+   "num": 1,
+   "nome": "Intro, refrão 1 e meio da ponte: marcha (conferir)",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "trilhas": {
+    "bd": "X...X...X...X...",
+    "sn": "............X...",
+    "t1": "......x........."
+   },
+   "trecho": [
+    80.0,
+    96.84
+   ]
+  },
+  {
+   "id": "cta-2",
+   "num": 2,
+   "nome": "Virada da marcha para a levada",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "trilhas": {
+    "bd": "x.....x...x.....",
+    "sn": "..X.X...XX..X.XX"
+   },
+   "trecho": [
+    107.37,
+    113.68
+   ]
+  },
+  {
+   "id": "cta-3",
+   "num": 3,
+   "nome": "Levada do instrumental, com ataque",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "trilhas": {
+    "cr": "x...x...x...x...",
+    "sn": "....X.......X...",
+    "bd": "X.......X.X....."
+   },
+   "trecho": [
+    113.68,
+    130.53
+   ]
+  },
+  {
+   "id": "cta-4",
+   "num": 4,
+   "nome": "Verso 3",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "trilhas": {
+    "sn": "....X.......X...",
+    "bd": "X.......X......."
+   },
+   "trecho": [
+    130.53,
+    147.37
+   ]
+  },
+  {
+   "id": "cta-5",
+   "num": 5,
+   "nome": "Virada do verso para o refrão",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "trilhas": {
+    "sn": "....X...XX..X.XX",
+    "bd": "X.x...x...x....."
+   },
+   "trecho": [
+    157.89,
+    164.21
+   ]
+  },
+  {
+   "id": "cta-6",
+   "num": 6,
+   "nome": "Refrão 2 e 3",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "trilhas": {
+    "ho": "x...x...x...x...",
+    "sn": "....X.......X...",
+    "bd": "X.......X.X....."
+   },
+   "trecho": [
+    164.21,
+    181.05
+   ]
+  },
+  {
+   "id": "cta-7",
+   "num": 7,
+   "nome": "Virada no fim do refrão",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "trilhas": {
+    "sn": "..XXXX..XX..XXXX",
+    "bd": "X.....X...X....."
+   },
+   "trecho": [
+    225.26,
+    231.58
+   ]
+  },
+  {
+   "id": "cta-8",
+   "num": 8,
+   "nome": "Ponte: só o bumbo",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "trilhas": {
+    "bd": "x.....x.....x..."
+   },
+   "trecho": [
+    248.42,
+    263.16
+   ]
+  },
+  {
+   "id": "cta-9",
+   "num": 9,
+   "nome": "Virada para o final",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "trilhas": {
+    "sn": "....X...X.X.X.X.",
+    "bd": "X.X...X........."
+   },
+   "trecho": [
+    326.32,
+    332.63
+   ]
+  },
+  {
+   "id": "cta-10",
+   "num": 10,
+   "nome": "Final: a banda junta no 3-3-2",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "trilhas": {
+    "sn": "X.....X.....X...",
+    "bd": "..x.x...x.x...x."
+   },
+   "trecho": [
+    332.63,
+    347.37
+   ]
+  }
+ ]
+}

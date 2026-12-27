@@ -104,6 +104,12 @@ export function validar() {
         casas = (ex.barras || 1) * num * ex.sub;
       }
 
+      // Trecho da música (segundos no MP3 do VS), para o botão "Ouvir na música"; o grupo precisa de "audio" (nome do arquivo)
+      if (ex.trecho != null) {
+        if (!Array.isArray(ex.trecho) || ex.trecho.length !== 2 || !(ex.trecho[0] >= 0 && ex.trecho[1] > ex.trecho[0])) E(`${P}: "trecho" precisa ser [início, fim] em segundos`);
+        if (typeof g.audio !== 'string') E(`${P}: tem "trecho", mas o grupo não tem "audio"`);
+      }
+
       const trilhas = ex.trilhas || {};
       if (!Object.keys(trilhas).length) E(`${P}: não tem trilhas`);
       for (const [k, v] of Object.entries(trilhas)) {

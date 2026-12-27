@@ -1060,6 +1060,20 @@ body.leitor.pad-aberto .papel{padding-right:calc(98px + min(380px,42vw) + env(sa
         <div class="lev-grade" id="levSel" role="group" aria-label="Levada antes da virada"></div>
         <p class="nota" id="levInfo"></p>
       </div>
+      <div class="leitura mus-ouve" id="musOuve" hidden>
+        <p class="lev-tit" id="moTit">Ouvir na música</p>
+        <div class="leit-linha">
+          <button type="button" class="btn-primario" id="moToca">Ouvir este trecho</button>
+          <div class="seg seg-mini" id="moVel" role="group" aria-label="Velocidade do áudio">
+            <button type="button" data-v="0.6">60%</button>
+            <button type="button" data-v="0.8">80%</button>
+            <button type="button" data-v="1">100%</button>
+          </div>
+          <button type="button" class="btn-linha" id="moTroca">Trocar o MP3</button>
+        </div>
+        <p class="nota" id="moInfo" role="status"></p>
+        <input type="file" id="moArq" accept="audio/*,.mp3" hidden>
+      </div>
       <div class="leitura" id="mixBox" hidden>
         <p class="lev-tit">Figuras da mistura</p>
         <div class="mix-grade" id="mixSel" role="group" aria-label="Figuras da mistura"></div>
@@ -1857,6 +1871,7 @@ function tocaSint(k,t,v){
 /* ---------- Motor de tempo ---------- */
 let eng=null,relogio=null;const fila=[];
 function iniciar(op){
+  paraMusOuve();
   audio();novaSessao();chokeAberto=null;
   eng={lista:sel.lista,ex:sel.ex,passo:0,t:ac.currentTime+0.1,bpm:cfg.progressao?cfg.inicio:cfg.bpmFixo,
        noDegrau:0,contagem:cfg.contagem,tipo:'contagem',ouvindo:true,fim:false,pend:null,fase:0,crashProx:true,crashAgora:false};
@@ -2602,7 +2617,7 @@ function renderCabecalho(){
 }
 function renderPartitura(){
   if(editando&&(exAtual().__leit||exAtual().__lev||exAtual().__mix))editando=false;
-  renderCabecalho();renderLeitura();renderLevada();renderMistura();renderLegenda();notacao();renderGrade();renderEditar();
+  renderCabecalho();renderLeitura();renderLevada();renderMusOuve();renderMistura();renderLegenda();notacao();renderGrade();renderEditar();
   $('.bpm-u').textContent=exAtual().compasso[1]===8?'BPM (colcheia)':'BPM';
   atualizaBtnRotina();atualizaFav();
   const b=$('#btnEditar');b.setAttribute('aria-pressed',editando?'true':'false');b.textContent=editando?'Concluir edição':'Editar notas';
@@ -3006,6 +3021,7 @@ const AREAS=(CONTEUDO.areas||[]).filter(a=>a&&a.id);
 const nomeArea=catId=>{const c=CONTEUDO.categorias.find(x=>x.id===catId),a=c&&AREAS.find(x=>x.id===c.area);return a?a.nome:'';};
 function aplicaTela(t){
   if(tela==='treino'&&t!=='treino'&&eng)parar();
+  if(t!=='treino')paraMusOuve();
   if(tela==='treino'&&t!=='treino')padSaiDoTreino();
   if(t!=='treino'&&document.body.classList.contains('foco'))mostraFoco(false);
   if(t!=='treino')saiTelaCheiaDeitado();
@@ -4029,6 +4045,51 @@ function linhaDitado(c,passo){
   return b;
 }
 
+/* ---------- Ouvir na música ----------
+   Nas partes de um louvor (exercício com "trecho" em segundos, grupo com "audio"), toca só aquele trecho do MP3 que a
+   pessoa escolheu no próprio aparelho, em repetição. O arquivo fica no IndexedDB deste aparelho e nunca é enviado:
+   o site é público e não guarda gravação de ninguém. */
+const moAudio=new Audio();moAudio.preload='auto';
+let moUrl=null,moDe=null,moTrecho=null,moVel=1;
+function moBanco(){return new Promise((ok,er)=>{const r=indexedDB.open('bateria-audios',1);r.onupgradeneeded=()=>r.result.createObjectStore('mp3');r.onsuccess=()=>ok(r.result);r.onerror=()=>er(r.error);});}
+async function moLe(id){const b=await moBanco();return new Promise((ok,er)=>{const q=b.transaction('mp3').objectStore('mp3').get(id);q.onsuccess=()=>{b.close();ok(q.result||null);};q.onerror=()=>{b.close();er(q.error);};});}
+async function moGrava(id,f){const b=await moBanco();return new Promise((ok,er)=>{const t=b.transaction('mp3','readwrite');t.objectStore('mp3').put(f,id);t.oncomplete=()=>{b.close();ok();};t.onerror=()=>{b.close();er(t.error);};});}
+const moTempo=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+function moBotao(){const b=$('#moToca');b.textContent=moAudio.paused?'Ouvir este trecho':'Parar o áudio';b.setAttribute('aria-pressed',moAudio.paused?'false':'true');}
+function paraMusOuve(){if(!moAudio.paused)moAudio.pause();moBotao();}
+function moUsa(id,f){if(moUrl)URL.revokeObjectURL(moUrl);moUrl=URL.createObjectURL(f);moDe=id;moAudio.src=moUrl;}
+function renderMusOuve(){
+  const ex=exAtual(),l=lista(sel.lista),box=$('#musOuve'),tem=!!(l.audio&&Array.isArray(ex.trecho));
+  box.hidden=!tem;
+  if(!tem){moTrecho=null;paraMusOuve();return;}
+  if(moTrecho&&(moTrecho[0]!==ex.trecho[0]||moTrecho[1]!==ex.trecho[1]))paraMusOuve();
+  moTrecho=ex.trecho;
+  $('#moVel').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===moVel?'true':'false'));
+  const faixa=`de ${moTempo(ex.trecho[0])} a ${moTempo(ex.trecho[1])}`;
+  if(moDe===l.id){$('#moTroca').hidden=false;$('#moInfo').textContent=`Trecho ${faixa}, repetindo.`;}
+  else{
+    $('#moTroca').hidden=true;$('#moInfo').textContent=`Trecho ${faixa}. Na primeira vez, escolha o MP3 do VS neste aparelho: "${l.audio}" (a versão sem voz também serve). Ele não sai daqui.`;
+    moLe(l.id).then(f=>{if(f&&lista(sel.lista).id===l.id&&moDe!==l.id){moUsa(l.id,f);renderMusOuve();}}).catch(()=>{});
+  }
+  moBotao();
+}
+function moComeca(){
+  if(!moTrecho)return;if(eng)parar();
+  const vai=()=>{moAudio.currentTime=moTrecho[0];moAudio.playbackRate=moVel;moAudio.preservesPitch=true;moAudio.play().then(moBotao).catch(()=>{$('#moInfo').textContent='Não consegui tocar este arquivo. Escolha outro MP3.';$('#moTroca').hidden=false;moBotao();});};
+  if(moAudio.readyState>=1)vai();else{moAudio.addEventListener('loadedmetadata',vai,{once:true});moAudio.load();}
+}
+moAudio.addEventListener('timeupdate',()=>{if(moTrecho&&!moAudio.paused&&(moAudio.currentTime>=moTrecho[1]||moAudio.currentTime<moTrecho[0]-1))moAudio.currentTime=moTrecho[0];});
+moAudio.addEventListener('ended',()=>{if(moTrecho)moComeca();});
+moAudio.addEventListener('pause',moBotao);
+$('#moToca').addEventListener('click',()=>{if(!moAudio.paused){paraMusOuve();return;}if(moDe===lista(sel.lista).id)moComeca();else $('#moArq').click();});
+$('#moTroca').addEventListener('click',()=>{paraMusOuve();$('#moArq').click();});
+$('#moVel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;moVel=+b.dataset.v;moAudio.playbackRate=moVel;renderMusOuve();});
+$('#moArq').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0],id=lista(sel.lista).id;e.target.value='';if(!f)return;
+  moUsa(id,f);renderMusOuve();moComeca();
+  moGrava(id,f).catch(()=>{$('#moInfo').textContent='O áudio toca agora, mas não coube na memória do navegador: vai pedir de novo na próxima vez.';});
+});
+
 /* ---------- Repertório do culto ----------
    As músicas que a igreja toca, com andamento, levada e virada do app. Duas fontes: as do site
    (conteudo/repertorio.json, iguais para todos) e as deste aparelho (LS 'musicas': a pessoa cria, edita e envia por
@@ -4100,7 +4161,9 @@ function cartaoMusica(m,minha){
   tr.addEventListener('click',()=>treinaMusica(m));ac.append(tr);
   const link=(txt,href,rot)=>{const a=el('a','btn-linha');a.href=href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=txt;a.setAttribute('aria-label',rot);ac.append(a);};
   if(m.link)link('Link salvo',m.link,`Abrir o link salvo de ${m.nome}`);
-  link('Partitura',buscaMusica(m,'partitura'),`Procurar a partitura de ${m.nome} na internet`);
+  /* quando a música tem as partes no app (grupo com o mesmo id), Partitura abre as partes daqui */
+  if(FOLHAS.some(l=>l.id===m.id)){const pp=el('button','btn-linha');pp.type='button';pp.textContent='Partitura por partes';pp.addEventListener('click',()=>{escolhe(m.id,0);mudaTela('treino');});ac.append(pp);}
+  else link('Partitura',buscaMusica(m,'partitura'),`Procurar a partitura de ${m.nome} na internet`);
   link('Vídeo',buscaMusica(m,'video'),`Procurar vídeos de ${m.nome} na internet`);
   if(minha){const ed=el('button','btn-linha');ed.type='button';ed.textContent='Editar';ed.addEventListener('click',()=>{musEdit=m.id;renderColecao();});ac.append(ed);}
   const en=el('button','btn-linha');en.type='button';en.textContent='Enviar';en.setAttribute('aria-label',`Enviar ${m.nome} por link`);
@@ -4166,7 +4229,7 @@ function formMusica(m){
 const ordemMusica=(a,b)=>a.nome.localeCompare(b.nome,'pt',{sensitivity:'base'});
 function renderRepertorio(box){
   const topo=el('div','lista rep-topo');
-  topo.innerHTML='<p class="rep-desc">As músicas do culto com o andamento, a levada e a virada. <b>Treinar</b> toca a levada e depois a virada no andamento da música. <b>Partitura</b> e <b>Vídeo</b> procuram a música na internet. Se não achar a partitura, escreva a levada em Meus exercícios e escolha ela aqui.</p>';
+  topo.innerHTML='<p class="rep-desc">As músicas do culto com o andamento, a levada e a virada. <b>Treinar</b> toca a levada e depois a virada no andamento da música. <b>Partitura por partes</b> abre intro, verso, refrão e viradas, com o botão <b>Ouvir na música</b>. <b>Partitura</b> e <b>Vídeo</b> procuram a música na internet. Se não achar a partitura, escreva a levada em Meus exercícios e escolha ela aqui.</p>';
   const ac=el('div','rep-acoes');
   const add=el('button','btn-primario');add.type='button';add.textContent='Adicionar música';add.disabled=musEdit==='nova';
   add.addEventListener('click',()=>{musEdit='nova';renderColecao();const i=$('.mus-form input[name="nome"]');if(i)i.focus();});

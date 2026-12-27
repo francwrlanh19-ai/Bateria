@@ -44,6 +44,13 @@
     "especial": true
   },
   {
+    "id": "culto-musicas",
+    "area": "levadas",
+    "nome": "Músicas do culto, por partes",
+    "descricao": "Intro, verso, refrão, ponte e viradas de cada louvor",
+    "cor": "--cym"
+  },
+  {
     "id": "pad",
     "area": "levadas",
     "nome": "Pad de louvor",
