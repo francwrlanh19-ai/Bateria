@@ -126,6 +126,7 @@ h1,h2,h3,p{margin:0}
 #moMais summary{cursor:pointer;padding:8px 0;font-weight:600;font-size:14.5px}
 #moMais .seg{width:fit-content}#moMais .leit-linha{justify-content:flex-start;margin-bottom:10px}
 #moBat[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.na-musica #escada,.na-musica .escada-legenda{display:none}
 .mus-ouve.tocando #moTit,.mus-ouve.tocando #moInfo,.mus-ouve.tocando #moMais{display:none}
 body.foco .leitura{display:none}
 .leitura>.btn-linha{justify-self:start;min-height:40px}
@@ -1907,6 +1908,7 @@ function iniciar(op){
        noDegrau:0,contagem:cfg.contagem,tipo:'contagem',ouvindo:true,fim:false,pend:null,fase:0,crashProx:true,crashAgora:false};
   if(cfg.lista&&cfg.sorteio&&!(op&&op.sessao)&&lista(sel.lista).exercicios.length>1){eng.ordem=novaOrdem(lista(sel.lista).exercicios.length,sel.ex);eng.iOrdem=0;}
   if(op&&op.sessao){eng.rotina=Object.assign({i:0,inicioT:eng.t},op.sessao);eng.faixa=faixaDe(eng.rotina.itens[0]);if(eng.faixa&&(cfg.progressao||eng.rotina.tipo==='musica'||eng.rotina.tipo==='plano'))eng.bpm=eng.faixa.ini;}
+  if(op&&op.bpmMus){eng.bpm=op.bpmMus;eng.fixoMus=true;}
   if(op&&op.mus){
     eng.rotina=null;eng.ordem=null;eng.bpm=op.mus.bpm;eng.contagem=op.mus.pr;eng.mus=op.mus;
     const g=ac.createGain();g.gain.value=0.85;g.connect(ac.destination);eng.mus.saida=g;
@@ -1944,7 +1946,7 @@ function agendaPasso(){
   if(eng.tipo==='contagem'||eng.mus)eng.calado=false;
   else if(inicioComp){eng.nComp=(eng.nComp||0)+1;const g=GAP[cfg.gap];eng.calado=!!g&&(eng.nComp-1)%(g[0]+g[1])>=g[0];}
   /* com a música, o clique e a contagem falada já vêm no MP3 do VS */
-  if(eng.mus){if(eng.tipo==='toca'&&cfg.musBat){const tr=trilhas(ex);for(const k in tr){const c=tr[k][p];if(hit(c)&&!mudo[k]&&INSTR[k])toca(k,t,notaContraste(c,comContraste(k,tr[k])));}}}
+  if(eng.mus){if(eng.tipo==='contagem'&&!eng.mus.vs){if(tempo)clique(t,nb===0,med);}else if(eng.tipo==='toca'&&cfg.musBat){const tr=trilhas(ex);for(const k in tr){const c=tr[k][p];if(hit(c)&&!mudo[k]&&INSTR[k])toca(k,t,notaContraste(c,comContraste(k,tr[k])));}}}
   else if(eng.tipo==='contagem'){if(tempo)clique(t,nb===0,med);}
   else if(!eng.calado){
     const suaVez=cfg.ouvir&&!eng.ouvindo;
@@ -2001,6 +2003,7 @@ function fimCompasso(){
   eng.noDegrau++;
   if(eng.noDegrau<precisa())return;
   eng.noDegrau=0;
+  if(eng.fixoMus&&!cfg.lista)return;
   registra(exDe(eng.lista,eng.ex),eng.bpm);
   if(cfg.leitTroca&&exDe(eng.lista,eng.ex).__leit){novaLeitura();fila.push({t:eng.t,releitura:true});}
   if(exDe(eng.lista,eng.ex).__mix){cfg.mixSemente=novaSemente();salvaCfg();fila.push({t:eng.t,releitura:true});}
@@ -2013,7 +2016,7 @@ function fimCompasso(){
   const proximo=()=>{if(sorteio){eng.iOrdem++;trocaEx(eng.ordem[eng.iOrdem]);}else trocaEx(eng.ex+1);};
   const recomeca=()=>{if(sorteio){eng.ordem=novaOrdem(l.exercicios.length,null,eng.ex);eng.iOrdem=0;trocaEx(eng.ordem[0]);}else trocaEx(0);};
   if(emLista&&!ult){proximo();return;}
-  if(!cfg.progressao){if(emLista&&varios)recomeca();return;}
+  if(!cfg.progressao||eng.fixoMus){if(emLista&&varios)recomeca();return;}
   if(eng.bpm>=fimBpm()){if(!eng.rotina)eng.fim=true;return;}
   eng.bpm=Math.min(fimBpm(),eng.bpm+Math.max(1,cfg.passo));
   if(emLista&&varios)recomeca();
@@ -2648,7 +2651,7 @@ function escolhe(lid,i,manterAba){
   if(eng&&eng.mus&&lid!==eng.lista)parar();
   if(eng){eng.pend={lista:lid,ex:i};if(eng.mus)musPrepara(lista(lid),lista(lid).exercicios[i]).catch(()=>{});}
   renderColecao();renderPartitura();renderPulsos();renderAjustes();
-  if(mudouLista&&!eng)renderAndamento();
+  if(!eng)renderAndamento();
 }
 function renderCabecalho(){
   const ex=exAtual(),l=lista(sel.lista);
@@ -2877,7 +2880,9 @@ function renderAndamento(){
     ds.forEach((b,i)=>{const d=el('span','degrau');d.style.setProperty('--h',(ds.length>1?24+76*i/(ds.length-1):100)+'%');e.append(d);});
     $('#escIni').textContent=ds[0]+' BPM';$('#escMeta').textContent='meta '+ds[ds.length-1]+' BPM';
   }
-  if(!eng){
+  const lm=lista(sel.lista),daMus=musTem(lm,exAtual());$('#escada').parentElement.classList.toggle('na-musica',daMus);
+  if(!eng&&daMus){mostraBpm(lm.bpmMusica*moVel);$('#estado').textContent='Pronto';$('#rep').textContent=moVel===1?'No andamento da música':`${Math.round(moVel*100)}% do andamento da música`;}
+  else if(!eng){
     mostraBpm(cfg.progressao?cfg.inicio:cfg.bpmFixo);
     if(cfg.progressao)atualizaEscada(cfg.inicio,0);
     $('#estado').textContent='Pronto';$('#rep').textContent=resumo();
@@ -3045,7 +3050,7 @@ function segurar(btn,fn){
 
 /* ---------- Transporte ---------- */
 function ajustaBpm(d){
-  if(eng&&eng.mus){const i=MO_VELS.indexOf(moVel)+d;if(MO_VELS[i])musVel(MO_VELS[i]);return;}
+  if(eng?eng.mus:musTem(lista(sel.lista),exAtual())){const i=MO_VELS.indexOf(moVel)+d;if(MO_VELS[i])musVel(MO_VELS[i]);return;}
   if(eng){eng.bpm=clamp(eng.bpm+d,30,300);mostraBpm(eng.bpm);if(cfg.progressao)atualizaEscada(eng.bpm,0);return;}
   mudaValor(cfg.progressao?'inicio':'bpmFixo',d);
 }
@@ -4093,16 +4098,88 @@ function linhaDitado(c,passo){
    conta com o compasso anterior do próprio VS (que já tem clique e guia), toca a parte e repete sem buraco; ao trocar de
    exercício, conta e entra na parte nova. O VS está na grade do bpmMusica, com 2 compassos de contagem no começo.
    O MP3 é escolhido no aparelho, fica no IndexedDB e nunca é enviado: o site é público e não guarda gravação de ninguém. */
-let moFile=null,moDe=null,moDur=0,moIdx=null,moVel=1,moPrep=0;
+let moDe=null,moIdx=null,moEst='',moDesl=0,moVs=true,moErro='',moVel=1,moPrep=0;   /* moEst: 'abre', 'ok' ou 'erro' */
 const MO_VELS=[0.6,0.8,1],moCache=new Map();
 function moBanco(){return new Promise((ok,er)=>{const r=indexedDB.open('bateria-audios',1);r.onupgradeneeded=()=>r.result.createObjectStore('mp3');r.onsuccess=()=>ok(r.result);r.onerror=()=>er(r.error);});}
 async function moLe(id){const b=await moBanco();return new Promise((ok,er)=>{const q=b.transaction('mp3').objectStore('mp3').get(id);q.onsuccess=()=>{b.close();ok(q.result||null);};q.onerror=()=>{b.close();er(q.error);};});}
 async function moGrava(id,f){const b=await moBanco();return new Promise((ok,er)=>{const t=b.transaction('mp3','readwrite');t.objectStore('mp3').put(f,id);t.oncomplete=()=>{b.close();ok();};t.onerror=()=>{b.close();er(t.error);};});}
 const moTempo=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-function moUsa(id,f){
-  moFile=f;moDe=id;moDur=0;moIdx=null;moCache.clear();
-  duracaoDe(f).then(d=>{if(moFile!==f)return;moDur=d;renderMusOuve();musAdianta();});
+/* abre o MP3 da música: pela duração sabe se é o VS; qualquer outra versão (saída do REAPER, original, cortada no começo) é
+   encaixada comparando as batidas dela com a "marca" da música. Devolve o que foi lido, ou lança o motivo */
+async function abreMp3(id,f){
+  const l=FOLHAS.find(x=>x.id===id);let ab;
+  try{ab=await f.arrayBuffer();}catch(e){throw new Error('Não consegui ler o arquivo. Se ele está no Drive ou no WhatsApp, baixe para o celular e escolha de novo em Downloads.');}
+  const X=await leIndice(ab);
+  if(durBate(l,X.dur))return {X,ab,desl:0,vs:true};
+  const e=encaixa(await batidas(X),l,X);
+  if(!e)throw new Error(`Não achei ${l.titulo} neste arquivo (${moTempo(X.dur)}). Escolha o MP3 dessa música.`);
+  return {X,ab,desl:e.desl,vs:false};
 }
+async function leIndice(ab){
+  const u=new Uint8Array(ab),I=indexaMp3(u);
+  if(I)return Object.assign({u,dur:Math.max(0,(I.off.length-1)*1152-I.atraso)/I.sr},I);
+  /* outro formato (m4a, wav, ogg): abre inteiro, com qualidade um pouco menor para caber na memória */
+  try{const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext,buf=await decodifica(new OAC(2,32000,32000),ab.slice(0));return {buf,dur:buf.duration};}
+  catch(e){throw new Error('Este arquivo não é um áudio que o navegador consegue abrir. Escolha o MP3.');}
+}
+/* força das batidas a cada 10 ms (graves e agudos), lendo o arquivo em pedaços */
+async function batidas(X){
+  const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext,out=[];let bx=0,ant=null;
+  const passa=(d,sr,de,ate)=>{
+    const h=sr/100,kb=1-Math.exp(-2*Math.PI*150/sr),kg=1-Math.exp(-2*Math.PI*2500/sr);let b=bx,g=0;
+    for(let q=Math.round(de/h);(q+1)*h<=ate;q++){
+      let eb=1e-7,ea=1e-7;const a=Math.round(q*h),z=Math.round((q+1)*h);
+      for(let i=a;i<z;i++){b+=kb*(d[i]-b);g+=kg*(d[i]-g);eb+=b*b;const y=d[i]-g;ea+=y*y;}
+      const v=[Math.log(eb/h+1e-6),Math.log(ea/h+1e-6)];
+      out.push(ant?Math.min(4,Math.max(0,v[0]-ant[0]))+Math.min(4,Math.max(0,v[1]-ant[1])):0);ant=v;
+    }
+  };
+  if(X.buf){passa(X.buf.getChannelData(0),X.buf.sampleRate,0,X.buf.length);return Float32Array.from(out);}
+  /* 1225 quadros = 32 s exatos a 44,1 kHz: os blocos de 10 ms continuam alinhados */
+  const T=1225,n=X.off.length-1;
+  for(let i=0;i<n;i+=T){
+    const i0=Math.max(0,i-10),dc=new OAC(1,X.sr,X.sr);
+    let buf;try{buf=await decodifica(dc,X.u.slice(X.off[i0],X.off[Math.min(n,i+T)]).buffer);}catch(e){for(let k=0;k<T*1152*100/X.sr;k++)out.push(0);continue;}
+    const de=(i-i0)*1152;passa(buf.getChannelData(0).subarray(de),X.sr,0,Math.min(T*1152,buf.length-de));
+  }
+  return Float32Array.from(out);
+}
+/* a marca vai no conteúdo: um número de 0 a 15 a cada 10 ms, dois por byte. Não é áudio e não dá para ouvir nada com ela */
+function leMarca(l){const b=atob(l.marca),m=new Float32Array(b.length*2);for(let i=0;i<b.length;i++){const c=b.charCodeAt(i);m[2*i]=c>>4;m[2*i+1]=c&15;}return m;}
+function encaixa(F,l,X){
+  if(!l.marca||F.length<500)return null;
+  const M=leMarca(l),K=5,red=a=>{const o=new Float32Array(Math.floor(a.length/K));for(let i=0;i<o.length;i++){let v=0;for(let k=0;k<K;k++)v=Math.max(v,a[i*K+k]);o[i]=v;}return o;};
+  const cor=(m,f,d)=>{   /* d: quanto o arquivo está atrasado em relação ao VS */
+    const a=Math.max(0,-d),z=Math.min(m.length,f.length-d),n=z-a;if(n<f.length*0.3&&n<m.length*0.3)return -1;
+    let sm=0,sf=0,mm=0,ff=0,mf=0;for(let i=a;i<z;i++){const x=m[i],y=f[i+d];sm+=x;sf+=y;mm+=x*x;ff+=y*y;mf+=x*y;}
+    return (mf-sm*sf/n)/Math.sqrt((mm-sm*sm/n)*(ff-sf*sf/n)+1e-9);
+  };
+  /* até 90 s para cada lado; confere de perto os melhores candidatos, para não encaixar uma batida ao lado */
+  const m=red(M),f=red(F),L=1800,T=[];
+  for(let d=-L;d<=L;d++){const c=cor(m,f,d);if(c>-1)T.push([c,d]);}
+  T.sort((x,y)=>y[0]-x[0]);
+  const C={},v=d=>C[d]!=null?C[d]:(C[d]=cor(M,F,d));let fino=0,nf=-1;const vistos=[];
+  for(const [,d] of T){
+    if(vistos.some(x=>Math.abs(x-d)<3))continue;vistos.push(d);
+    for(let e=d*K-10;e<=d*K+10;e++){const c=v(e);if(c>nf){nf=c;fino=e;}}
+    if(vistos.length>=16||nf>0.6)break;
+  }
+  v(fino-1);v(fino+1);
+  const a=C[fino-1],b=C[fino+1];let fr=0;if(a!=null&&b!=null&&2*nf-a-b>1e-6)fr=clamp((b-a)/(2*(2*nf-a-b)),-0.5,0.5);
+  /* a marca foi feita de um MP3 com 1105 amostras de atraso do codificador */
+  const r={desl:(fino+fr)/100-(X.atraso?X.atraso/X.sr:0)+1105/44100,nota:nf};encaixa.ult=r;
+  return nf>=0.25?r:null;
+}
+async function moUsa(id,f,info){
+  moDe=id;moEst='abre';moErro='';moIdx=null;moCache.clear();const eu=moUsa.vez=(moUsa.vez||0)+1;
+  renderMusOuve();
+  try{
+    let R;if(info&&info.desl!=null)R={X:await leIndice(await f.arrayBuffer()),desl:info.desl,vs:info.vs};else R=await abreMp3(id,f);
+    if(eu!==moUsa.vez)return R;
+    moIdx=R.X;moDesl=R.desl;moVs=R.vs;moEst='ok';renderMusOuve();return R;
+  }catch(e){if(eu===moUsa.vez){moEst='erro';moErro=e.message||'Não consegui abrir este arquivo.';renderMusOuve();}return null;}
+}
+async function moSalva(id,R){try{await moGrava(id,new Blob([R.ab],{type:'audio/mpeg'}));await moGrava('info:'+id,{desl:R.desl,vs:R.vs});return true;}catch(e){return false;}}
 /* quadros do MP3: a posição de cada um no arquivo, para decodificar só o pedaço da parte (a música inteira não cabe na memória do celular) */
 function indexaMp3(u){
   let p=0,n=0,sr=0,atraso=0;const off=[];
@@ -4150,21 +4227,21 @@ const musChave=ex=>`${moDe}|${ex.id}|${moVel}|${musPr()}`;
 function musPrepara(l,ex){
   const ch=musChave(ex);let p=moCache.get(ch);
   if(p)return p;
-  const f=moFile,vel=moVel,pr=musPr();
+  const X=moIdx,desl=moDesl,vs=moVs,vel=moVel,pr=musPr();
   p=(async()=>{
+    await null;   /* garante que p já existe quando a função termina */
     const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext,dc=new OAC(2,44100,44100);   /* decodifica sem precisar do toque na tela */
-    if(!moIdx){const ab=await f.arrayBuffer();moIdx=Object.assign({u:new Uint8Array(ab)},indexaMp3(new Uint8Array(ab))||{});}
-    const X=moIdx,bar=240/l.bpmMusica,[b,n]=ex.parte,t0=(b+1-pr)*bar,dur=(n+pr)*bar,sobra=0.05;
+    const bar=240/l.bpmMusica,[b,n]=ex.parte,t0=(b+1-pr)*bar+desl,dur=(n+pr)*bar,sobra=0.05;
     let buf,ini;
     if(X.off){
-      const r0=t0*X.sr+X.atraso,i0=Math.max(0,Math.floor(r0/1152)-10),i1=Math.min(X.off.length-1,Math.ceil((r0+(dur+0.3)*X.sr)/1152)+2);
+      const r0=t0*X.sr+X.atraso,i0=clamp(Math.floor(r0/1152)-10,0,X.off.length-2),i1=clamp(Math.ceil((r0+(dur+0.3)*X.sr)/1152)+2,i0+1,X.off.length-1);
       buf=await decodifica(dc,X.u.slice(X.off[i0],X.off[i1]).buffer);ini=(r0-i0*1152)/X.sr;
-    }else{buf=await decodifica(dc,X.u.slice().buffer);ini=t0;}
+    }else{buf=X.buf;ini=t0;}
     const sr=buf.sampleRate,a=Math.round(ini*sr),chs=[];
-    for(let c=0;c<Math.min(2,buf.numberOfChannels);c++)chs.push(buf.getChannelData(c).slice(a,a+Math.ceil((dur+0.25)*sr)));
+    for(let c=0;c<Math.min(2,buf.numberOfChannels);c++){const y=new Float32Array(Math.ceil((dur+0.25)*sr)),d=buf.getChannelData(c);y.set(d.subarray(Math.max(0,a),Math.max(0,a+y.length)),Math.max(0,-a));chs.push(y);}
     const tam=Math.round((dur/vel+sobra)*sr),y=estica(chs,vel,sr,tam),out=dc.createBuffer(y.length,tam,sr);
     y.forEach((c,k)=>out.getChannelData(k).set(c));
-    const r={buf:out,ex,pr,total:n,antes:ex.parte[2]||0,barras:ex.barras||1,bpm:l.bpmMusica*vel,compasso:bar/vel};
+    const r={buf:out,ex,pr,vs,total:n,antes:ex.parte[2]||0,barras:ex.barras||1,bpm:l.bpmMusica*vel,compasso:bar/vel};
     p.pronto=r;return r;
   })();
   p.catch(()=>moCache.delete(ch));
@@ -4172,7 +4249,7 @@ function musPrepara(l,ex){
   return p;
 }
 const musTem=(l,ex)=>!!(l.audio&&l.bpmMusica&&Array.isArray(ex.parte));
-const musPode=()=>{const l=lista(sel.lista);return cfg.comMus!==false&&moDe===l.id&&durBate(l,moDur)&&musTem(l,exAtual());};
+const musPode=()=>{const l=lista(sel.lista);return cfg.comMus!==false&&moDe===l.id&&moEst==='ok'&&musTem(l,exAtual());};
 /* deixa pronta a parte aberta (e a seguinte), para o Tocar e a troca saírem na hora */
 let moEspera=null;
 function musAdianta(){
@@ -4186,7 +4263,9 @@ function musAdianta(){
 function tocar(){
   if(eng){parar();return;}
   if(moPrep){moPrep=0;renderAndamento();return;}
-  if(musPode())iniciarMus();else iniciar();
+  if(musPode())iniciarMus();
+  else if(moEst==='abre'&&moDe===sel.lista&&cfg.comMus!==false){const eu=moPrep=Math.random()+1;audio();$('#estado').textContent='Abrindo o MP3';const v=setInterval(()=>{if(moPrep!==eu||eng){clearInterval(v);return;}if(moEst!=='abre'){clearInterval(v);moPrep=0;tocar();}},100);}
+  else iniciar(musTem(lista(sel.lista),exAtual())?{bpmMus:lista(sel.lista).bpmMusica*moVel}:undefined);
 }
 async function iniciarMus(){
   const eu=moPrep=Date.now()+Math.random();audio();pedirTela();
@@ -4223,22 +4302,22 @@ function musCompasso(){
   if(m.k===0&&m.volta>0)musSoa(eng.t,m.pr*m.compasso);
   eng.tipo=m.k<m.antes?'levada':'toca';eng.crashAgora=false;
 }
-function musVel(v){const t=eng&&eng.mus;moVel=v;if(t)parar();renderMusOuve();if(t)iniciarMus();else musAdianta();}
+function musVel(v){const t=eng&&eng.mus;moVel=v;if(t)parar();renderMusOuve();if(t)iniciarMus();else{if(eng&&eng.fixoMus)eng.bpm=lista(eng.lista).bpmMusica*v;renderAndamento();musAdianta();}}
 function renderMusOuve(){
   const ex=exAtual(),l=lista(sel.lista),box=$('#musOuve'),tem=musTem(l,ex);
   box.hidden=!tem;if(!tem)return;
-  const meu=moDe===l.id,bate=meu&&durBate(l,moDur),com=cfg.comMus!==false,faixa=`de ${moTempo(ex.trecho[0])} a ${moTempo(ex.trecho[1])}`;
-  $('#moToca').hidden=meu;$('#moTroca').hidden=!meu;$('#moCom').hidden=!bate;$('#moVel').hidden=$('#moBat').hidden=!bate||!com;
+  const meu=moDe===l.id,bate=meu&&moEst==='ok',com=cfg.comMus!==false,faixa=`de ${moTempo(ex.trecho[0])} a ${moTempo(ex.trecho[1])}`;
+  $('#moToca').hidden=meu&&moEst!=='erro';$('#moTroca').hidden=!meu;$('#moCom').hidden=!bate;$('#moBat').hidden=!bate||!com;
   const ip=l.exercicios.findIndex(x=>x.id===ex.id);$('#moAnt').disabled=ip<=0;$('#moProx').disabled=ip>=l.exercicios.length-1;
   $$('#moVel button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===moVel?'true':'false'));
   $$('#moCom button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='1')===com?'true':'false'));
   $('#moBat').setAttribute('aria-pressed',cfg.musBat?'true':'false');
   $('#moInfo').textContent=!meu?`Na primeira vez, escolha o MP3 do VS neste aparelho: "${l.audio}" (a versão sem voz também serve). Ele não sai daqui.`
-    :!moDur?'Abrindo o MP3...'
-    :!bate?`Este MP3 tem ${moTempo(moDur)} e o VS desta música tem ${moTempo(l.duracoes[0])}. Troque pelo MP3 do VS.`
-    :com?`VS reconhecido. O Tocar conta, toca esta parte (${faixa}) e repete.`
+    :moEst==='abre'?'Abrindo o MP3 e procurando a música nele...'
+    :moEst==='erro'?moErro
+    :com?`${moVs?'VS reconhecido':'Música encontrada neste arquivo'}. O Tocar conta, toca esta parte (${faixa}) e repete.`
     :'O Tocar toca só a partitura, no andamento escolhido.';
-  if(!meu)moLe(l.id).then(f=>{if(f&&lista(sel.lista).id===l.id&&moDe!==l.id){moUsa(l.id,f);renderMusOuve();}}).catch(()=>{});
+  if(!meu)Promise.all([moLe(l.id),moLe('info:'+l.id)]).then(([f,info])=>{if(f&&lista(sel.lista).id===l.id&&moDe!==l.id)moUsa(l.id,f,info);}).catch(()=>{});
   else musAdianta();
   renderTimbre();
 }
@@ -4246,13 +4325,8 @@ function renderMusOuve(){
 const soLetras=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const palavrasMus=l=>soLetras(l.audio.replace(/ - .*$/,'').replace(/^\d+ */,'').replace(/\.mp3$/i,'')).split(' ').filter(w=>w.length>2);
 /* cada VS tem uma duração própria: por ela o app reconhece a música mesmo se o arquivo mudou de nome */
-const DUR_FOLGA=1.5;
+const DUR_FOLGA=0.12;
 const durBate=(l,d)=>!!(l&&Array.isArray(l.duracoes)&&d&&l.duracoes.some(x=>Math.abs(x-d)<=DUR_FOLGA));
-function duracaoDe(f){return new Promise(ok=>{
-  const a=new Audio(),u=URL.createObjectURL(f);let feito=false;
-  const fim=d=>{if(feito)return;feito=true;URL.revokeObjectURL(u);ok(isFinite(d)?d:0);};
-  a.preload='metadata';a.onloadedmetadata=()=>fim(a.duration);a.onerror=()=>fim(0);setTimeout(()=>fim(0),8000);a.src=u;
-});}
 function musicaDoArquivo(nome){
   const n=' '+soLetras(nome)+' ';let m=null,nota=0;
   FOLHAS.filter(l=>l.audio).forEach(l=>{const w=palavrasMus(l),q=w.filter(x=>n.includes(' '+x+' ')).length/w.length;if(q>nota){nota=q;m=l;}});
@@ -4273,8 +4347,13 @@ async function recebeArquivos(fs){
   const ok=[],nao=[];let tim=0;
   for(const f of fs){
     if(/json/i.test(f.type)||/\.json(\.txt)?$/i.test(f.name)){const n=await guardaTimbres(f).catch(()=>0);if(n)tim=n;else nao.push(f.name);continue;}
-    const d=await duracaoDe(f),l=FOLHAS.find(x=>durBate(x,d));if(!l){const q=musicaDoArquivo(f.name);nao.push(f.name+(q&&d?` (tem ${moTempo(d)}; o VS tem ${moTempo(q.duracoes[0])})`:''));continue;}
-    try{await moGrava(l.id,f);if(moDe===l.id){if(eng)parar();moDe=null;}ok.push(l.nome||l.titulo);}catch(e){nao.push(f.name);}
+    try{
+      const ab=await f.arrayBuffer(),X=await leIndice(ab);let l=FOLHAS.find(x=>durBate(x,X.dur)),R=l?{X,ab,desl:0,vs:true}:null;
+      if(!l){const F=await batidas(X),q=musicaDoArquivo(f.name),t=FOLHAS.filter(x=>x.marca).map(x=>({x,e:encaixa(F,x,X)})).filter(o=>o.e).sort((a,b)=>b.e.nota-a.e.nota);
+        const o=(q&&t.find(o=>o.x.id===q.id))||t[0];if(o){l=o.x;R={X,ab,desl:o.e.desl,vs:false};}}
+      if(!l){nao.push(`${f.name} (${moTempo(X.dur)})`);continue;}
+      if(await moSalva(l.id,R)){if(moDe===l.id){if(eng)parar();moDe=null;}ok.push(l.titulo);}else nao.push(`${f.name} (sem espaço no navegador)`);
+    }catch(e){nao.push(`${f.name} (não consegui ler; baixe para o celular antes)`);}
   }
   const p=[];
   if(ok.length)p.push(`MP3 guardado: ${ok.join(', ')}.`);
@@ -4315,11 +4394,10 @@ $('#tmSel').addEventListener('click',e=>{
 });
 $('#moArq').addEventListener('change',e=>{
   const f=e.target.files&&e.target.files[0],id=lista(sel.lista).id;e.target.value='';if(!f)return;
-  duracaoDe(f).then(d=>{
-  const outra=!durBate(lista(id),d)&&FOLHAS.find(x=>durBate(x,d));
-  if(outra){moGrava(outra.id,f).then(()=>{$('#moInfo').textContent=`Este é o VS de ${outra.titulo||outra.nome}. Guardei nessa música; aqui, escolha o de ${lista(id).titulo||lista(id).nome}.`;}).catch(()=>{});return;}
-  if(eng)parar();moUsa(id,f);renderMusOuve();
-  moGrava(id,f).catch(()=>{$('#moInfo').textContent='A música toca agora, mas não coube na memória do navegador: vai pedir de novo na próxima vez.';});
+  if(eng)parar();
+  moUsa(id,f).then(async R=>{
+    if(!R||!R.ab)return;
+    if(!await moSalva(id,R))$('#moInfo').textContent='A música toca agora, mas não coube na memória do navegador: vai pedir de novo na próxima vez.';
   });
 });
 
