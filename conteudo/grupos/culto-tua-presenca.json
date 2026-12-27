@@ -1,0 +1,225 @@
+{
+ "id": "culto-tua-presenca",
+ "categoria": "culto-musicas",
+ "ordem": 30,
+ "titulo": "Tua presença vale mais",
+ "descricao": "Os Bravos, 66 BPM. As partes, na ordem: Intro, verso 1 e refrão 1 sem bateria, verso 2 (1), refrão 2 (2, 3), ponte começa vazia e cresce (4, 5, 6), refrão 3 (7, 8), ponte de novo (6, 9), refrão final (10, 11) e a bateria para. Tirado da gravação por computador: confira de ouvido.",
+ "fonte": "Gravação de Os Bravos",
+ "andamento": {
+  "inicio": 46,
+  "fim": 66,
+  "bpmFixo": 66
+ },
+ "audio": "3 Tua presenca vale mais - com voz.mp3",
+ "exercicios": [
+  {
+   "id": "cpr-1",
+   "num": 1,
+   "nome": "Verso 2, a bateria entra (conferir)",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "trilhas": {
+    "hh": "xxxxxxxxxxxxxxxx",
+    "sn": "............X...",
+    "bd": "X..X............"
+   },
+   "trecho": [
+    160.0,
+    170.91
+   ]
+  },
+  {
+   "id": "cpr-2",
+   "num": 2,
+   "nome": "Refrão 2: com tons (conferir)",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "barras": 2,
+   "trilhas": {
+    "sn": "............X...................",
+    "t1": ".........................x.x....",
+    "ft": ".............................xx.",
+    "bd": "X..X............X..X...........X"
+   },
+   "trecho": [
+    174.55,
+    196.36
+   ]
+  },
+  {
+   "id": "cpr-3",
+   "num": 3,
+   "nome": "Virada no meio do refrão 2",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "trilhas": {
+    "sn": "..x.....X.......",
+    "ft": ".............xx.",
+    "bd": "X..X..XX.XX.X..X"
+   },
+   "trecho": [
+    196.36,
+    203.64
+   ]
+  },
+  {
+   "id": "cpr-4",
+   "num": 4,
+   "nome": "Ponte, quando a banda entra (conferir)",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "trilhas": {
+    "sn": "............X...",
+    "t1": "...x............",
+    "ft": "......x.x.......",
+    "bd": "X...X...X..X...X"
+   },
+   "trecho": [
+    261.82,
+    272.73
+   ]
+  },
+  {
+   "id": "cpr-5",
+   "num": 5,
+   "nome": "Virada da ponte",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "trilhas": {
+    "sn": "..XX.X..X..X..X.",
+    "bd": "X..X..XX.XX.XX.."
+   },
+   "trecho": [
+    269.09,
+    276.36
+   ]
+  },
+  {
+   "id": "cpr-6",
+   "num": 6,
+   "nome": "Ponte: bumbo em colcheia",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "trilhas": {
+    "bd": "X.X.X.X.X.X.X.X."
+   },
+   "trecho": [
+    349.09,
+    378.18
+   ]
+  },
+  {
+   "id": "cpr-7",
+   "num": 7,
+   "nome": "Refrão 3",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "barras": 2,
+   "trilhas": {
+    "sn": "............X...........X.......",
+    "ft": ".............................xx.",
+    "bd": "X.....X.X..X....X..X..XX.XX.X..X"
+   },
+   "trecho": [
+    298.18,
+    305.45
+   ]
+  },
+  {
+   "id": "cpr-8",
+   "num": 8,
+   "nome": "Virada do refrão 3",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "trilhas": {
+    "sn": "..X..X..X..X..X.",
+    "bd": "X..X..XX.XX.XX.X"
+   },
+   "trecho": [
+    334.55,
+    341.82
+   ]
+  },
+  {
+   "id": "cpr-9",
+   "num": 9,
+   "nome": "Ponte de novo: bumbo em semicolcheia",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "trilhas": {
+    "bd": "XxxxXxxxXxxxXxxx"
+   },
+   "trecho": [
+    378.18,
+    392.73
+   ]
+  },
+  {
+   "id": "cpr-10",
+   "num": 10,
+   "nome": "Refrão final",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "barras": 2,
+   "trilhas": {
+    "sn": "....X....X..X.......X....X..X...",
+    "ft": ".............................xxx",
+    "bd": "X.X.....X.X..X.XX.X.....X.XX...X"
+   },
+   "trecho": [
+    407.27,
+    429.09
+   ]
+  },
+  {
+   "id": "cpr-11",
+   "num": 11,
+   "nome": "Tons até a bateria parar",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "barras": 2,
+   "trilhas": {
+    "t1": "...x........x......x............",
+    "ft": "......xx..............xx..xxxxxx",
+    "bd": "X...X...X..X...XX...X..X........"
+   },
+   "trecho": [
+    429.09,
+    436.36
+   ]
+  }
+ ]
+}
