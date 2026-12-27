@@ -3,7 +3,7 @@
  "categoria": "culto-musicas",
  "ordem": 20,
  "titulo": "Ruja o Leão + Que se abram os céus",
- "descricao": "Isaias Saad e Nívea Soares, 69 BPM. As partes, na ordem: Verso 1 e refrão 1 sem bateria, verso 2 (1, 2), refrão 2 (3, 4, 5, 6), instrumental (5, 6), ponte baixa e depois sobe (7), refrão 3 (5, 6), instrumental (8), Que se abram os céus (9, 10), repete (11, 12), instrumental (13). Tirado da gravação por computador: confira de ouvido.",
+ "descricao": "Isaias Saad e Nívea Soares, 69 BPM. Verso 1 e refrão 1 sem bateria, verso 2, refrão 2, instrumental, ponte baixa e depois sobe, refrão 3, instrumental, Que se abram os céus, repete mais forte e instrumental final. As partes seguem a ordem da música. Tirado da gravação por computador: confira de ouvido.",
  "fonte": "Gravação de Isaias Saad e Nívea Soares",
  "andamento": {
   "inicio": 48,
@@ -44,73 +44,82 @@
   {
    "id": "crl-2",
    "num": 2,
-   "nome": "Virada para o refrão 2",
+   "nome": "Verso 2 inteiro, com a virada",
    "compasso": [
     4,
     4
    ],
    "sub": 4,
    "trilhas": {
-    "sn": "....X...X.......",
-    "t1": ".........x......",
-    "ft": "..........xxx...",
-    "bd": "X......x....x..."
+    "hh": "x.x.x...x.x.x...x.x.x...x.x.x...x.x.x...x.x.x...x.x.x...x.x.x...x.x.x...x.x.x...x.x.x...x.x.x...x.x.x...x.x.x...................",
+    "sn": "....X.......x.......X.......X.......X.......X.......X.......X.......X.......X.......X.......X.......X.......X.......X...X.......",
+    "t1": ".........................................................................................................................x......",
+    "ft": "..........................................................................................................................xxx...",
+    "bd": "x......xx.......x......xx.......x......xx.......x...............x......xx.......x......xx.......x......xx.......x......x....x..."
    },
    "trecho": [
-    104.35,
+    83.48,
     111.3
    ],
    "parte": [
-    29,
-    2,
-    1
-   ]
+    23,
+    8,
+    0
+   ],
+   "barras": 8
   },
   {
    "id": "crl-3",
    "num": 3,
-   "nome": "Refrão 2, primeira vez: bumbo em colcheia (conferir)",
+   "nome": "Refrão 2, primeira metade, com a virada longa (conferir)",
    "compasso": [
     4,
     4
    ],
    "sub": 4,
    "trilhas": {
-    "bd": "X.X.X.X.X.X.X.X."
+    "sn": "............................X...........................X..X....................X..X............x.......X.......X.....xxXXX.X...",
+    "t1": "...........xx................x...............................................x..................................................",
+    "ft": ".............x................x..............................xxx..............xx.............................................xxx",
+    "bd": "x..............xx..x........x..xx....x.xx.......x......x.xx.x..xx.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.xx.xxxxxxxxxxx...x"
    },
    "trecho": [
-    125.22,
-    135.65
+    111.3,
+    139.13
    ],
    "parte": [
-    35,
-    3,
+    31,
+    8,
     0
-   ]
+   ],
+   "barras": 8
   },
   {
    "id": "crl-4",
    "num": 4,
-   "nome": "Virada longa do refrão",
+   "nome": "Refrão 2, segunda metade, com a virada longa",
    "compasso": [
     4,
     4
    ],
    "sub": 4,
    "trilhas": {
-    "sn": "X.....xxXXX.X...",
-    "ft": ".............xxx",
-    "bd": ".xxxxxxxxxxx...x"
+    "ho": "x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...................",
+    "sn": "....X.......X.......X.......X.......X.X.....X....X..X..X..XXX.......X.......X.......X....X..X.......X.X..X..X...X....xxxx.xxx...",
+    "t1": ".............................................................................................................x..................",
+    "ft": ".............................................................xxx..............................................x...........xxxxxx",
+    "bd": "x.x....xx.x.....x..x....x.x.....x.x....xx.x..x..x.xx.xx.xx.....xx.x.....x.x....xx..x....x.x..x.xx.x....xx.xx...x.xxxxxxxxx.....x"
    },
    "trecho": [
-    135.65,
-    139.13
+    139.13,
+    166.96
    ],
    "parte": [
-    38,
-    1,
+    39,
+    8,
     0
-   ]
+   ],
+   "barras": 8
   },
   {
    "id": "crl-5",
@@ -129,37 +138,39 @@
    },
    "trecho": [
     166.96,
-    180.87
+    194.78
    ],
    "parte": [
     47,
-    4,
+    8,
     0
    ]
   },
   {
    "id": "crl-6",
    "num": 6,
-   "nome": "Virada da levada do refrão",
+   "nome": "Instrumental 1: levada com viradas",
    "compasso": [
     4,
     4
    ],
    "sub": 4,
    "trilhas": {
-    "sn": ".X..X..X..XXX...",
-    "ft": ".............xxx",
-    "bd": "X.XX.XX.XX.....X"
+    "ho": "x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...................",
+    "sn": "....X.X..X..X.......X.X.....X.......X.X..X..XXX..X..X..X..XXXx......X.X..X..XXX.....X.X..X..XXX.....X.X.....X.......X..X........",
+    "ft": ".............................................................xxx............................................................xxxx",
+    "bd": "x.x....xx.xx...xx.x......xx....xx.x....xx.xx...xx.xx.x..xx.....xx.x....xx.xx...xx.x....x..xx...xx.x.....x.x..x.xx.xx.xx.xx......"
    },
    "trecho": [
-    173.91,
-    180.87
+    166.96,
+    194.78
    ],
    "parte": [
-    49,
-    2,
-    1
-   ]
+    47,
+    8,
+    0
+   ],
+   "barras": 8
   },
   {
    "id": "crl-7",
@@ -171,21 +182,22 @@
    ],
    "sub": 4,
    "trilhas": {
-    "sn": "....X.......X...",
-    "t1": "..x.............",
-    "t2": ".x..............",
-    "ft": "x..x...xxx......",
-    "bd": "X.X..XX.X.XX.X.X"
+    "sn": "....X.......X.......X.......X.......X.......X.......x.......X...X...............X...........XXXXX....xXxX.......X....xxXXX..X...",
+    "t1": "..x...............................x......................xx..................xx.................................................",
+    "t2": ".x................x.............................................................................................................",
+    "ft": "x..x...xxx......x..x...xx.x........x...x.x.......x.xx.xx...xx.xx...............x..............................................xx",
+    "bd": "x.x..xx.x.xx.x.x...x.xx.x.x.xx.xx.x..xx.x.xx.x.xx.xx.xx.x.......x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.xx.xxxxxxxxxxx.x.x"
    },
    "trecho": [
     222.61,
-    236.52
+    250.43
    ],
    "parte": [
     63,
-    4,
+    8,
     0
-   ]
+   ],
+   "barras": 8
   },
   {
    "id": "crl-8",
@@ -237,26 +249,29 @@
   {
    "id": "crl-10",
    "num": 10,
-   "nome": "Virada para a repetição",
+   "nome": "Que se abram os céus: fim, com a virada",
    "compasso": [
     4,
     4
    ],
    "sub": 4,
    "trilhas": {
-    "sn": "X..X..X.........",
-    "ft": "............xx..",
-    "bd": ".XX.XX.XXXXX...."
+    "hh": "..x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.................",
+    "cr": "X...............................................................................................................................",
+    "sn": "............X...............X...............X.........X.......X.x........xxXx...X.........xXX...X.........xxx...X..X..X.........",
+    "ft": ".............................................................................xxx.............xxx............................xx..",
+    "bd": "x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.xxx.x.x.x.x.x.x.x.x.x.xxxxxxxxxxxxxxxxxxxxxxxxx..x.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.xx.xx.xxxxx...."
    },
    "trecho": [
-    354.78,
+    333.91,
     361.74
    ],
    "parte": [
-    101,
-    2,
-    1
-   ]
+    95,
+    8,
+    0
+   ],
+   "barras": 8
   },
   {
    "id": "crl-11",
@@ -284,50 +299,55 @@
   {
    "id": "crl-12",
    "num": 12,
-   "nome": "Que se abram, repete: mais forte",
+   "nome": "Que se abram, repete: mais forte, até a virada",
    "compasso": [
     4,
     4
    ],
    "sub": 4,
-   "barras": 2,
+   "barras": 8,
    "trilhas": {
-    "sn": "X..X..X.X..X..X....X..X.X..X..X.",
-    "bd": ".XX.XX.X.XX.XX..XXX.XX.X.XX.XX.X"
+    "sn": "X..X..X..X..Xx..X..X..X..X..XX.X...X..X.X..X....X..X..X..X..xXXXX..X..X.X..X..XX...X..X.X..X..X....X..X.X..X....X.....xXxxXXX...",
+    "t1": ".............x..................................................................................................................",
+    "ft": "..............x..............................xxx.............................................................................xxx",
+    "bd": ".xx.xx.xx.xx...x.xx.xx.xx.xx..x.xxx.xx.x.xx.x..x.xx.xx.xx.xx.....xx.xx.x.xx.xx..xxx.xx.x.xx.xx.xx.x.xx.x.xx.xx.x.xxxxxxxxxxxx..x"
    },
    "trecho": [
-    403.48,
+    389.57,
     417.39
    ],
    "parte": [
-    115,
-    4,
+    111,
+    8,
     0
    ]
   },
   {
    "id": "crl-13",
    "num": 13,
-   "nome": "Instrumental 3: caixa a cada 3",
+   "nome": "Instrumental 3 até o final",
    "compasso": [
     4,
     4
    ],
    "sub": 4,
    "trilhas": {
-    "sn": "X..X..X..X..X...",
-    "ft": ".............xxx",
-    "bd": ".XX.XX.XX.XX...X"
+    "sn": "X..X..X..X..X...X..X..X..X..XXX....X..X..X..X...X..X..X..X..x.x.....X.X..X..XXX.....X.X..X..XXXX....X.X..X..X...................",
+    "t1": ".............................................................................................................xx.................",
+    "t2": "...............................................................................................................x................",
+    "ft": ".............xxx.............................xxx.............xxx................................................................",
+    "bd": ".xx.xx.xx.xx...x.xx.xx.xx.xx....xxx.xx.xx.xx...x.xx.xx.xx.xx.x.xxxxx.x.xx.xx...xx.xx.x.xx.xx....x.xx...xx.xx....x..............."
    },
    "trecho": [
     417.39,
-    431.3
+    445.22
    ],
    "parte": [
     119,
-    4,
+    8,
     0
-   ]
+   ],
+   "barras": 8
   }
  ]
 }

@@ -125,7 +125,8 @@ h1,h2,h3,p{margin:0}
 #moNav{flex-wrap:nowrap;gap:6px}#moNav .seg{flex:none}#moNav .btn-linha{min-height:44px;padding-inline:9px}#moNav .seg button{padding-inline:7px}
 #moMais summary{cursor:pointer;padding:8px 0;font-weight:600;font-size:14.5px}
 #moMais .seg{width:fit-content}#moMais .leit-linha{justify-content:flex-start;margin-bottom:10px}
-#moBat[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+#moMix{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;font-size:14px;font-weight:600;margin-top:8px}#moMix[hidden]{display:none}#moMix input{width:100%;height:32px;accent-color:var(--bd)}
+.folha-longa .grade:not(.editando){display:none}
 .na-musica #escada,.na-musica .escada-legenda{display:none}
 .mus-ouve.tocando #moTit,.mus-ouve.tocando #moInfo,.mus-ouve.tocando #moMais{display:none}
 body.foco .leitura{display:none}
@@ -1078,6 +1079,7 @@ body.leitor.pad-aberto .papel{padding-right:calc(98px + min(380px,42vw) + env(sa
           </div>
           <button type="button" class="btn-linha" id="moProx" aria-label="Próxima parte">Parte ›</button>
         </div>
+        <label id="moMix"><span>Música</span><input type="range" id="moMixV" min="0" max="100" step="5" aria-label="Volume: música ou bateria"><span>Bateria</span></label>
         <p class="nota" id="moInfo" role="status"></p>
         <input type="file" id="moArq" accept="audio/*,.mp3" hidden>
         <details id="moMais">
@@ -1087,7 +1089,6 @@ body.leitor.pad-aberto .papel{padding-right:calc(98px + min(380px,42vw) + env(sa
               <button type="button" data-v="1">Com a música</button>
               <button type="button" data-v="0">Só a partitura</button>
             </div>
-            <button type="button" class="btn-linha" id="moBat" aria-pressed="false">Bateria do app junto</button>
             <button type="button" class="btn-linha" id="moTroca">Trocar o MP3</button>
           </div>
           <p class="lev-tit" id="tmTit">Timbre da bateria do app</p>
@@ -1697,14 +1698,14 @@ let abaAtiva=abaDe(lista(sel.lista));
 let memoAba=LS.get('memoAba',{});
 
 /* ---------- Áudio ---------- */
-let ac=null,comp=null,sessao=null,busG=null,busC=null,ruido=null,chokeAberto=null;
+let ac=null,comp=null,limG=null,sessao=null,busG=null,busC=null,ruido=null,chokeAberto=null;
 function audio(){
   if(!ac){
     try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
     const AC=window.AudioContext||window.webkitAudioContext;
     ac=new AC({latencyHint:'interactive'});
     comp=ac.createDynamicsCompressor();comp.threshold.value=-14;comp.knee.value=10;comp.ratio.value=3;comp.attack.value=0.006;comp.release.value=0.2;
-    const lim=ac.createDynamicsCompressor();lim.threshold.value=-2;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=0.001;lim.release.value=0.08;
+    const lim=limG=ac.createDynamicsCompressor();lim.threshold.value=-2;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=0.001;lim.release.value=0.08;
     comp.connect(lim);lim.connect(ac.destination);
     const len=ac.sampleRate*2;ruido=ac.createBuffer(1,len,ac.sampleRate);
     const d=ruido.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
@@ -1719,7 +1720,12 @@ function novaSessao(){
   busG=ac.createGain();busC=ac.createGain();busG.connect(sessao);busC.connect(sessao);
   aplicaVolumes();
 }
-function aplicaVolumes(){if(busG)busG.gain.value=cfg.volGroove;if(busC)busC.gain.value=cfg.volClique;}
+function aplicaVolumes(){
+  if(busG)busG.gain.value=cfg.volGroove;if(busC)busC.gain.value=cfg.volClique;
+  /* com a música: "Bateria" sobe a bateria do app e, da metade para cima, abaixa a gravação, para a batida ficar nítida */
+  if(typeof eng!=='undefined'&&eng&&eng.mus&&eng.mus.saida){const [b,m]=musMix();busG.gain.value=b;eng.mus.saida.gain.value=m;}
+}
+function musMix(){const x=clamp(cfg.musMix!=null?cfg.musMix:70,0,100)/100;return [x<=.5?x*2*1.5:1.5+(x-.5)*2*1.3,x<=.5?.8:.8-(x-.5)*2*.62];}
 function env(g,t,pico,dec){g.gain.setValueAtTime(Math.max(pico,0.0002),t);g.gain.exponentialRampToValueAtTime(0.0001,t+dec);}
 function fonteRuido(t,dur){const s=ac.createBufferSource();s.buffer=ruido;s.start(t,Math.random()*0.4);s.stop(t+dur);return s;}
 function filtro(tipo,f,q){const b=ac.createBiquadFilter();b.type=tipo;b.frequency.value=f;if(q)b.Q.value=q;return b;}
@@ -1911,7 +1917,7 @@ function iniciar(op){
   if(op&&op.bpmMus){eng.bpm=op.bpmMus;eng.fixoMus=true;}
   if(op&&op.mus){
     eng.rotina=null;eng.ordem=null;eng.bpm=op.mus.bpm;eng.contagem=op.mus.pr;eng.mus=op.mus;
-    const g=ac.createGain();g.gain.value=0.85;g.connect(ac.destination);eng.mus.saida=g;
+    const g=ac.createGain();g.connect(limG);eng.mus.saida=g;aplicaVolumes();
   }
   fila.length=0;$('#aviso').hidden=true;
   $('#estado').textContent=eng.contagem?'Contagem':'Tocando';$('#rep').textContent='';
@@ -1936,6 +1942,10 @@ function agenda(){
   while(eng&&!eng.fim&&eng.t<ac.currentTime+0.12&&guarda++<64)agendaPasso();
 }
 function agendaPasso(){
+  if(eng.mus&&eng.passo>0&&eng.pend&&eng.tipo==='toca'){   /* folha longa: a troca de parte entra no próximo compasso */
+    const e0=exDe(eng.lista,eng.ex),q=passos(e0)/(e0.barras||1),alvo=lista(eng.pend.lista).exercicios[eng.pend.ex],c=moCache.get(musChave(alvo));
+    if(eng.passo%q===0&&c&&c.pronto&&eng.pend.ex!==eng.ex)eng.passo=0;
+  }
   if(eng.passo===0)inicioCompasso();
   const ex=exDe(eng.lista,eng.ex),n=passos(ex),t=eng.t,p=eng.passo,GV=ex.subs?gradeVar(ex):null;
   const sub=GV?GV.sb[p]:ex.sub;
@@ -1946,7 +1956,7 @@ function agendaPasso(){
   if(eng.tipo==='contagem'||eng.mus)eng.calado=false;
   else if(inicioComp){eng.nComp=(eng.nComp||0)+1;const g=GAP[cfg.gap];eng.calado=!!g&&(eng.nComp-1)%(g[0]+g[1])>=g[0];}
   /* com a música, o clique e a contagem falada já vêm no MP3 do VS */
-  if(eng.mus){if(eng.tipo==='contagem'&&!eng.mus.vs){if(tempo)clique(t,nb===0,med);}else if(eng.tipo==='toca'&&cfg.musBat){const tr=trilhas(ex);for(const k in tr){const c=tr[k][p];if(hit(c)&&!mudo[k]&&INSTR[k])toca(k,t,notaContraste(c,comContraste(k,tr[k])));}}}
+  if(eng.mus){if(eng.tipo==='contagem'&&!eng.mus.vs){if(tempo)clique(t,nb===0,med);}else if(eng.tipo==='toca'&&(cfg.musMix==null||cfg.musMix>0)){const tr=trilhas(ex);for(const k in tr){const c=tr[k][p];if(hit(c)&&!mudo[k]&&INSTR[k])toca(k,t,notaContraste(c,comContraste(k,tr[k])));}}}
   else if(eng.tipo==='contagem'){if(tempo)clique(t,nb===0,med);}
   else if(!eng.calado){
     const suaVez=cfg.ouvir&&!eng.ouvindo;
@@ -2098,6 +2108,7 @@ function aplica(ev){
       $('#rep').textContent=ev.rt?`${ev.rt.tipo==='hoje'||ev.rt.tipo==='plano'?'Treino':ev.rt.tipo==='musica'?'Música':'Rotina'} ${ev.rt.i+1} de ${ev.rt.n}, faltam ${Math.floor(ev.rt.resta/60)}:${String(Math.floor(ev.rt.resta%60)).padStart(2,'0')}`:ev.mus?`Compasso ${ev.mus.k+1} de ${ev.mus.total}, volta ${ev.mus.volta+1}`:`Repetição ${r} de ${cfg.reps}`;
     }
   }
+  if(ev.mus&&ev.inicioComp&&ev.passo!==0&&ev.tipo==='toca')$('#rep').textContent=`Compasso ${ev.mus.k+1+Math.round(ev.passo/(passos(exDe(ev.lista,ev.ex))/(exDe(ev.lista,ev.ex).barras||1)))} de ${ev.mus.total}, volta ${ev.mus.volta+1}`;
   if(ev.inicioComp&&ev.passo!==0&&ev.tipo==='toca'&&cfg.gap&&!ev.mus){
     $('#estado').textContent=ev.calado?'Sem clique':cfg.ouvir?(ev.ouvindo?'Ouça':'Sua vez'):(lista(ev.lista).virada?'Virada':'Tocando');
   }
@@ -2441,7 +2452,7 @@ function renderRegua(ex){
 function renderGrade(){
   if(exAtual().subs){renderRegua(exAtual());return;}
   const ex=exAtual(),tr=trilhas(ex),sub=ex.sub,n=passos(ex),bpc=ex.compasso[0],beats=n/sub,g=$('#grade');
-  g.innerHTML='';g.classList.toggle('editando',editando);
+  g.innerHTML='';g.classList.toggle('editando',editando);g.parentElement.classList.toggle('folha-longa',(ex.barras||1)>4);
   colunas=Array.from({length:n},()=>[]);ultimaCol=-1;
   const linhas=ORDEM.filter(k=>k in tr);
   /* Com fusas (8 casas por tempo) a grade vira blocos de 2 tempos, para caber no celular */
@@ -4307,11 +4318,10 @@ function renderMusOuve(){
   const ex=exAtual(),l=lista(sel.lista),box=$('#musOuve'),tem=musTem(l,ex);
   box.hidden=!tem;if(!tem)return;
   const meu=moDe===l.id,bate=meu&&moEst==='ok',com=cfg.comMus!==false,faixa=`de ${moTempo(ex.trecho[0])} a ${moTempo(ex.trecho[1])}`;
-  $('#moToca').hidden=meu&&moEst!=='erro';$('#moTroca').hidden=!meu;$('#moCom').hidden=!bate;$('#moBat').hidden=!bate||!com;
+  $('#moToca').hidden=meu&&moEst!=='erro';$('#moTroca').hidden=!meu;$('#moCom').hidden=!bate;$('#moMix').hidden=!bate||!com;$('#moMixV').value=cfg.musMix!=null?cfg.musMix:70;
   const ip=l.exercicios.findIndex(x=>x.id===ex.id);$('#moAnt').disabled=ip<=0;$('#moProx').disabled=ip>=l.exercicios.length-1;
   $$('#moVel button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===moVel?'true':'false'));
   $$('#moCom button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='1')===com?'true':'false'));
-  $('#moBat').setAttribute('aria-pressed',cfg.musBat?'true':'false');
   $('#moInfo').textContent=!meu?`Na primeira vez, escolha o MP3 do VS neste aparelho: "${l.audio}" (a versão sem voz também serve). Ele não sai daqui.`
     :moEst==='abre'?'Abrindo o MP3 e procurando a música nele...'
     :moEst==='erro'?moErro
@@ -4377,7 +4387,7 @@ $('#moToca').addEventListener('click',()=>$('#moArq').click());
 $('#moTroca').addEventListener('click',()=>{if(eng)parar();$('#moArq').click();});
 $('#moVel').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&+b.dataset.v!==moVel)musVel(+b.dataset.v);});
 $('#moCom').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(eng)parar();cfg.comMus=b.dataset.v==='1';salvaCfg();renderMusOuve();});
-$('#moBat').addEventListener('click',()=>{cfg.musBat=!cfg.musBat;salvaCfg();renderMusOuve();});
+$('#moMixV').addEventListener('input',e=>{cfg.musMix=+e.target.value;salvaCfg();aplicaVolumes();});
 const arqRep=el('input');arqRep.type='file';arqRep.multiple=true;arqRep.hidden=true;arqRep.id='arqRep';document.body.append(arqRep);
 let avisoRep='';
 arqRep.addEventListener('change',async e=>{
@@ -4887,7 +4897,7 @@ function marcasDe(ex,l){
   if(tr.t1||tr.t2)t.push('tom tons');
   if(tr.rd)t.push('conducao');
   if(tr.cr)t.push('prato de ataque');
-  if((ex.barras||1)>1){const b=ex.barras;t.push(`${b} compassos ${['','','dois','tres','quatro'][b]||''} compassos`);}
+  if((ex.barras||1)>1){const b=ex.barras;t.push(`${b} compassos ${['','','dois','tres','quatro'][b]||'folha'} compassos`);}
   if(ex.leitura)t.push('sistema sistemas leitura coordenacao independencia gary chester new breed');
   if(l.nivel)t.push('nivel '+l.nivel);
   return t.join(' ');

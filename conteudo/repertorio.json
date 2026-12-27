@@ -7,7 +7,7 @@
       "bpm": 114,
       "levada": "cta-6",
       "virada": "cta-2",
-      "notas": "Intro (1, 2, 3), versos 1 e 2 sem bateria, refrão 1 (1 e 2), instrumental (3), verso 3 (4 e 5), refrão 2 (6, 7), instrumental (3), ponte (8, 1, 2, 6), refrão 3 (6, 9), final (10).",
+      "notas": "Intro, versos 1 e 2 sem bateria, refrão 1 em marcha, instrumental, verso 3, refrão 2, instrumental, ponte, refrão 3 e final com a banda junta no 3-3-2.",
       "link": "https://youtu.be/3q-pRKf-VaQ"
     },
     {
@@ -17,7 +17,7 @@
       "bpm": 69,
       "levada": "crl-5",
       "virada": "crl-6",
-      "notas": "Verso 1 e refrão 1 sem bateria, verso 2 (1, 2), refrão 2 (3, 4, 5, 6), instrumental (5, 6), ponte baixa e depois sobe (7), refrão 3 (5, 6), instrumental (8), Que se abram os céus (9, 10), repete (11, 12), instrumental (13).",
+      "notas": "Verso 1 e refrão 1 sem bateria, verso 2, refrão 2, instrumental, ponte baixa e depois sobe, refrão 3, instrumental, Que se abram os céus, repete mais forte e instrumental final.",
       "link": "https://youtu.be/gTRFVMkMajw"
     },
     {
@@ -27,7 +27,7 @@
       "bpm": 66,
       "levada": "cpr-7",
       "virada": "cpr-8",
-      "notas": "Intro, verso 1 e refrão 1 sem bateria, verso 2 (1), refrão 2 (2, 3), ponte começa vazia e cresce (4, 5, 6), refrão 3 (7, 8), ponte de novo (6, 9), refrão final (10, 11) e a bateria para.",
+      "notas": "Intro, verso 1 e refrão 1 sem bateria, verso 2, refrão 2, ponte começa vazia e cresce, refrão 3, ponte de novo, refrão final e a bateria para.",
       "link": "https://youtu.be/z9yAfggwIR8"
     },
     {
@@ -37,7 +37,7 @@
       "bpm": 105,
       "levada": "cho-7",
       "virada": "cho-8",
-      "notas": "Intro (1, 2), verso 1 (1, 3), pré-refrão (2), refrão 1 quase sem bateria, virada (4), instrumental (2), verso 2 (5), subida (6), pré-refrão (2), refrão 2 (7, 8), instrumental (9), ponte (1, 2, 10, 11, 12), refrão final (7, 8), final (2)."
+      "notas": "Intro, verso 1, pré-refrão, refrão 1 quase sem bateria, instrumental, verso 2, pré-refrão, refrão 2, instrumental, ponte em crescendo, refrão final."
     }
   ]
 }

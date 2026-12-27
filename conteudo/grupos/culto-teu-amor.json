@@ -3,7 +3,7 @@
  "categoria": "culto-musicas",
  "ordem": 10,
  "titulo": "Teu amor não falha",
- "descricao": "Nívea Soares, 114 BPM. As partes, na ordem: Intro (1, 2, 3), versos 1 e 2 sem bateria, refrão 1 (1 e 2), instrumental (3), verso 3 (4 e 5), refrão 2 (6, 7), instrumental (3), ponte (8, 1, 2, 6), refrão 3 (6, 9), final (10). Tirado da gravação por computador: confira de ouvido.",
+ "descricao": "Nívea Soares, 114 BPM. Intro, versos 1 e 2 sem bateria, refrão 1 em marcha, instrumental, verso 3, refrão 2, instrumental, ponte, refrão 3 e final com a banda junta no 3-3-2. As partes seguem a ordem da música. Tirado da gravação por computador: confira de ouvido.",
  "fonte": "Gravação de Nívea Soares",
  "andamento": {
   "inicio": 80,
@@ -44,25 +44,28 @@
   {
    "id": "cta-2",
    "num": 2,
-   "nome": "Virada da marcha para a levada",
+   "nome": "Refrão 1: marcha e a virada",
    "compasso": [
     4,
     4
    ],
    "sub": 4,
    "trilhas": {
-    "bd": "x.....x...x.....",
-    "sn": "..X.X...XX..X.XX"
+    "cr": "X...............................................................X...............................................................",
+    "sn": "............X...............X...............x...............x...............X...............X...............X.....X.X...XX..X.xX",
+    "t1": "......x...............x...............x...............x...............x...............x...............x.........................",
+    "bd": "x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x.....x...x....."
    },
    "trecho": [
-    107.37,
+    96.84,
     113.68
    ],
    "parte": [
-    50,
-    3,
-    2
-   ]
+    45,
+    8,
+    0
+   ],
+   "barras": 8
   },
   {
    "id": "cta-3",
@@ -114,25 +117,27 @@
   {
    "id": "cta-5",
    "num": 5,
-   "nome": "Virada do verso para o refrão",
+   "nome": "Verso 3: levada e a virada para o refrão",
    "compasso": [
     4,
     4
    ],
    "sub": 4,
    "trilhas": {
-    "sn": "....X...XX..X.XX",
-    "bd": "X.x...x...x....."
+    "cr": "X...............................................................X...............................................................",
+    "sn": "....X.......X.......X.......X.......X.......X.......X.......X.......X.......X.......X.......X.......X.......X.......X...XX..X.XX",
+    "bd": "x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.x...x...x....."
    },
    "trecho": [
-    157.89,
+    147.37,
     164.21
    ],
    "parte": [
-    74,
-    3,
-    2
-   ]
+    69,
+    8,
+    0
+   ],
+   "barras": 8
   },
   {
    "id": "cta-6",
@@ -161,25 +166,28 @@
   {
    "id": "cta-7",
    "num": 7,
-   "nome": "Virada no fim do refrão",
+   "nome": "Refrão 2: fim, com a virada",
    "compasso": [
     4,
     4
    ],
    "sub": 4,
    "trilhas": {
-    "sn": "..XXXX..XX..XXXX",
-    "bd": "X.....X...X....."
+    "ho": "....x...x...x...x...x...x...x...x...x...x...x...x...x...x...x.......x...x...x...x...x...x...x...x...x...x...x...................",
+    "cr": "X...............................................................X...............................................................",
+    "sn": "....X.......X.......X.......X.......X.......X.......X.......X.......X.......X.......X.......X.......X.......X.....XXxX..XX..XXXX",
+    "bd": "x.......x.x.....x.......x.x.....x.......x.x.....x.......x.x.....x.......x.x.....x.......x.x.....x.......x.x.....x.....x...x....."
    },
    "trecho": [
-    225.26,
+    214.74,
     231.58
    ],
    "parte": [
-    106,
-    3,
-    2
-   ]
+    101,
+    8,
+    0
+   ],
+   "barras": 8
   },
   {
    "id": "cta-8",
@@ -206,25 +214,28 @@
   {
    "id": "cta-9",
    "num": 9,
-   "nome": "Virada para o final",
+   "nome": "Refrão 3: fim, com a virada para o final",
    "compasso": [
     4,
     4
    ],
    "sub": 4,
    "trilhas": {
-    "sn": "....X...X.X.X.X.",
-    "bd": "X.X...X........."
+    "ho": "....x...x...x...x...x...x...x...x...x...x...x...x...x...x...x.......x...x...x...x...x...x...x...x...x...x...x...................",
+    "cr": "X...............................................................X...............................................................",
+    "sn": "....X.......X.......X.......X.......X.......X.......X.......X.Xx....X.......X.......X.......X.......X.......X.......X...X.X.X.X.",
+    "bd": "x.......x.xx....x.......x.x.....x.......x.x.....x.......x.x.....x.......x.x.....x.......x.x.....x.x.....x.x.....x.x...x........."
    },
    "trecho": [
-    326.32,
+    315.79,
     332.63
    ],
    "parte": [
-    154,
-    3,
-    2
-   ]
+    149,
+    8,
+    0
+   ],
+   "barras": 8
   },
   {
    "id": "cta-10",

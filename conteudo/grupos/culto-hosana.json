@@ -3,7 +3,7 @@
  "categoria": "culto-musicas",
  "ordem": 40,
  "titulo": "Hosana",
- "descricao": "Nívea Soares, 105 BPM. As partes, na ordem: Intro (1, 2), verso 1 (1, 3), pré-refrão (2), refrão 1 quase sem bateria, virada (4), instrumental (2), verso 2 (5), subida (6), pré-refrão (2), refrão 2 (7, 8), instrumental (9), ponte (1, 2, 10, 11, 12), refrão final (7, 8), final (2). Tirado da gravação por computador: confira de ouvido.",
+ "descricao": "Nívea Soares, 105 BPM. Intro, verso 1, pré-refrão, refrão 1 quase sem bateria, instrumental, verso 2, pré-refrão, refrão 2, instrumental, ponte em crescendo, refrão final. As partes seguem a ordem da música. Tirado da gravação por computador: confira de ouvido.",
  "fonte": "Gravação de Nívea Soares",
  "andamento": {
   "inicio": 74,
@@ -40,32 +40,8 @@
    ]
   },
   {
-   "id": "cho-2",
-   "num": 2,
-   "nome": "Pré-refrão: tons em semicolcheia",
-   "compasso": [
-    4,
-    4
-   ],
-   "sub": 4,
-   "trilhas": {
-    "sn": "........X.......",
-    "ft": "xxxXxxXx.xxxxxxx",
-    "bd": "X......x........"
-   },
-   "trecho": [
-    70.86,
-    89.15
-   ],
-   "parte": [
-    30,
-    8,
-    0
-   ]
-  },
-  {
    "id": "cho-3",
-   "num": 3,
+   "num": 2,
    "nome": "Verso 1, a banda entra",
    "compasso": [
     4,
@@ -88,28 +64,53 @@
    ]
   },
   {
-   "id": "cho-4",
-   "num": 4,
-   "nome": "Virada para o instrumental",
+   "id": "cho-2",
+   "num": 3,
+   "nome": "Pré-refrão: tons em semicolcheia",
    "compasso": [
     4,
     4
    ],
    "sub": 4,
    "trilhas": {
-    "sn": "..X.XX..X.......",
-    "ft": "..........xxxxxx",
-    "bd": "X..X..XX.X...X.."
+    "sn": "........X.......",
+    "ft": "xxxXxxXx.xxxxxxx",
+    "bd": "X......x........"
    },
    "trecho": [
-    102.86,
+    70.86,
+    89.15
+   ],
+   "parte": [
+    30,
+    8,
+    0
+   ]
+  },
+  {
+   "id": "cho-4",
+   "num": 4,
+   "nome": "Refrão 1: o bumbo volta e a virada para o instrumental",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "trilhas": {
+    "sn": ".......................................................................................................xxx.x.XXX..X.XX..X.......",
+    "ft": "..........................................................................................................................xxxxxx",
+    "bd": "x...............................................................x...x...x...x...x...x...x...x...x...x...x...x...x..x..xx.x...x.."
+   },
+   "trecho": [
+    89.15,
     107.44
    ],
    "parte": [
-    44,
-    2,
-    1
-   ]
+    38,
+    8,
+    0
+   ],
+   "barras": 8
   },
   {
    "id": "cho-5",
@@ -139,24 +140,27 @@
   {
    "id": "cho-6",
    "num": 6,
-   "nome": "Subida para o pré-refrão",
+   "nome": "Verso 2: fim, com a subida para o pré-refrão",
    "compasso": [
     4,
     4
    ],
    "sub": 4,
-   "barras": 2,
+   "barras": 8,
    "trilhas": {
-    "sn": "X...........................X...",
-    "bd": "..X.X.X.X.X.X.X.X.X.X.X.X.XX.X.."
+    "ho": "....x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...................................................",
+    "cr": "X...............................................................................................................................",
+    "sn": "....X.......X.......X.......X.XX....X.......X.......X.......X.XXx...X.......X.......Xx......x...X...........................X...",
+    "ft": "..........................................................................................xxxxxx................................",
+    "bd": "x...............x.......x.......x.......x.xx..x..x........x.....x.........x.....x.......x......x..x.x.x.x.x.x.x.x.x.x.x.x.xx.x.."
    },
    "trecho": [
-    139.44,
+    125.72,
     144.01
    ],
    "parte": [
-    60,
-    2,
+    54,
+    8,
     0
    ]
   },
@@ -185,32 +189,8 @@
    ]
   },
   {
-   "id": "cho-8",
-   "num": 8,
-   "nome": "Virada no fim do refrão",
-   "compasso": [
-    4,
-    4
-   ],
-   "sub": 4,
-   "barras": 2,
-   "trilhas": {
-    "sn": "....X...X...X...X...........X...",
-    "bd": "X......X..X...X...X.X.X.X.XX.X.."
-   },
-   "trecho": [
-    313.16,
-    320.02
-   ],
-   "parte": [
-    136,
-    3,
-    1
-   ]
-  },
-  {
    "id": "cho-9",
-   "num": 9,
+   "num": 8,
    "nome": "Instrumental 2",
    "compasso": [
     4,
@@ -236,7 +216,7 @@
   },
   {
    "id": "cho-10",
-   "num": 10,
+   "num": 9,
    "nome": "Ponte: crescendo",
    "compasso": [
     4,
@@ -260,48 +240,78 @@
   },
   {
    "id": "cho-11",
-   "num": 11,
-   "nome": "Virada no meio da ponte",
+   "num": 10,
+   "nome": "Ponte: crescendo até a virada",
    "compasso": [
     4,
     4
    ],
    "sub": 4,
    "trilhas": {
-    "sn": "..XXXX..X.X.X...",
-    "ft": ".............xxx",
-    "bd": "X.....XX.......X"
+    "sn": "X.......................X.x.X.x.X.................x.x.X.x.X.x.X.X.....................x.x.X.x.X.X.X.x.X.x.x.X.x...XXXX..X.X.X...",
+    "ft": ".............................................................................................................................xxx",
+    "bd": "..x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.....xx.......x"
    },
    "trecho": [
-    269.73,
+    256.02,
     274.3
    ],
    "parte": [
-    117,
-    2,
-    1
-   ]
+    111,
+    8,
+    0
+   ],
+   "barras": 8
   },
   {
    "id": "cho-12",
-   "num": 12,
-   "nome": "Fim da ponte: 3-3-2",
+   "num": 11,
+   "nome": "Ponte: crescendo, virada e o 3-3-2",
    "compasso": [
     4,
     4
    ],
    "sub": 4,
    "trilhas": {
-    "sn": "X.....X.....X...",
-    "bd": "..X.X...X.X...X."
+    "sn": "X.....................x.x.X.x.X.X.X.x.X.x.x.X.x...XXXX..X.X.X...X.....X.....X...X.....X.....X.X.X.....X.....X...X...X.X...X.X...",
+    "t1": "..................................................................................................................x.....x.......",
+    "ft": ".............................................................xxx...................................................x.....xx.....",
+    "bd": "x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.....xx.......x..x.x...x.x...xx..x.x...x.x.......x.x...x.x...x....x.x...x...x.."
    },
    "trecho": [
-    274.3,
+    265.16,
     283.45
    ],
    "parte": [
-    119,
+    115,
+    8,
+    0
+   ],
+   "barras": 8
+  },
+  {
+   "id": "cho-8",
+   "num": 12,
+   "nome": "Refrão final: fim, com a virada",
+   "compasso": [
     4,
+    4
+   ],
+   "sub": 4,
+   "barras": 8,
+   "trilhas": {
+    "ho": "....x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...................................",
+    "cr": "X...............................................................................................................................",
+    "sn": "....X.......X.......X.......X.......X.......X.......X.......X.XX....X.......X.......X.......X.......X...X...X...X...........X...",
+    "bd": "x.......x.x.....x.......x.x.....x.......x.x.....x.......x.xx....x.......x.x.....x.......x.x.....x......x..x...x...x.x.x.x.xx.x.."
+   },
+   "trecho": [
+    301.73,
+    320.02
+   ],
+   "parte": [
+    131,
+    8,
     0
    ]
   }
