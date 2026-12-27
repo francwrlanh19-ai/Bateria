@@ -105,6 +105,11 @@ export function validar() {
       }
 
       // Trecho da música (segundos no MP3 do VS), para o botão "Ouvir na música"; o grupo precisa de "audio" (nome do arquivo)
+      if (ex.parte != null) {
+        const [a, n, v] = Array.isArray(ex.parte) ? ex.parte : [];
+        if (!(a >= 1 && n >= 1 && v >= 0 && v < n) || (n - v) % (ex.barras || 1)) E(`${P}: "parte" precisa ser [compasso, quantos, antes da virada], com o resto múltiplo de "barras"`);
+        if (!(g.bpmMusica > 0) || !Array.isArray(g.duracoes)) E(`${P}: tem "parte", mas o grupo não tem "bpmMusica" e "duracoes"`);
+      }
       if (ex.trecho != null) {
         if (!Array.isArray(ex.trecho) || ex.trecho.length !== 2 || !(ex.trecho[0] >= 0 && ex.trecho[1] > ex.trecho[0])) E(`${P}: "trecho" precisa ser [início, fim] em segundos`);
         if (typeof g.audio !== 'string') E(`${P}: tem "trecho", mas o grupo não tem "audio"`);
