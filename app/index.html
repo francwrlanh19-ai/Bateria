@@ -4081,7 +4081,11 @@ function renderMusOuve(){
   moTrecho=ex.trecho;
   $('#moVel').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===moVel?'true':'false'));
   const faixa=`de ${moTempo(ex.trecho[0])} a ${moTempo(ex.trecho[1])}`;
-  if(moDe===l.id){$('#moTroca').hidden=false;$('#moInfo').textContent=`Trecho ${faixa}, repetindo.`;}
+  if(moDe===l.id){$('#moTroca').hidden=false;
+    const d=moAudio.readyState>=1?moAudio.duration:0;
+    $('#moInfo').textContent=!d?`Trecho ${faixa}, repetindo.`:durBate(l,d)?`VS reconhecido (${moTempo(d)}). Repete só esta parte, ${faixa}.`
+      :`Este MP3 tem ${moTempo(d)} e o VS desta música tem ${moTempo(l.duracoes[0])}: o trecho vai sair no lugar errado. Troque pelo MP3 do VS.`;
+  }
   else{
     $('#moTroca').hidden=true;$('#moInfo').textContent=`Trecho ${faixa}. Na primeira vez, escolha o MP3 do VS neste aparelho: "${l.audio}" (a versão sem voz também serve). Ele não sai daqui.`;
     moLe(l.id).then(f=>{if(f&&lista(sel.lista).id===l.id&&moDe!==l.id){moUsa(l.id,f);renderMusOuve();}}).catch(()=>{});
@@ -4091,6 +4095,14 @@ function renderMusOuve(){
 /* arquivos do repertório: os MP3 (reconhecidos pelo nome) e o arquivo de timbres, escolhidos de uma vez */
 const soLetras=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const palavrasMus=l=>soLetras(l.audio.replace(/ - .*$/,'').replace(/^\d+ */,'').replace(/\.mp3$/i,'')).split(' ').filter(w=>w.length>2);
+/* cada VS tem uma duração própria: por ela o app reconhece a música mesmo se o arquivo mudou de nome */
+const DUR_FOLGA=1.5;
+const durBate=(l,d)=>!!(l&&Array.isArray(l.duracoes)&&d&&l.duracoes.some(x=>Math.abs(x-d)<=DUR_FOLGA));
+function duracaoDe(f){return new Promise(ok=>{
+  const a=new Audio(),u=URL.createObjectURL(f);let feito=false;
+  const fim=d=>{if(feito)return;feito=true;URL.revokeObjectURL(u);ok(isFinite(d)?d:0);};
+  a.preload='metadata';a.onloadedmetadata=()=>fim(a.duration);a.onerror=()=>fim(0);setTimeout(()=>fim(0),8000);a.src=u;
+});}
 function musicaDoArquivo(nome){
   const n=' '+soLetras(nome)+' ';let m=null,nota=0;
   FOLHAS.filter(l=>l.audio).forEach(l=>{const w=palavrasMus(l),q=w.filter(x=>n.includes(' '+x+' ')).length/w.length;if(q>nota){nota=q;m=l;}});
@@ -4111,7 +4123,7 @@ async function recebeArquivos(fs){
   const ok=[],nao=[];let tim=0;
   for(const f of fs){
     if(/json/i.test(f.type)||/\.json(\.txt)?$/i.test(f.name)){const n=await guardaTimbres(f).catch(()=>0);if(n)tim=n;else nao.push(f.name);continue;}
-    const l=musicaDoArquivo(f.name);if(!l){nao.push(f.name);continue;}
+    const d=await duracaoDe(f),l=FOLHAS.find(x=>durBate(x,d));if(!l){const q=musicaDoArquivo(f.name);nao.push(f.name+(q&&d?` (tem ${moTempo(d)}; o VS tem ${moTempo(q.duracoes[0])})`:''));continue;}
     try{await moGrava(l.id,f);if(moDe===l.id)moDe=null;ok.push(l.nome||l.titulo);}catch(e){nao.push(f.name);}
   }
   const p=[];
@@ -4134,7 +4146,12 @@ function moComeca(){
   const vai=()=>{moAudio.currentTime=moTrecho[0];moAudio.playbackRate=moVel;moAudio.preservesPitch=true;moAudio.play().then(moBotao).catch(()=>{$('#moInfo').textContent='Não consegui tocar este arquivo. Escolha outro MP3.';$('#moTroca').hidden=false;moBotao();});};
   if(moAudio.readyState>=1)vai();else{moAudio.addEventListener('loadedmetadata',vai,{once:true});moAudio.load();}
 }
-moAudio.addEventListener('timeupdate',()=>{if(moTrecho&&!moAudio.paused&&(moAudio.currentTime>=moTrecho[1]||moAudio.currentTime<moTrecho[0]-1))moAudio.currentTime=moTrecho[0];});
+/* a volta é conferida a cada quadro da tela, para cair no compasso; o timeupdate cobre a tela apagada */
+function moVolta(){if(moTrecho&&!moAudio.paused&&!moAudio.seeking&&(moAudio.currentTime>=moTrecho[1]-0.02*moVel||moAudio.currentTime<moTrecho[0]-1))moAudio.currentTime=moTrecho[0];}
+function moQuadro(){if(moAudio.paused)return;moVolta();requestAnimationFrame(moQuadro);}
+moAudio.addEventListener('play',()=>requestAnimationFrame(moQuadro));
+moAudio.addEventListener('timeupdate',moVolta);
+moAudio.addEventListener('loadedmetadata',()=>renderMusOuve());
 moAudio.addEventListener('ended',()=>{if(moTrecho)moComeca();});
 moAudio.addEventListener('pause',moBotao);
 $('#moToca').addEventListener('click',()=>{if(!moAudio.paused){paraMusOuve();return;}if(moDe===lista(sel.lista).id)moComeca();else $('#moArq').click();});
@@ -4156,8 +4173,12 @@ $('#tmSel').addEventListener('click',e=>{
 });
 $('#moArq').addEventListener('change',e=>{
   const f=e.target.files&&e.target.files[0],id=lista(sel.lista).id;e.target.value='';if(!f)return;
+  duracaoDe(f).then(d=>{
+  const outra=!durBate(lista(id),d)&&FOLHAS.find(x=>durBate(x,d));
+  if(outra){moGrava(outra.id,f).then(()=>{$('#moInfo').textContent=`Este é o VS de ${outra.titulo||outra.nome}. Guardei nessa música; aqui, escolha o de ${lista(id).titulo||lista(id).nome}.`;}).catch(()=>{});return;}
   moUsa(id,f);renderMusOuve();moComeca();
   moGrava(id,f).catch(()=>{$('#moInfo').textContent='O áudio toca agora, mas não coube na memória do navegador: vai pedir de novo na próxima vez.';});
+  });
 });
 
 /* ---------- Repertório do culto ----------

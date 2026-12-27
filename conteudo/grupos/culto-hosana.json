@@ -11,6 +11,7 @@
   "bpmFixo": 105
  },
  "audio": "4 Hosana - com voz.mp3",
+ "duracoes": [335.28],
  "exercicios": [
   {
    "id": "cho-1",

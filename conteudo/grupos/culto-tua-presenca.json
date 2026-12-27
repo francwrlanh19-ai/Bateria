@@ -11,6 +11,7 @@
   "bpmFixo": 66
  },
  "audio": "3 Tua presenca vale mais - com voz.mp3",
+ "duracoes": [466.99, 612.44],
  "exercicios": [
   {
    "id": "cpr-1",
