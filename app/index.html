@@ -698,6 +698,10 @@ body.leitor .add-rotina,body.leitor .editar,body.leitor #tpAjustes{display:none 
 body.leitor .papel{position:fixed;inset:0;z-index:30;border-radius:0;box-shadow:none;background:#fff;display:grid;place-items:center;
   padding:calc(54px + env(safe-area-inset-top,0px)) calc(86px + env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) calc(14px + env(safe-area-inset-left,0px))}
 body.leitor .papel-in{width:100%;max-width:min(100%,calc((100vh - 64px) * var(--asp,3)));max-width:min(100%,calc((100dvh - 64px) * var(--asp,3)))}
+body.leitor .papel.rola{place-items:start center;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+body.leitor .papel.rola .papel-in{max-width:none}
+body.leitor .papel.rola .conta-grande{position:fixed;inset:54px 86px 0 0}
+body.leitor .papel.rola::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(54px + env(safe-area-inset-top,0px));background:#fff;z-index:1}
 body.leitor .legenda-deit{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;position:fixed;z-index:31;
   top:calc(5px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px));right:calc(10px + env(safe-area-inset-right,0px));color:#4a5058}
 body.leitor-manual .leg-fechar,body.leitor-travado .leg-fechar{display:grid}
@@ -2230,8 +2234,10 @@ let posX=null,posLin=null,linhasNot=1,larguraCursor=3;
 const mqDeitado=window.matchMedia('(orientation:landscape) and (max-height:560px)');
 /* Compassos em cada linha da partitura: no máximo 2 por linha. Na tela de leitura, 2 compassos viram 2 linhas,
    um em cima do outro; 3 compassos ficam 2 + 1 e 4 ficam 2 + 2 (em pé e deitado) */
+let porLinha=2;
 function linhasPartitura(ex){
   const b=ex.barras||1;
+  if(b>2&&porLinha!==2&&document.body.classList.contains('leitor')){const out=[];for(let r=b;r>0;r-=porLinha)out.push(Math.min(porLinha,r));return out;}
   if(b===2)return document.body.classList.contains('leitor')?[1,1]:[2];
   const out=[];for(let r=b;r>0;r-=2)out.push(Math.min(2,r));
   return out;
@@ -2306,7 +2312,24 @@ function notacaoFiguras(ex,box,papel){
   const svg=box.querySelector('svg');
   if(svg){svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.removeAttribute('width');svg.removeAttribute('height');svg.style.width='100%';svg.style.height='auto';svg.setAttribute('role','img');svg.setAttribute('aria-label','Partitura de '+ex.nome);}
 }
+/* Deitado, uma folha longa inteira na tela ficava miúda. Escolhe quantos compassos por linha deixam a nota maior; se mesmo
+   assim ficar pequena, usa 2 por linha enchendo a largura e a folha rola sozinha com a música */
+const LEGIVEL=0.72;
 function notacao(){
+  const papel=$('#papel'),ex=exAtual();
+  porLinha=2;linhaVista=-1;papel.classList.remove('rola');papel.scrollTop=0;
+  desenhaNotacao();
+  const svg=()=>$('#vf svg');
+  if(!document.body.classList.contains('leitor')||(ex.barras||1)<=4||!svg())return;
+  const cs=getComputedStyle(papel),aw=papel.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ah=papel.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  const escala=()=>{const v=svg()&&svg().viewBox.baseVal;return v&&v.width?Math.min(aw/v.width,ah/v.height):0;};
+  if(escala()>=LEGIVEL)return;
+  let mel=0,qual=2;
+  for(const n of [3,4]){porLinha=n;desenhaNotacao();const e=escala();if(e>mel){mel=e;qual=n;}}
+  porLinha=mel>=LEGIVEL?qual:2;desenhaNotacao();
+  if(mel<LEGIVEL)papel.classList.add('rola');
+}
+function desenhaNotacao(){
   const ex=exAtual(),box=$('#vf'),papel=$('#papel'),img=$('#foto'),foto=FOTOS[ex.id];
   box.innerHTML='';posX=null;posLin=null;linhasNot=1;$('#cursor').hidden=true;
   $('#vistaBox').hidden=!foto;
@@ -2359,7 +2382,7 @@ function notacao(){
     }
     /* flam: a apojatura ocupa espaço antes da nota; cada flam da linha mais cheia ganha um pouco de largura */
     const flamsL=LB.map((_,li)=>{let n=0;for(let q=iniL[li];q<iniL[li]+LB[li]*porComp;q++)if(Object.values(tr).some(t=>t[q]==='f'))n++;return n;});
-    const W=ML+470+Math.max(0,semi*BL/barras-4)*105+(sub>=8?150:0)+Math.max(0,...flamsL)*16;larguraCursor=16/W*100;
+    let W=ML+470+Math.max(0,semi*BL/barras-4)*105+(sub>=8?150:0)+Math.max(0,...flamsL)*16;larguraCursor=16/W*100;
     const maosPes=!!L.maosPes,vozDe=k=>maosPes?(k==='bd'||k==='hp'?-1:1):INSTR[k].voz;
     const unica=!!L.vozUnica,porCompasso=bpc*sub,ACIMA=VF.Modifier.Position.ABOVE,ABAIXO=VF.Modifier.Position.BELOW;
     const fechaEm=fechamentosChimbal(tr,total);
@@ -2373,7 +2396,7 @@ function notacao(){
     /* Desenha a partitura. Se algo (acento, marca de chimbal, mãos, nome do prato) passar do alto ou do pé
        da faixa de alguma linha, desenha de novo com mais espaço, igual em todas as linhas (o cursor divide
        a altura por igual entre as linhas). */
-    for(let tent=0;tent<3;tent++){
+    for(let tent=0,alarga=0;tent<3;tent++){
       box.innerHTML='';posX=null;posLin=null;
       const topo=topoBase+maisCima,HL=138+topo+maisBaixo-(unica?28:0);H=HL*NL;
       const r=new VF.Renderer(box,VF.Renderer.Backends.SVG);r.resize(W,H);
@@ -2401,6 +2424,10 @@ function notacao(){
           for(let s=0;s<G;s++){if(grupo.some(k=>hit(tr[k][b0+s])))on.push(s);}
           const emTercina=ESC.tercina&&!(on.length===1&&on[0]===0),emSexta=ESC.sexta&&on.some(x=>x%3!==0);
           const dm=emTercina?{1:'8',2:'q'}:emSexta?{1:'16',2:'8',3:'8d',4:'q',6:'qd'}:ESC.dmap,ini=notas.length;
+          if(!on.length&&barras>2){
+            const c0=Math.floor(b0/porCompasso)*porCompasso,toca=d=>ORDEM.some(k=>tr[k]&&vozDe(k)===d&&/[^.]/.test(tr[k].slice(c0,c0+porCompasso)));
+            if(!unica&&!toca(dir)&&toca(-dir)){notas.push(new VF.GhostNote({duration:G*4/sub===4?'q':'8'}));continue;}
+          }
           if(!on.length){notas.push(...pausas(G,dir,b0,ESC.tercina?{3:'q'}:ESC.sexta?{6:'q'}:dm));continue;}
           if(on[0]>0)notas.push(...pausas(on[0],dir,b0,dm));
           const doGrupo=[];
@@ -2482,6 +2509,9 @@ function notacao(){
         c.closeGroup();
         return caixa(grp);
       });
+      /* notas demais para a largura: o VexFlow passa do fim da pauta e o compasso sairia cortado */
+      const sobra=Math.max(0,...vozesL.map((vs,li)=>Math.max(...vs.map(v=>{const ts=v.getTickables().filter(t=>t instanceof VF.StaveNote);return ts.length?ts[ts.length-1].getAbsoluteX()+26-(pautas[li].getX()+pautas[li].getWidth()):0;}))));
+      if(sobra>1&&alarga<4){alarga++;tent--;W+=Math.ceil(sobra);larguraCursor=16/W*100;continue;}
       if(tent<2&&caixas.every(Boolean)){
         let fc=0,fb=0;
         caixas.forEach((b,li)=>{fc=Math.max(fc,li*HL+2-b.y);fb=Math.max(fb,b.y+b.h+2-(li+1)*HL);});
@@ -2622,8 +2652,16 @@ function marcaPasso(p){
   if(p>=0&&colunas[p]){colunas[p].forEach(e=>e.classList.add('agora'));ultimaCol=p;}
   if(p>=0&&posX&&posX[p]!=null){const w=larguraCursor;cur.style.width=w+'%';cur.style.left=(posX[p]-w/2)+'%';
     if(posLin&&linhasNot>1){const li=posLin[p]||0,NL=linhasNot;cur.style.top=(li*100/NL+6/NL)+'%';cur.style.bottom=((NL-1-li)*100/NL+4/NL)+'%';}else{cur.style.top='';cur.style.bottom='';}
-    cur.hidden=false;}
+    cur.hidden=false;segueLinha(posLin&&linhasNot>1?posLin[p]||0:0);}
   else cur.hidden=true;
+}
+/* folha que não cabe deitada: a linha que está tocando fica no alto, com a próxima logo abaixo */
+let linhaVista=-1;
+function segueLinha(li){
+  const pp=$('#papel');if(!pp.classList.contains('rola')||li===linhaVista)return;
+  const volta=li<linhaVista;linhaVista=li;
+  const h=$('#vf').getBoundingClientRect().height/linhasNot;
+  pp.scrollTo({top:Math.max(0,li*h-4),behavior:volta?'auto':'smooth'});
 }
 const PROX_MAO={'':'D','D':'E','E':'d','d':'e','e':''};
 $('#grade').addEventListener('click',e=>{
