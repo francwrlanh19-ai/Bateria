@@ -4353,19 +4353,108 @@ async function guardaTimbres(f){
   }
   return n;
 }
+/* ---------- Louvor completo num arquivo ----------
+   É o próprio MP3 do VS com um quadro a mais na etiqueta ID3 (PRIV, dono "estudo-de-bateria"): um JSON com o grupo (as partes),
+   a ficha do repertório e o timbre. Toca em qualquer player e passa no WhatsApp como um MP3 comum. Quem recebe escolhe o
+   arquivo em "Adicionar louvor". Fica no IndexedDB do aparelho; nada disso vai para o site. */
+const PAC_DONO='estudo-de-bateria';
+const id3Tam=(u,p)=>(u[p]&127)<<21|(u[p+1]&127)<<14|(u[p+2]&127)<<7|(u[p+3]&127);
+const semId3=u=>u[0]===0x49&&u[1]===0x44&&u[2]===0x33?10+id3Tam(u,6)+(u[5]&16?10:0):0;
+function lePacote(ab){
+  const u=new Uint8Array(ab),fim=semId3(u),v=u[3];if(!fim||v<3||v>4)return null;
+  let p=10;if(u[5]&64)p+=v===4?id3Tam(u,10):4+(u[10]<<24|u[11]<<16|u[12]<<8|u[13]);
+  while(p+10<fim&&u[p]){
+    const id=String.fromCharCode(u[p],u[p+1],u[p+2],u[p+3]),t=v===4?id3Tam(u,p+4):(u[p+4]<<24|u[p+5]<<16|u[p+6]<<8|u[p+7])>>>0;
+    if(id==='PRIV'&&p+10+t<=fim){
+      const d=u.subarray(p+10,p+10+t),z=d.indexOf(0);
+      if(z>0&&String.fromCharCode(...d.subarray(0,z))===PAC_DONO){try{return limpaPacote(JSON.parse(new TextDecoder().decode(d.subarray(z+1))));}catch(e){return null;}}
+    }
+    p+=10+t;
+  }
+  return null;
+}
+/* o arquivo vem de fora: só passa o que tem a forma certa, e texto sem marcação */
+function limpaPacote(j){
+  if(!j||j.tipo!=='louvor-bateria'||!j.grupo||!Array.isArray(j.grupo.exercicios))return null;
+  const txt=(v,n)=>String(v==null?'':v).replace(/[<>&"'`]/g,' ').slice(0,n),num=(v,a,b)=>Number.isFinite(+v)&&+v>=a&&+v<=b?+v:null,idOk=v=>typeof v==='string'&&/^[a-z0-9][a-z0-9-]{1,59}$/.test(v);
+  const g=j.grupo,bpm=num(g.bpmMusica,20,400);if(!idOk(g.id)||!bpm||g.exercicios.length>80)return null;
+  const exs=g.exercicios.map((e,i)=>{
+    if(!e||!idOk(e.id)||!Array.isArray(e.compasso)||!Array.isArray(e.parte)||!e.trilhas)return null;
+    const c=e.compasso.map(x=>num(x,1,16)),sub=num(e.sub,1,12),barras=num(e.barras||1,1,16),parte=e.parte.slice(0,3).map(x=>num(x,0,999)),n=barras*c[0]*sub,tr={};
+    if(c.length!==2||c.includes(null)||!sub||!Number.isInteger(n)||parte.length!==3||parte.includes(null)||parte[0]<1||parte[2]>=parte[1]||(parte[1]-parte[2])%barras)return null;
+    for(const k of Object.keys(e.trilhas))if(INSTR[k]&&typeof e.trilhas[k]==='string'&&e.trilhas[k].length===n&&/^[A-Za-z.]+$/.test(e.trilhas[k]))tr[k]=e.trilhas[k];
+    if(!Object.keys(tr).length)return null;
+    const bar=60*c[0]*4/c[1]/bpm;
+    return {id:e.id,num:i+1,nome:txt(e.nome,90),compasso:c,sub,...(barras>1?{barras}:{}),trilhas:tr,parte,trecho:[(parte[0]+1)*bar,(parte[0]+1+parte[1])*bar]};
+  }).filter(Boolean);
+  if(!exs.length)return null;
+  const grupo={id:g.id,aba:'culto-musicas',titulo:txt(g.titulo,80),descricao:txt(g.descricao,900),audio:txt(g.audio,120),bpmMusica:bpm,
+    duracoes:(Array.isArray(g.duracoes)?g.duracoes:[]).map(x=>num(x,1,3600)).filter(Boolean).slice(0,6),marca:typeof g.marca==='string'&&/^[A-Za-z0-9+/=]*$/.test(g.marca)?g.marca:'',exercicios:exs};
+  const a=g.andamento||{};grupo.andamento=Object.fromEntries(Object.entries(a).filter(([k,v])=>/^[a-zA-Z]{2,20}$/.test(k)&&['number','boolean'].includes(typeof v)));
+  const m=j.musica||{},musica={id:g.id,nome:txt(m.nome||g.titulo,80),artista:txt(m.artista,80),bpm:Math.round(bpm),levada:idOk(m.levada)?m.levada:'',virada:idOk(m.virada)?m.virada:'',notas:txt(m.notas,500),link:/^https:\/\/[^\s"'<>]+$/.test(m.link||'')?m.link:''};
+  let amostras=null;if(j.amostras&&typeof j.amostras==='object'){amostras={};for(const k of Object.keys(j.amostras))if(/^[a-z0-9]{2}_[Xxg]\d$/.test(k)&&/^data:audio\/[a-z0-9]+;base64,[A-Za-z0-9+/=]+$/.test(j.amostras[k]))amostras[k]=j.amostras[k];}
+  return {grupo,musica,amostras:amostras&&Object.keys(amostras).length?amostras:null};
+}
+/* louvor que o site não tem (ou que saiu do site) entra no app pelo pacote; se o site tem, vale a partitura do site */
+function poeLouvor(P){
+  if(FOLHAS.some(l=>l.id===P.grupo.id&&!l.pacote))return;
+  const i=FOLHAS.findIndex(l=>l.id===P.grupo.id),g=Object.assign({pacote:true},P.grupo),k=REP.findIndex(m=>m.id===P.musica.id);
+  if(i>=0)FOLHAS[i]=g;else FOLHAS.push(g);
+  if(k>=0)REP[k]=P.musica;else REP.push(P.musica);
+}
+async function instalaPacote(P){
+  poeLouvor(P);
+  await moGrava('louvor:'+P.grupo.id,{grupo:P.grupo,musica:P.musica});
+  if(P.amostras){await moGrava('timbre:'+P.grupo.id,P.amostras);try{kitsMus[P.grupo.id]=await montaKit(P.amostras);cfg.timbreMus=true;cfg.gravada=true;salvaCfg();}catch(e){}}
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
+}
+async function leLouvores(){
+  try{
+    const b=await moBanco(),ks=await new Promise((ok,er)=>{const q=b.transaction('mp3').objectStore('mp3').getAllKeys();q.onsuccess=()=>ok(q.result);q.onerror=()=>er(q.error);});b.close();
+    let novo=false;for(const k of ks)if(/^louvor:/.test(k)){const P=await moLe(k);if(P&&P.grupo&&!FOLHAS.some(l=>l.id===P.grupo.id)){poeLouvor(P);novo=true;}}
+    if(novo){if(tela==='hub')renderHub();else if(tela==='categoria')renderColecao();}
+  }catch(e){}
+}
+/* monta o arquivo com o que está neste aparelho */
+async function fazPacote(id){
+  const l=FOLHAS.find(x=>x.id===id),mp3=await moLe(id);if(!l||!mp3)return null;
+  const u=new Uint8Array(await mp3.arrayBuffer()),ini=semId3(u);
+  if(!indexaMp3(u))throw new Error('Para enviar, o áudio precisa ser MP3.');
+  const {aba,pacote,...grupo}=l,musica=REP.find(m=>m.id===id)||{nome:l.titulo},amostras=await moLe('timbre:'+id);
+  const te=new TextEncoder(),corpo=te.encode(JSON.stringify({tipo:'louvor-bateria',versao:1,grupo,musica,amostras})),dono=te.encode(PAC_DONO+'\0');
+  const quadro=(nome,...ps)=>{const n=ps.reduce((a,p)=>a+p.length,0),o=new Uint8Array(10+n);o.set(te.encode(nome));o.set([n>>>24,n>>>16&255,n>>>8&255,n&255],4);let q=10;ps.forEach(p=>{o.set(p,q);q+=p.length;});return o;};
+  const texto=t=>{const o=new Uint8Array(3+t.length*2);o.set([1,255,254]);for(let i=0;i<t.length;i++){o[3+2*i]=t.charCodeAt(i)&255;o[4+2*i]=t.charCodeAt(i)>>8;}return o;};
+  const qs=[quadro('TIT2',texto(l.titulo+' (VS com partitura)')),quadro('TPE1',texto(musica.artista||'')),quadro('TALB',texto('Estudo de bateria')),quadro('PRIV',dono,corpo)],n=qs.reduce((a,q)=>a+q.length,0);
+  const cab=new Uint8Array([0x49,0x44,0x33,3,0,0,n>>21&127,n>>14&127,n>>7&127,n&127]);
+  const nome=soLetras(l.titulo).replace(/^./,c=>c.toUpperCase())+' - VS com partitura.mp3';
+  return new File([cab,...qs,u.subarray(ini)],nome,{type:'audio/mpeg'});
+}
+async function enviaPacote(id,diz){
+  diz('Preparando o arquivo...');
+  let f;try{f=await fazPacote(id);}catch(e){diz(e.message||'Não consegui montar o arquivo.');return;}
+  if(!f){diz('Primeiro adicione o MP3 desta música neste aparelho.');return;}
+  if(navigator.canShare&&navigator.canShare({files:[f]})){
+    try{await navigator.share({files:[f]});diz('');return;}catch(e){if(e&&e.name==='AbortError'){diz('');return;}}
+  }
+  const a=el('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  diz(`"${f.name}" foi para os Downloads. Agora é só mandar no WhatsApp como documento.`);
+}
+let louvorAberto='';
 async function recebeArquivos(fs){
-  const ok=[],nao=[];let tim=0;
+  const ok=[],nao=[],pac=[];let tim=0;louvorAberto='';
   for(const f of fs){
     if(/json/i.test(f.type)||/\.json(\.txt)?$/i.test(f.name)){const n=await guardaTimbres(f).catch(()=>0);if(n)tim=n;else nao.push(f.name);continue;}
     try{
-      const ab=await f.arrayBuffer(),X=await leIndice(ab);let l=FOLHAS.find(x=>durBate(x,X.dur)),R=l?{X,ab,desl:0,vs:true}:null;
+      const ab=await f.arrayBuffer(),P=lePacote(ab);if(P)await instalaPacote(P);
+      const X=await leIndice(ab);let l=FOLHAS.find(x=>durBate(x,X.dur)),R=l?{X,ab,desl:0,vs:true}:null;
       if(!l){const F=await batidas(X),q=musicaDoArquivo(f.name),t=FOLHAS.filter(x=>x.marca).map(x=>({x,e:encaixa(F,x,X)})).filter(o=>o.e).sort((a,b)=>b.e.nota-a.e.nota);
         const o=(q&&t.find(o=>o.x.id===q.id))||t[0];if(o){l=o.x;R={X,ab,desl:o.e.desl,vs:false};}}
       if(!l){nao.push(`${f.name} (${moTempo(X.dur)})`);continue;}
-      if(await moSalva(l.id,R)){if(moDe===l.id){if(eng)parar();moDe=null;}ok.push(l.titulo);}else nao.push(`${f.name} (sem espaço no navegador)`);
+      if(await moSalva(l.id,R)){if(moDe===l.id){if(eng)parar();moDe=null;}louvorAberto=l.id;(P&&P.grupo.id===l.id?pac:ok).push(l.titulo);}else nao.push(`${f.name} (sem espaço no navegador)`);
     }catch(e){nao.push(`${f.name} (não consegui ler; baixe para o celular antes)`);}
   }
   const p=[];
+  if(pac.length)p.push(`Pronto para treinar: ${pac.join(', ')}.`);
   if(ok.length)p.push(`MP3 guardado: ${ok.join(', ')}.`);
   if(tim)p.push(`Timbre da gravação pronto em ${tim} ${tim===1?'música':'músicas'}.`);
   if(nao.length)p.push(`Não reconheci: ${nao.join(', ')}.`);
@@ -4395,6 +4484,7 @@ arqRep.addEventListener('change',async e=>{
   const diz=t=>{avisoRep=t;const a=$('#avisoRep');if(a)a.textContent=t;$('#tmInfo').textContent=t;};
   diz('Guardando...');const t=await recebeArquivos(fs);
   if(/Timbre/.test(t)){cfg.timbreMus=true;cfg.gravada=true;salvaCfg();}
+  if(tela==='categoria')renderColecao();
   renderMusOuve();diz(t);
 });
 $('#tmSel').addEventListener('click',e=>{
@@ -4405,10 +4495,17 @@ $('#tmSel').addEventListener('click',e=>{
 $('#moArq').addEventListener('change',e=>{
   const f=e.target.files&&e.target.files[0],id=lista(sel.lista).id;e.target.value='';if(!f)return;
   if(eng)parar();
+  f.slice(0,3e6).arrayBuffer().then(async h=>{   /* se for um louvor completo, instala tudo; a etiqueta cabe nos primeiros 3 MB */
+    if(!lePacote(h))return false;
+    const t=await recebeArquivos([f]);renderMusOuve();
+    if(louvorAberto&&louvorAberto!==id){escolhe(louvorAberto,0);atualizaNav();}
+    if(!louvorAberto)$('#moInfo').textContent=t;
+    return true;
+  }).catch(()=>false).then(foi=>{if(foi)return;
   moUsa(id,f).then(async R=>{
     if(!R||!R.ab)return;
     if(!await moSalva(id,R))$('#moInfo').textContent='A música toca agora, mas não coube na memória do navegador: vai pedir de novo na próxima vez.';
-  });
+  });});
 });
 
 /* ---------- Repertório do culto ----------
@@ -4485,6 +4582,7 @@ function cartaoMusica(m,minha){
   /* quando a música tem as partes no app (grupo com o mesmo id), Partitura abre as partes daqui */
   if(FOLHAS.some(l=>l.id===m.id)){const pp=el('button','btn-linha');pp.type='button';pp.textContent='Partitura por partes';pp.addEventListener('click',()=>{escolhe(m.id,0);mudaTela('treino');});ac.append(pp);}
   else link('Partitura',buscaMusica(m,'partitura'),`Procurar a partitura de ${m.nome} na internet`);
+  if(FOLHAS.some(l=>l.id===m.id&&l.audio)){const ep=el('button','btn-linha');ep.type='button';ep.textContent='Enviar com MP3';ep.setAttribute('aria-label',`Enviar ${m.nome} com MP3 e partitura`);const av=el('p','nota');av.setAttribute('role','status');ep.addEventListener('click',()=>{art.append(av);enviaPacote(m.id,t=>{av.textContent=t;});});ac.append(ep);}
   link('Vídeo',buscaMusica(m,'video'),`Procurar vídeos de ${m.nome} na internet`);
   if(minha){const ed=el('button','btn-linha');ed.type='button';ed.textContent='Editar';ed.addEventListener('click',()=>{musEdit=m.id;renderColecao();});ac.append(ed);}
   const en=el('button','btn-linha');en.type='button';en.textContent='Enviar';en.setAttribute('aria-label',`Enviar ${m.nome} por link`);
@@ -4550,9 +4648,9 @@ function formMusica(m){
 const ordemMusica=(a,b)=>a.nome.localeCompare(b.nome,'pt',{sensitivity:'base'});
 function renderRepertorio(box){
   const topo=el('div','lista rep-topo');
-  topo.innerHTML='<p class="rep-desc">As músicas do culto com o andamento, a levada e a virada. <b>Treinar</b> toca a levada e depois a virada no andamento da música. <b>Partitura por partes</b> abre intro, verso, refrão e viradas, e o <b>Tocar</b> roda a partitura junto com o MP3 do VS. <b>Adicionar MP3 e timbres</b> guarda neste aparelho os áudios do VS e o som da bateria de cada gravação; dá para escolher todos de uma vez. <b>Partitura</b> e <b>Vídeo</b> procuram a música na internet. Se não achar a partitura, escreva a levada em Meus exercícios e escolha ela aqui.</p>';
+  topo.innerHTML='<p class="rep-desc">As músicas do culto com o andamento, a levada e a virada. <b>Treinar</b> toca a levada e depois a virada no andamento da música. <b>Partitura por partes</b> abre intro, verso, refrão e viradas, e o <b>Tocar</b> roda a partitura junto com o MP3 do VS. <b>Adicionar louvor</b> abre o MP3 que você recebeu no WhatsApp, já com a partitura e o som da bateria. <b>Partitura</b> e <b>Vídeo</b> procuram a música na internet. Se não achar a partitura, escreva a levada em Meus exercícios e escolha ela aqui.</p>';
   const ac=el('div','rep-acoes');
-  const add=el('button','btn-primario');add.type='button';add.textContent='Adicionar música';add.disabled=musEdit==='nova';
+  const add=el('button','btn-linha');add.type='button';add.textContent='Adicionar música';add.disabled=musEdit==='nova';
   add.addEventListener('click',()=>{musEdit='nova';renderColecao();const i=$('.mus-form input[name="nome"]');if(i)i.focus();});
   ac.append(add);
   if(musicas.length>1){const en=el('button','btn-linha');en.type='button';en.textContent='Enviar todas';en.addEventListener('click',()=>enviaMusicas(musicas.slice().sort(ordemMusica),topo));ac.append(en);}
@@ -4560,9 +4658,10 @@ function renderRepertorio(box){
   const esc2=el('button','btn-linha');esc2.type='button';esc2.textContent='Escrever uma levada';
   esc2.addEventListener('click',()=>{try{history.pushState({tela:'categoria'},'');camadas.push({tela:'categoria',aba:'repertorio'});}catch(e){}abaAtiva='meus';filtroCat='todos';musEdit=null;aplicaTela('categoria');});
   ac.append(esc2);
-  if(FOLHAS.some(l=>l.audio)){const aq=el('button','btn-linha');aq.type='button';aq.textContent='Adicionar MP3 e timbres';aq.addEventListener('click',()=>arqRep.click());ac.append(aq);}
+  {const aq=el('button','btn-primario');aq.type='button';aq.textContent='Adicionar louvor';aq.addEventListener('click',()=>arqRep.click());ac.prepend(aq);}
   topo.append(ac);
   const av=el('p','nota');av.id='avisoRep';av.setAttribute('role','status');av.textContent=avisoRep;topo.append(av);
+  if(louvorAberto&&FOLHAS.some(l=>l.id===louvorAberto)){const id=louvorAberto,ab=el('button','btn-primario');ab.type='button';ab.id='abreLouvor';ab.textContent='Abrir '+lista(id).titulo;ab.addEventListener('click',()=>{escolhe(id,0);mudaTela('treino');});topo.append(ab);}
   box.append(topo);
   if(musEdit==='nova')box.append(formMusica(null));
   if(REP.length){
@@ -4940,6 +5039,9 @@ function leLinkRotina(){
   const pedidos=(its||'').split(',').map(s=>{const [id,min]=s.split('*');return {id:(id||'').trim(),min:+min||5};}).filter(it=>it.id);
   return {nome:n,pedidos:pedidos.length,itens:acertaItens(pedidos)};
 }
+/* …/Bateria/#louvor abre direto o Repertório do culto, onde se adiciona o arquivo recebido */
+function vaiLouvor(){if(location.hash!=='#louvor')return;limpaHash();abaAtiva='repertorio';filtroCat='todos';musEdit=null;if(eng)parar();mudaTela('categoria');}
+window.addEventListener('hashchange',vaiLouvor);
 function limpaHash(){try{history.replaceState(history.state,'',location.pathname+location.search);}catch(e){}}
 let recebida=leLinkRotina();
 window.addEventListener('hashchange',()=>{const r=leLinkRotina();if(!r)return;recebida=r;if(tela!=='hub')aplicaTela('hub');else renderHub();});
@@ -5142,7 +5244,7 @@ if(!cfg.porLista[sel.lista]&&CAMPOS_AND.some(k=>cfg[k]!==AND_PADRAO[k]))cfg.porL
 carregaAndamento(sel.lista);
 renderColecao();renderPartitura();renderAjustes();renderAndamento();renderHoje();atualizaPlay();
 aplicaTela('hub');
-carregaKit();leTimbres();
+carregaKit();leLouvores().then(leTimbres);vaiLouvor();
 requestAnimationFrame(laco);
 })();
 </script>
