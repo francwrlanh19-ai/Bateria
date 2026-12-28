@@ -31,14 +31,34 @@ window.addEventListener('appinstalled',function(){window.pedidoInstalar=null;doc
     return;
   }
   var toque=(navigator.maxTouchPoints||0)>0,menor=Math.min(screen.width,screen.height);
-  var lado=function(){return (innerWidth>innerHeight)===(screen.width>screen.height)?screen.width:screen.height;};
-  if(!toque||menor<280||menor>=600||innerWidth<lado()*1.5)return;
+  /* largura do celular na posição atual: vem da tela, não da janela (o teclado aberto deixa a janela mais larga que alta) */
+  var lado=function(){return screen.orientation?screen.width:Math.abs(window.orientation||0)===90?Math.max(screen.width,screen.height):menor;};
+  if(!toque||menor<280||menor>=600)return;
+  var larga=function(){return Math.max(innerWidth,document.documentElement.clientWidth)>=lado()*1.5;},fixo=false;
+  try{fixo=sessionStorage.getItem('casca')==='1';}catch(e){}
+  if(!larga()&&!fixo){
+    /* abriu estreita e depois o Chrome alargou (ou fica trocando): reabre uma vez dentro do quadro, que não muda de largura */
+    var visto=function(){if(!larga())return;removeEventListener('resize',visto);try{sessionStorage.setItem('casca','1');location.reload();}catch(e){}};
+    addEventListener('resize',visto);return;
+  }
   document.title='Estudo de bateria';
-  document.write('<style>html,body{margin:0;height:100%;overflow:hidden;background:#E3E7EB}#casca{border:0;display:block;position:absolute;left:0;top:0;transform-origin:0 0}</style></head><body><iframe id="casca" title="Estudo de bateria" allow="autoplay; fullscreen; web-share; clipboard-write; screen-wake-lock; microphone" allowfullscreen></iframe><plaintext style="display:none">');
-  var f=document.getElementById('casca');
-  var ajusta=function(){var w=lado(),z=innerWidth/w;f.style.width=w+'px';f.style.height=Math.ceil(innerHeight/z)+'px';f.style.transform='scale('+z+')';};
+  /* a caixa de fora tem sempre o tamanho da página: se o quadro mudasse o tamanho do conteúdo, o Chrome mudaria o zoom, o
+     quadro se ajustaria de novo e a tela ficaria tremendo */
+  document.write('<style>html,body{margin:0;height:100%;overflow:hidden;background:#E3E7EB}#fora{position:fixed;left:0;top:0;width:100%;height:100%;overflow:hidden;contain:strict}#casca{border:0;display:block;position:absolute;left:0;top:0;transform-origin:0 0}</style></head><body><div id="fora"><iframe id="casca" title="Estudo de bateria" allow="autoplay; fullscreen; web-share; clipboard-write; screen-wake-lock; microphone" allowfullscreen></iframe></div><plaintext style="display:none">');
+  var f=document.getElementById('casca'),V=window.visualViewport,atual='',marca=0,mudou=[];
+  /* o quadro cobre a parte da página que está à vista, com qualquer zoom */
+  var ajusta=function(){
+    marca=0;
+    var w=lado(),vw=V?V.width:innerWidth,vh=V?V.height:innerHeight,x=V?V.offsetLeft:0,y=V?V.offsetTop:0,z=vw/w;
+    var novo=[w,Math.round(vh/z),z.toFixed(3),Math.round(x),Math.round(y)].join();
+    if(novo===atual||!(z>0))return;
+    /* trava de segurança: se ainda assim ficar indo e voltando, para */
+    var t=Date.now();mudou=mudou.filter(function(m){return t-m<1500;});if(mudou.length>=12)return;mudou.push(t);
+    atual=novo;f.style.width=w+'px';f.style.height=Math.ceil(vh/z)+'px';f.style.transform='translate('+x+'px,'+y+'px) scale('+z+')';
+  };
+  var pede=function(){if(!marca)marca=requestAnimationFrame(ajusta);};
   ajusta();f.src=location.pathname+'?celular'+location.hash;
-  addEventListener('resize',ajusta);
+  addEventListener('resize',pede);if(V){V.addEventListener('resize',pede);V.addEventListener('scroll',pede);}
   addEventListener('hashchange',function(){if(location.hash)try{f.contentWindow.location.hash=location.hash;}catch(e){}});
 })();
 </script>
