@@ -37,18 +37,17 @@
   },
   {
     "id": "repertorio",
-    "area": "levadas",
-    "nome": "Repertório do culto",
+    "nome": "Repertório",
     "descricao": "As músicas da igreja com BPM, levada e virada para treinar",
     "cor": "--cym",
     "especial": true
   },
   {
     "id": "culto-musicas",
-    "area": "levadas",
     "nome": "Músicas do culto, por partes",
     "descricao": "Intro, verso, refrão, ponte e viradas de cada louvor",
-    "cor": "--cym"
+    "cor": "--cym",
+    "especial": true
   },
   {
     "id": "pad",

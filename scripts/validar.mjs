@@ -64,7 +64,7 @@ export function validar() {
     else idsGrupo.add(g.id);
     if (g.id && arquivo !== `${g.id}.json`) E(`o arquivo deveria se chamar ${g.id}.json`);
     if (!idsCategoria.has(g.categoria)) E(`categoria desconhecida: "${g.categoria}"`);
-    else if (especiais.has(g.categoria)) E(`a categoria "${g.categoria}" é especial e não recebe grupos`);
+    else if (especiais.has(g.categoria) && g.categoria !== 'culto-musicas') E(`a categoria "${g.categoria}" é especial e não recebe grupos`);
     if (!g.titulo) E('falta "titulo"');
     if (g.nivel != null && !nivelOk(g.nivel)) E('"nivel" precisa ser um número inteiro de 1 a 5');
     if (g.fonte != null && (typeof g.fonte !== 'string' || !g.fonte.trim())) E('"fonte" precisa ser um texto');

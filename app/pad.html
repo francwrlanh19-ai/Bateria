@@ -3,6 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* Celular com "Site para computador" ligado: o Chrome abre a página com uns 980 px e tudo fica miúdo. Em vez de pedir para a
+   pessoa mexer na configuração, o app abre dentro de um quadro com a largura real do celular, ampliado para encher a tela. */
+(function(){
+  if(window.top!==window.self)return;
+  var toque=(navigator.maxTouchPoints||0)>0,menor=Math.min(screen.width,screen.height);
+  var lado=function(){return (innerWidth>innerHeight)===(screen.width>screen.height)?screen.width:screen.height;};
+  if(!toque||menor<280||menor>=600||innerWidth<lado()*1.5)return;
+  window.stop();
+  document.documentElement.innerHTML='<head><title>Pad de Louvor</title><style>html,body{margin:0;height:100%;overflow:hidden;background:#0f0d14}iframe{border:0;display:block;position:absolute;left:0;top:0;transform-origin:0 0}</style></head><body></body>';
+  var f=document.createElement('iframe');f.title='Pad de Louvor';
+  f.setAttribute('allow','autoplay; fullscreen; web-share; clipboard-write; screen-wake-lock; microphone');f.setAttribute('allowfullscreen','');
+  var ajusta=function(){var w=lado(),z=innerWidth/w;f.style.width=w+'px';f.style.height=Math.ceil(innerHeight/z)+'px';f.style.transform='scale('+z+')';};
+  ajusta();f.src=location.href;document.body.appendChild(f);
+  addEventListener('resize',ajusta);
+  addEventListener('hashchange',function(){try{f.contentWindow.location.hash=location.hash;}catch(e){}});
+})();
+</script>
 <meta name="theme-color" content="#0f0d14">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon-48.png" sizes="48x48">
