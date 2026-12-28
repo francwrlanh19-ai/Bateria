@@ -141,11 +141,13 @@ h1,h2,h3,p{margin:0}
 .leitura .pend{outline:2px dashed currentColor;outline-offset:-5px}
 .leit-linha .btn-linha{flex:none;min-height:40px}
 #moNav{flex-wrap:nowrap;gap:6px}#moNav .seg{flex:none}#moNav .btn-linha{min-height:44px;padding-inline:9px}#moNav .seg button{padding-inline:7px}
-#moMais summary{cursor:pointer;padding:8px 0;font-weight:600;font-size:14.5px}
+#moPed summary,#moMais summary{cursor:pointer;padding:8px 0;font-weight:600;font-size:14.5px}
 #moMais .seg{width:fit-content}#moMais .leit-linha{justify-content:flex-start;margin-bottom:10px}
 #moMix{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;font-size:14px;font-weight:600;margin-top:8px}#moMix[hidden]{display:none}#moMix input{width:100%;height:32px;accent-color:var(--bd)}
 .folha-longa .grade:not(.editando){display:none}
 .na-musica #escada,.na-musica .escada-legenda{display:none}
+.mus-ouve.tocando #moPed:not(.ativo),.mus-ouve.tocando #moPed>*:not(summary){display:none}.mus-ouve.tocando #moPed summary{list-style:none;pointer-events:none;padding-bottom:0}
+#moPedN{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin:8px 0}#moPedN button{min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:inherit;font-weight:700;font-size:16px}#moPedN button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}#moPedN .toda{grid-column:1/-1}
 .mus-ouve.tocando #moTit,.mus-ouve.tocando #moInfo,.mus-ouve.tocando #moMais{display:none}
 body.foco .leitura{display:none}
 .leitura>.btn-linha{justify-self:start;min-height:40px}
@@ -917,6 +919,7 @@ body.sub-louvor .topo,body.sub-estudo .marca{display:none}body.sub-estudo .barra
 @media(max-width:759px){
   body.tela-treino.no-louvor:not(.leitor) .colecao,body.tela-treino.no-louvor .ex-acoes,body.tela-treino.no-louvor #exFolha,body.tela-treino.no-louvor #btnFoco{display:none}
   body.tela-treino.no-louvor .part-topo{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  body.tela-treino.no-louvor #moPedN button{min-width:0}
   body.tela-treino.no-louvor #exNome{font-size:22px;line-height:1.15}
   body.tela-treino.no-louvor .part-topo:has(~ .mus-ouve.tocando) .part-acoes{display:none}
 }
@@ -1137,6 +1140,11 @@ body.leitor.pad-aberto .papel{padding-right:calc(98px + min(380px,42vw) + env(sa
         <label id="moMix"><span>Música</span><input type="range" id="moMixV" min="0" max="100" step="5" aria-label="Volume: música ou bateria"><span>Bateria</span></label>
         <p class="nota" id="moInfo" role="status"></p>
         <input type="file" id="moArq" accept="audio/*,.mp3" hidden>
+        <details id="moPed">
+          <summary id="moPedTit">Repetir só um pedaço</summary>
+          <p class="nota" id="moPedDica">Toque no primeiro e no último compasso que você quer repetir.</p>
+          <div id="moPedN" role="group" aria-label="Compassos para repetir"></div>
+        </details>
         <details id="moMais">
           <summary>Opções de som</summary>
           <div class="leit-linha">
@@ -2026,11 +2034,11 @@ function agendaPasso(){
       }
     }
   }
-  fila.push({t,passo:p,sub,ini:tempo,nbt:nb,tipo:eng.tipo,ouvindo:eng.ouvindo,inicioComp,calado:!!eng.calado,posL:eng.ordem&&eng.ordem[eng.iOrdem]===eng.ex?eng.iOrdem:eng.ex,lista:eng.lista,ex:eng.ex,bpm:eng.bpm,noDegrau:eng.noDegrau,fase:eng.mus?eng.mus.k:eng.fase,nl:eng.mus?eng.mus.antes:nLevada(eng.lista),mus:eng.mus?{k:eng.mus.k,total:eng.mus.total,volta:eng.mus.volta}:null,rt:eng.rotina&&eng.rotina.itens[eng.rotina.i]?{i:eng.rotina.i,n:eng.rotina.itens.length,tipo:eng.rotina.tipo,resta:Math.max(0,eng.rotina.itens[eng.rotina.i].min*60-(t-eng.rotina.inicioT))}:null});
+  fila.push({comeca:p===0||!!(eng.mus&&eng.tipo==='toca'&&p===eng.mus.ini*porComp),t,passo:p,sub,ini:tempo,nbt:nb,tipo:eng.tipo,ouvindo:eng.ouvindo,inicioComp,calado:!!eng.calado,posL:eng.ordem&&eng.ordem[eng.iOrdem]===eng.ex?eng.iOrdem:eng.ex,lista:eng.lista,ex:eng.ex,bpm:eng.bpm,noDegrau:eng.noDegrau,fase:eng.mus?eng.mus.k:eng.fase,nl:eng.mus?eng.mus.antes:nLevada(eng.lista),porComp,mus:eng.mus?{k:eng.mus.k,total:eng.mus.ate?ex.barras:eng.mus.total,volta:eng.mus.volta}:null,rt:eng.rotina&&eng.rotina.itens[eng.rotina.i]?{i:eng.rotina.i,n:eng.rotina.itens.length,tipo:eng.rotina.tipo,resta:Math.max(0,eng.rotina.itens[eng.rotina.i].min*60-(t-eng.rotina.inicioT))}:null});
   eng.t+=60/eng.bpm/sub;
   eng.passo++;
   /* a contagem dura um compasso da fórmula, mesmo quando o exercício tem 2 compassos */
-  if(eng.passo>=(eng.tipo==='contagem'||(eng.mus&&eng.tipo==='levada')?porComp:n)){
+  if(eng.passo>=(eng.tipo==='contagem'||(eng.mus&&eng.tipo==='levada')?porComp:eng.mus&&eng.mus.ate?eng.mus.ate*porComp:n)){
     eng.passo=0;fimCompasso();
     if(eng.fim)fila.push({t:eng.t,fim:true,fimRotina:!!eng.fimRotina,sessao:eng.rotina?{tipo:eng.rotina.tipo,plano:eng.rotina.plano,nome:eng.rotina.nome,n:eng.rotina.itens.length,min:minDe(eng.rotina.itens)}:null,bpm:eng.bpm,lista:eng.lista,ex:eng.ex});
   }
@@ -2149,7 +2157,7 @@ function aplica(ev){
     $('#rep').textContent=ev.fase===ev.nl-1?'Virada no próximo compasso':`Compasso ${ev.fase+1} de ${ev.nl}`;
     return;
   }
-  if(ev.passo===0){
+  if(ev.comeca){
     mostraBpm(ev.bpm);
     const need=precisa();
     let frac=ev.noDegrau/need;
@@ -2160,10 +2168,10 @@ function aplica(ev){
       const vir=!!lista(ev.lista).virada;
       $('#estado').textContent=cfg.ouvir&&!ev.mus?(ev.ouvindo?'Ouça':'Sua vez'):(vir?'Virada':'Tocando');
       if(ev.calado)$('#estado').textContent='Sem clique';
-      $('#rep').textContent=ev.rt?`${ev.rt.tipo==='hoje'||ev.rt.tipo==='plano'?'Treino':ev.rt.tipo==='musica'?'Música':'Rotina'} ${ev.rt.i+1} de ${ev.rt.n}, faltam ${Math.floor(ev.rt.resta/60)}:${String(Math.floor(ev.rt.resta%60)).padStart(2,'0')}`:ev.mus?`Compasso ${ev.mus.k+1} de ${ev.mus.total}, volta ${ev.mus.volta+1}`:`Repetição ${r} de ${cfg.reps}`;
+      $('#rep').textContent=ev.rt?`${ev.rt.tipo==='hoje'||ev.rt.tipo==='plano'?'Treino':ev.rt.tipo==='musica'?'Música':'Rotina'} ${ev.rt.i+1} de ${ev.rt.n}, faltam ${Math.floor(ev.rt.resta/60)}:${String(Math.floor(ev.rt.resta%60)).padStart(2,'0')}`:ev.mus?`Compasso ${ev.mus.k+1+Math.round(ev.passo/ev.porComp)} de ${ev.mus.total}, volta ${ev.mus.volta+1}`:`Repetição ${r} de ${cfg.reps}`;
     }
   }
-  if(ev.mus&&ev.inicioComp&&ev.passo!==0&&ev.tipo==='toca')$('#rep').textContent=`Compasso ${ev.mus.k+1+Math.round(ev.passo/(passos(exDe(ev.lista,ev.ex))/(exDe(ev.lista,ev.ex).barras||1)))} de ${ev.mus.total}, volta ${ev.mus.volta+1}`;
+  if(ev.mus&&ev.inicioComp&&ev.passo!==0&&ev.tipo==='toca')$('#rep').textContent=`Compasso ${ev.mus.k+1+Math.round(ev.passo/ev.porComp)} de ${ev.mus.total}, volta ${ev.mus.volta+1}`;
   if(ev.inicioComp&&ev.passo!==0&&ev.tipo==='toca'&&cfg.gap&&!ev.mus){
     $('#estado').textContent=ev.calado?'Sem clique':cfg.ouvir?(ev.ouvindo?'Ouça':'Sua vez'):(lista(ev.lista).virada?'Virada':'Tocando');
   }
@@ -2398,6 +2406,7 @@ function notacao(){
       const caixas=vozesL.map((vs,li)=>{
         const grp=c.openGroup('linha');
         pautas[li].setContext(c).draw();
+        if(barras>4){const nc=LB.slice(0,li).reduce((a,b)=>a+b,0)+1;c.save();c.setFont('Barlow',13,'bold');c.fillText(String(nc),pautas[li].getX()+1,pautas[li].getYForLine(0)-7);c.restore();}
         new VF.Formatter().joinVoices(vs).formatToStave(vs,pautas[li]);vs.forEach(v=>v.draw(c,pautas[li]));
         vigas.forEach(o=>{if(o.li===li)o.b.setContext(c).draw();});
         tercinas.forEach(o=>{if(o.li===li)o.t.setContext(c).draw();});
@@ -2714,6 +2723,8 @@ function escolhe(lid,i,manterAba){
   sel={lista:lid,ex:i};salvaSel();
   if(!manterAba){abaAtiva=abaDe(lista(lid));memoAba[abaAtiva]=comId(lid,i);LS.set('memoAba',memoAba);}
   if(mudouLista)carregaAndamento(lid);
+  if(moPeca&&moPeca.id!==(lista(lid).exercicios[i]||{}).id)moPeca=null;
+  if(!moPeca)$('#moPed').open=false;
   if(eng&&eng.mus&&lid!==eng.lista)parar();
   if(eng){eng.pend={lista:lid,ex:i};if(eng.mus)musPrepara(lista(lid),lista(lid).exercicios[i]).catch(()=>{});}
   renderColecao();renderPartitura();renderPulsos();renderAjustes();
@@ -4346,17 +4357,33 @@ function estica(chs,vel,sr,tam){
   }
   return out.map(y=>y.slice(0,tam));
 }
+let moPeca=null;   /* {id do exercício, a: primeiro compasso, b: último} a partir de 0; null = folha toda */
+const pecaDe=ex=>moPeca&&moPeca.id===ex.id&&(ex.barras||1)===ex.parte[1]?moPeca:null;
+function renderPeca(ex){
+  const n=ex.barras||1,box=$('#moPed'),da=n===ex.parte[1]&&n>1;box.hidden=!da;if(!da)return;
+  const q=pecaDe(ex),g=$('#moPedN');box.classList.toggle('ativo',!!q);
+  $('#moPedTit').textContent=!q?'Repetir só um pedaço':q.a===q.b?`Repetindo só o compasso ${q.a+1}`:`Repetindo do compasso ${q.a+1} ao ${q.b+1}`;
+  g.innerHTML='';
+  for(let i=0;i<n;i++){const b=el('button');b.type='button';b.textContent=i+1;b.setAttribute('aria-label',`Compasso ${i+1}`);b.setAttribute('aria-pressed',q&&i>=q.a&&i<=q.b?'true':'false');b.addEventListener('click',()=>marcaPeca(ex,i));g.append(b);}
+  if(q){const t=el('button','toda');t.type='button';t.textContent='Voltar à folha toda';t.addEventListener('click',()=>{moPeca=null;renderMusOuve();});g.append(t);}
+}
+/* primeiro toque: só aquele compasso; o segundo estende até onde tocou; o seguinte começa outro pedaço */
+function marcaPeca(ex,i){
+  const q=pecaDe(ex);
+  moPeca=q&&q.a===q.b&&q.a!==i?{id:ex.id,a:Math.min(q.a,i),b:Math.max(q.a,i)}:{id:ex.id,a:i,b:i};
+  renderMusOuve();
+}
 const musPr=()=>clamp(cfg.contagem||1,1,2);
-const musChave=ex=>`${moDe}|${ex.id}|${moVel}|${musPr()}`;
+const musChave=ex=>{const q=pecaDe(ex);return `${moDe}|${ex.id}|${moVel}|${musPr()}|${q?q.a+'-'+q.b:''}`;};
 /* som da parte: os compassos da contagem e a parte inteira, na velocidade escolhida, com uma sobra para a emenda da volta */
 function musPrepara(l,ex){
   const ch=musChave(ex);let p=moCache.get(ch);
   if(p)return p;
-  const X=moIdx,desl=moDesl,vs=moVs,vel=moVel,pr=musPr();
+  const X=moIdx,desl=moDesl,vs=moVs,vel=moVel,pr=musPr(),q=pecaDe(ex);
   p=(async()=>{
     await null;   /* garante que p já existe quando a função termina */
     const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext,dc=new OAC(2,44100,44100);   /* decodifica sem precisar do toque na tela */
-    const bar=240/l.bpmMusica,[b,n]=ex.parte,t0=(b+1-pr)*bar+desl,dur=(n+pr)*bar,sobra=0.05;
+    const bar=240/l.bpmMusica,b=ex.parte[0]+(q?q.a:0),n=q?q.b-q.a+1:ex.parte[1],t0=(b+1-pr)*bar+desl,dur=(n+pr)*bar,sobra=0.05;
     let buf,ini;
     if(X.off){
       const r0=t0*X.sr+X.atraso,i0=clamp(Math.floor(r0/1152)-10,0,X.off.length-2),i1=clamp(Math.ceil((r0+(dur+0.3)*X.sr)/1152)+2,i0+1,X.off.length-1);
@@ -4366,7 +4393,7 @@ function musPrepara(l,ex){
     for(let c=0;c<Math.min(2,buf.numberOfChannels);c++){const y=new Float32Array(Math.ceil((dur+0.25)*sr)),d=buf.getChannelData(c);y.set(d.subarray(Math.max(0,a),Math.max(0,a+y.length)),Math.max(0,-a));chs.push(y);}
     const tam=Math.round((dur/vel+sobra)*sr),y=estica(chs,vel,sr,tam),out=dc.createBuffer(y.length,tam,sr);
     y.forEach((c,k)=>out.getChannelData(k).set(c));
-    const r={buf:out,ex,pr,vs,total:n,antes:ex.parte[2]||0,barras:ex.barras||1,bpm:l.bpmMusica*vel,compasso:bar/vel};
+    const r={buf:out,ex,pr,vs,total:n,antes:ex.parte[2]||0,barras:q?n:ex.barras||1,ini:q?q.a:0,ate:q?q.b+1:0,bpm:l.bpmMusica*vel,compasso:bar/vel};
     p.pronto=r;return r;
   })();
   p.catch(()=>moCache.delete(ch));
@@ -4426,6 +4453,7 @@ function musCompasso(){
   if(eng.contagem>0){if(eng.contagem===m.pr)musSoa(eng.t,0);eng.contagem--;eng.tipo='contagem';return;}
   if(m.k===0&&m.volta>0)musSoa(eng.t,m.pr*m.compasso);
   eng.tipo=m.k<m.antes?'levada':'toca';eng.crashAgora=false;
+  if(m.ini&&eng.tipo==='toca'){const ex=exDe(eng.lista,eng.ex);eng.passo=m.ini*passos(ex)/(ex.barras||1);}
 }
 function musVel(v){const t=eng&&eng.mus;moVel=v;if(t)parar();renderMusOuve();if(t)iniciarMus();else{if(eng&&eng.fixoMus)eng.bpm=lista(eng.lista).bpmMusica*v;renderAndamento();musAdianta();}}
 function renderMusOuve(){
@@ -4439,11 +4467,11 @@ function renderMusOuve(){
   $('#moInfo').textContent=!meu?`Na primeira vez, escolha o MP3 do VS neste aparelho: "${l.audio}" (a versão sem voz também serve). Ele não sai daqui.`
     :moEst==='abre'?'Abrindo o MP3 e procurando a música nele...'
     :moEst==='erro'?moErro
-    :com?`${moVs?'VS reconhecido':'Música encontrada neste arquivo'}. O Tocar conta, toca esta parte (${faixa}) e repete.`
+    :com?`${moVs?'VS reconhecido':'Música encontrada neste arquivo'}. O Tocar conta, ${pecaDe(ex)?'toca só o pedaço marcado':`toca esta parte (${faixa})`} e repete.`
     :'O Tocar toca só a partitura, no andamento escolhido.';
   if(!meu)Promise.all([moLe(l.id),moLe('info:'+l.id)]).then(([f,info])=>{if(f&&lista(sel.lista).id===l.id&&moDe!==l.id)moUsa(l.id,f,info);}).catch(()=>{});
   else musAdianta();
-  renderTimbre();
+  renderPeca(ex);renderTimbre();
 }
 /* arquivos do repertório: os MP3 (reconhecidos pelo nome) e o arquivo de timbres, escolhidos de uma vez */
 const soLetras=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
