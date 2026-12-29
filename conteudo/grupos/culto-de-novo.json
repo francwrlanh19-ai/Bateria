@@ -1,0 +1,391 @@
+{
+ "id": "culto-de-novo",
+ "categoria": "culto-musicas",
+ "ordem": 50,
+ "titulo": "De novo",
+ "descricao": "João Manô, 150 BPM. Levada rápida com a caixa no 2 e no 4. No verso a caixa quebra o tempo; na ponte o bumbo sincopa e as viradas vão para os tons. As partes seguem a ordem da música. Tirado da gravação por computador: confira de ouvido.",
+ "fonte": "Gravação de João Manô",
+ "andamento": {
+  "inicio": 105,
+  "fim": 150,
+  "bpmFixo": 150
+ },
+ "audio": "De novo - com voz.mp3",
+ "bpmMusica": 150.0,
+ "duracoes": [
+  271.91
+ ],
+ "marca": "APAAAAAAAAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAAAAAAAAAAAADwAAAAAAAAAAAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAAAAAAAAAAAA8ACpMBAgEBARAAAAABAQAAAAAADwBkI3AAEAACAAABIyEAABAAAAAPAG0EAAACIAAQABIxMAEAABEAAA8AgmcQEAAAAAAYtVAUIiAAABECOwAQEAIAMBAQAAAAEwAAACMBAAAsMAIBARAQIQEhAwAgAUAQAAEQEFIgAAABAQAAAGATYgEQEAAAEAAQlSAAECAREBAgAGIREAIBABEBAABjAQAQAQAAAAAQJgIAMCAxAgIBARhSABAgAAIAICExMFEAIAAQICAQEDAAAUAQAQYSABVAAAERABABEQJDAgAQACAAMBECARAQBAEhAQIxAAwQEDAwAAAQAAABAgEAAAAAAAEHMxAQEgAAIAAgAQAhAQAQEAAQEBAHMQMDAAAAABAQAQNAAgMAICAQAgRiABABMAABAAASUCAAMAEAAAARBgAAAAAAAAAAAAIAAQAAAAABEAAkswAAAyARMRACNgIAIQEAAiARAAUAAAAAAQAAAGUzAAEBEBAAAQCQNyAQAgERAgAQEhEQIAAQBCEBAwYUAQECEBAAABAgAAIDAgEgMBAACWEDEQEgEAIQEQAQEQABARAQECAiZAABABACEQIBFwIgAgQCARABAAGCAEAEAiAwAxBhByAgICEBAAAAEHAAAAAQABAAAQAwEBAwAwIAECAAMpIAECBAACAEAgYgABECAAACEAAQBQMQAAAyERAACTAAEAEAEBAQACUBEgIQEAIRASAiAgAQIDACBAYDgAECATABEBEAAAAAAAACAgEBAWJCAwIDACAQAQEQAQAQEAAAEBARImEAAAAAEAAAAQEAgRMBEBAAAQEBoBABAwAAARACAEERABAAAAEgAgIwEAQSIxESECACAAABAQAAIiEBIDMAEAEgAhUBEyIQEgAAEREQAAAxEBAUBAAgECAiACMBARAAEAAgAiYgASAVEDAAEgQQAgAwEgBAAAAAFxAQEQIQEgAAEREiABAQEAAAAQBhAAIQEBAhIQIAEFICAQYwAgABBSBAABEBACABIAMiMDBwAQEBAAIDBCEBEREAACAQAAcAEEQCAAAAARAQcAEAQEAwIQIBAgATUCAQAgICAQYAABADBAADACAQEAAwAgEAIDAwQwARAQEAECEAEAByAAAgEQAgICEVAgEEAAIEAQMCAAEKISAgECAQMQFSAAAgARAQACEBEQATMBEAERAREQYQAwAQARABEQIAAAEQAQBkAgECBCIAAgAhACEQEAEDEBAAEREBAAEBIgAAEgBAAAIAEXMBAhEAIRAQACQAIAACIBACACAQFDECIAUBERASAmABAgEAAgACIAECBRIRABECAAESIQAEATEBMAAzADAhAQgAAhABEBMAIAAzACICEAIQAVAwAQAAAAEBAwMAAAMBEgAQIBAAIiEBAQAQEAESMgEAMBAQECMREAARMAEQYSABABEhAAAAEBEDASEAJCAwAAIBEQARAgABEgEQEBAAAAYABBAAEBARAQEFAQMCABAwMBEAEDBBEAAQAAACAkMAEAARAgICAwEhMAIAEAARAgIAQxAAEQUAIRAQEAUwIDEDECAAAQAVABAgMAEAAQAAAUMAMAABERMAADMAEBAgEDAAIAAgABIQAAEAAAAABAAgERARAwARAwECEBAAAgABAgEEIBARAAEBAAEhECMBAQACAAEBAgEQAFAgEBAgEAEwAhAAECAQAQMABAAREQEAEBEAAgABEgACAQIQAQCAAAAAEABAAAIgEQIQEBAQEAEQFSEAAxEgAhAgASQAAAAwEQEBASFBAgEAAAAQEAAQATIDEAARASAREgEHAAAgAQIAIAADABAQACEAEBECAQYRACADACAwAwAQAAECAAIBEAAgERIQERACATEDEAMDIBEwAgAQIAAgMSAQEAAQEQEQADIQAAEQEBAQECEQAAARAQAQABAQFgAQERAAEBIAhBAQAhAQMAMCAEAQAAAQIAARIAEDQBABAQIAAhMQADUAEAESAQAQEREFAEAiEAABAAERAwABMRASAAEAESIAIgMAAAAAAAAgMAAgAwAQMBABMgAxEDAQMQBBASACADATAwMBARAjAgEAEAABARAARAEBABABABAAEBUgAAEBAVAhMANDACEDAABAAAMRMCAAICAQEQEBEEAgEREQECAQQCMAAgEBICICADAWAAIDAAAhEAEBIiABEREgMBMEABYQARAAMQEFBAFSAQEBEAAAIAEAASAAEAAQIBEBEBNQECAQEQEAAQA0EBEBAAEBAQABACMCAAAhAAACACAAAQEQAAERAQASAEAAAAERAQACBBEAQAAgEhEAAQAkMBICECACBAABETIRAAABAwAAASAQACASAAAgAQABMQEAECEEAAEAFTACECASEAEEAwMQEDAQARIAAAAwEAADAwAAERAmFAIAAAAQABAQEzEAACEBAAQBEAIAIBMAAwQQEBchIBAgIBAAAjABEBEBAgAAAAEQAACUAQAAIAAAYQIQIgMAEwAxAAEABDAAAAACAAAAAQETURIhAEMABDAIIAAAAAMgABAwETURABACEAAAEQMAAAADEQIBACAWATAgAAEDAQMAFwAQAQEBMQAAEEJAAAUAMAAAABIBAQAQACEQAWIQAVEDECEBEEEAIBUAAgAQEAAANAEAAREBAAACEAICJTAQIBIAEQMBA0AAEAEQECABAQIFIQAAAAEBEAAxAgMREQIAIAAiBAFzEBAAAgEAIBAQEQQhAUIAIBASASIAMQACAAAhAAEUECAAAAIBEQACEAAgACABAAIBECICARAwAAEAEAUGIAIBADABAQIjABEAIAEBABAQEQMAAQEBAAEREACCABAAEwMAEAIBIwAjABABEQAgAwAQACAAAAIDEBIhQAEAAAAgEAEAMSAAADAQAxEAEFQAAQAAAAARAQBAABAQAwEAAQAPMAAAAAAQABAQACJBBwExABMABBIzAAAAAEIBAAACkyESAAAAEBAABAAAAUEhIRAgARAAEiABAxEiASBDADAgQFAFAwAQIYABAxAiAwEAAwMAJQQAECAQURIhIAARAAEAABIxAQIBMyAkABIBETAAEDEAAQAgARAIIQAgMCAABAAgEDEQAgERACAAIAQgEQBAACAEABEAMAIUAAIQEBEBBCAQECAQAQIAACEwISARAgAQEAEDAAIAAQABABEAFjAEIBAgIAMREgYAAhAQAgEhAAARAAQRACAwEBAQBRATAwECADBAEUAQEBUCECEgMCASIxARACAgMCAQA0ATAgAgEBAgADUQBBAQEAEAEAABBVAjEBAQARACEiABADEAAgEBABAREQEgABEAEQMBAUAAMAEAAQEQEQIgIAQAUgAQAQEDAAQAAQEDABAQMxEAEwAUACABESAQMAACAAEAAgYwFhACABAAIAASMAEBAQEAAhAQACIBEBIAAgEgABQQEwABABEBEAEBAEECARAQERAwFBACAgECADAgEQFwAQEDIAIAEQA2AAIwEBAAEBAwEAACIQAAQFEAACRgACABAQARACABAgAAQAEgAQECARFAAwARARAQABAQAgIAAiUBEBEQIUABAREQEAEBASMgICEBARACICIQAiMBEBAQEAITAgEBIAERAQAQICAwAgMEAwEAEABDEAECAgEBARAhUAIAEQAQEBAQICQSAAIQEAAQEBMwIAABAQAREBAxUQMSASABAhEQAxAAASAQEwERMBEQAjABAQEQIQAzERAAADERABAhAAEBA0AgAREBAAEgAiAQAQAhABEQAQACECIBARABAgAQICAQAQBAAAQhABAQMBEAEgAhEAEBEAIAAhADFAAgAQABEAECIBACAQEDAAIAAgAhQQFQABACABARIBAQABEAAgABABAAMQERIBEwACEBAAEAEBARICARAzABAhAAABARABEgAiABESAAAlACEAEQIwEBIBIQAxAwAAEQIRADARABEgATAQMBABFgAAEQIAIAACACAgAgAQIRAQAQAgIgABABAQAQAQIjEQIBAwFAEAMCJgECEQEBEAEAAAkSACEAERECAhEDAAEQMAMAEQARBRAhBQIAABABEhEwAQIQEDACAQERACAQAgEBARAABzAAEAAAABEAESBEAQAAASATABARMAEBIBEgAhAgARBRAAECAAABARITAAAQACABEBEABQABEgIDACAAMQgQEgUDACAQIBEgACAyAAIBIDATAQAQAQAiARAAMAYwEAAAEAEAAQAgABEBEAIDAFBRAAIwABEQICEFAjASEQAwIgAQIBRAEABQAhEiACAFAAAQAAEAEDAjAiAAQAIBAAERECADEAACEBABAgEwJAAAECAiAAMBECEBAQECAgACAgEDAgAHEAMDAgQDFCEQABEBAQABIwMAMCAgIRADAQMEAQAQABERAAACEAAQIAAAEQEAASAgAQARAQAAEBEAIRIAAQAQEAABEBAEAEAAQAIABAExUUABAwARAAQRAAEBAgEBERAAARABEAIAEBAAEQACUDAAIQQBADBQExESBAAQAFACABIDABAhICABEAICACARIAQDEAIQISAAEQEAEAIAExAQEAQhAQARE1ABAgICBAAAIRAiAQICAQAgQCAQEBIABAcBMQMFARESQABAERIAEAERAQABABAAAAEAAAATEQEAAAEAARABIRAAAiAQIBIAASFAABABACIAICABAQAQQBAiMBEAEBABAgEgEAEBACAQACBBIAMDBQAAEAExAQASERAAEAAAEgAAEhECEAIAAAAAEQECEQAhAQAhAAAAAQAAAQAAEgAgNEEQMFASAQMAAUEQARICAQEQEBAgMDAQECEgAQISAAABMBABAgAQAhAQARAAABMBABAgEAAREhAAIRAAAEAQAREREAACEgACECAgEREQAAAQUAMgEQQAEQIBAAEEAwIQEAABEBAgAxAgAgQAEAEAEDIgAAAREhABAyABIAIQAAAhEAAEAQQAASAQACEQQAIAAQEAABEgAQABABEQMAAxMTAUEiCBAxIBAwIBEAEEEAEBAAAAIEACEQADEAEDEAIAABQgAQQgAAMgAREgAzABAjAAFiEDAgIDARAQIAEAUgAwIAICAgICACEAMQAAEQAAAxECIABkAAEQAgAAAiEiEBAiMAAhAAAQIAEQAQAQAQEgA1AQEAIAECAQADIEABAwMAAQAAchIAARAAAAAAFCUDQBEBABAAIQEAAhIAERIAAAAXIwACAQEAABAQECABEBAwMDAgAQEUABAQAgIBAAICEBEgAQEQMCABAxcgECAQEgECABESEAABEQEQAAAwRAAAADARIQAAFDIgAAACACERAgMCAQABECAgAQIBAAAgEBAQAQEDMBEBAQECAgAxIAAAAhABEBAAAwADAREAABEAEAAEcAICAiEQEhAAJTAAIAABIgAQAAISAgABAQMTAABhFQAQAhEBEBAhABAAAAEBEQEQEAEUEAACEAEBIBIAIAABACAAEQEQEFMBEAASASACAQIAABABABAAQBARBjAQEAAREBAQAQFAEAEEEBIBIAATABABARAAAAAwADEQIAAAISAAQRQQAAQgAhEBABAAACgAEQABMQMBEQEQARMAAQAREjMgAAASBAACAQAAYgAxEBECAQEAEBESAAQjAQAgEBMhAgAAIQAREAARABACAgAAICACBAQCAREAAwEQECAwIQIEAhECQBATUAEQIDBAMQIDAwICABAQEAACIwEwABAQEAARICBAUAAQABARAAERAwEAIDAREQIBABABAgICAQAgIBAVEAAQAQATAQAwARAQEABAIAEBAwEAEAQDAgAAYRARIAAAIRAAIHAQMAAgABACAgIAAiERECAgAQMRAgBhAAABAAEDAwAAACAQEQAQACACEDQQAAIAMAIBARABACACAQEQEAICUwAAAiAAARBAABAAEAAAECABADE1AAICAAIBEDAjIQIQEBERICEQEDAAABAAAQEQAAABIBAAAAAQAhABgwAwARACAEAQADABAQIAEAEAEiEgMwAgIBAQIQICMBAAEDBAQQEEAyAQMBAgABAAAAEBIAAAEAICEAEDMgIAAAEQISAQABEAEAARABEAAQZQEAEgESAwIAARAAAhAAEAEBAQMDMBIRAREQMBAREBEAAgIQAAEBAAEDIAEAAQBBACEQJQQAEAADAQAQAxAgIBACABEgESABARAAEAABAQAQCBACABATEAAAMAESESMAEQABEAIAACA0AQAgEBAAUwISEBICMBMEFEARABAgQBAQARECECECAEACACAzAQAAABAAAgEAAQEBAAEBAQERAQQwAAIAAwEAEBEBAQEAEBAQEBABAlAAIAARAQICAhAhEBAiIAECAgICJQMBAwAAICASEzEBMCAQUDAwECIgMAAAIQEREAABAQEDAgIAEBAQESQAABIAAiAQAAEhABAQICERERARABEQEDAgIAAAAQYwEQIBEQAQIAAWEQIAIQICAQIBEBIgAgAAEAMQEwARABIAIBASECABABEAEAEAAQAyIgERADABIRACAyAAABEAAAECARJgAAEEAAMAARAgAQEBAQAQACAAEVEAIQAiABAAABUwAAAwABAAABEQIQEBAQACEBABBSABIQAiAwMQEBEAECAEIBAQAzBAABEAEUQAAAEAQAAUAwAAAgAQAHAAIAIAESAAAACAACA2ASAAIAUQAREBERAlAQEBUTIQEAEDACAAABARARACEBAAAgcBEwEBEAEAAgEQAAEgAQAGAQAgEBFgACAgAAACEgAScCAAAgAAAAAgCDAAEDAQAQEFBQkQAgAQAQEAABAxIAACABABADAYMAABEAARAAAQCRFmAAADAQECEHAAMBAAASEAAAMzYQAAAQAABCAAJlEBAQASAAEBEABGAgEBEAEBAwAQFREAAQEAAQEBASlAAAAAERARAAABIAAAABABAQAQBWQBAgIgMAIBIQAAIAAABxABEAIAJyAAIBADAQQAATYCAAECABAwIANgEAEBIAAAAAAEkBABcAASARAQBDABABAAABABAHQBAAEwMAAQABAHYAEBABEDAAAwgAAQAhACABEQAAowAQAAABAQAAwEQgABAAAAEAEAJMAAARARAAIQIAMlEAAQEAERASAnQBAQAwMAACAgABECAAAAIBAAAXM0ABACAgAQEAAgAwBBEQBzACAAALQiEAAAAAAQUDQ1AAECACBAIAADcAEREAQBEAAGIlEFEAEAABAQAQJhAAABAAACACAGkAEAAgAAAQAgAXcAEAAgASAhAAEVIAEBEBAAAQFHIQAAEBAAAQEBOAIAABAQAAAAMDGQIRAgASAAIBEUQQACBQEhAQESNVAQAAEQIBABAAEAEBAAEQAAEBAA0QIBAAADAQMAEBAgAAAQcwQAIQJwMAMAQAQAIAIDkQABAAIAMAABI2IAEAECAQAQAQIkEBASABABACAwQQEAIkASIQAxACAEABAAAxMhAhNAAAABIAEFAgAHQAABACATIRAAEAcAFgIBEAAgAFICIREQAAAAAXIAUgASFRAAAgABEDEBIAEQcDABACAHEDAREBABEAIAMQARABEAIQBAAQGhAEARICAgAwBgFQIBEBEwIRAhAyERAABBABAxAlBgEBEgAgAgEDAjMAAAAgEQACAQATIAJAAQABAgMAIwAQEBAwICAgAQIyAgEAAQMBEBAiElEBEAIAMBAgUGAhIAICADBQQEIzAQIDABAwEAARBDABEQMAECEQIkAAMAAgEAEgEQYwEAUCIQIAEAAEMRACAREAEBAQACAAEAIAEBAgEBIREQAQAAEBAgABICABASMAABABMBEAASAgIBAQIAAkABMBIAIBEQAQABAAMRABAQAAIlARExAREAEBARMBAEEQABABEAISECAQQQIQACAiEgARAgAREAEQABEAATABAREQEQFAEBBAExACAQIAIBQAEwAiACAAASMAEAABEAIQEgMgARAgAgAAAQABUAARASIAACAQABBQAQAAEQAAAAESAQARAAAwASAAAhMCAAAQERARAFABAgIiAAAwAgBjEBAAAgARAQEQIAABARAAEBAQFgEREQIAEQAQAxBgAFAAMQQQAwAGEBAAEQAQARAEFwIQAwAQADAAACBgAgERECEQADQAIAABEAEAEEBDUAEDBQAQIDAQAHAQAAEUMCAQEwIxBAIRIQAxEBAQEEAQIAIgAAEQAgEBAxACAAEAAhAANEAAIQEQIRARABEEABABIAEQIAISARECAQAgAQAAYxIAESARAQIBARECEBAAAQAQACBBAAAAAxEBABARIQExAQEDIAIAESISAAIQETADACBDARACAAAQIDERICAAIQARAAABAGEAIDAQEBAQEQJRAAYQEwAgAAIAERIAEAACMQEBEBAAEAAAAAAAAAAwABEAAAAAAAAAARAAAAQgExACUSAAAQEBERABEAEAABAAEAAQABAAEAABAAAAAAAAEAAAAAAAEQERAQEwAAAAAAAAAREXAAAAAxAjIgEBARAAABAQAQEAAgkAAAAAAAAAAAAAAAAAAAAAAAAADwAAAAAAAAAAAAAAAAAAAAAAAAAPAAAAAgEBAQEBAAEQEBAAAAERABsAARAQEBASAAAAIAEQIRAAARAQKAABAgEAAgEBABARIAAgERARABEJABARAAABEAEAABAAAgEQEAAAEJQAAAAAAAAQABAQACAAAQAAABAQ8AAAAAAAAAAAEAAAABAAAAAQAADwAAAAEAAAAAAAAAAAAAARAAMDCxAAERIEAwAQIQACAQEAEBAAIgAiAEAQIQADABEAAAEBEAMBAQAwAAYAAAAgEBABAQARAgABEAERABABBQAgACACAwABABABEAABAgAAAQAXAAAAEBAAEBAQABABEBABAAEBEB0AAAABAQAAAAABAQEAAQAAEAEBDwAAJHUSFEEAABAAAAAQAAAPRAADABEAARAlARAAIRIAIBAQIBAAABEQEBAAAAAQAAAAAAAAADDzgQA0BAIAASIREhAAAAMgAxEQASABAAABAAAAFQAEIRAAAQIRAAAgECABAiEAAAAxAQEhAAAmAgEAARYAAQAQFBABABAyARAQAggCAQAxBRAREAYFAyBQIQERADAgFQITAAIAEBIBEQMFIBACAQMABDABEhIAECAwIAABAwQCAAAAEQAAAAEQAQERAAACAAABEQAAAQEAAAIQARABAAAQESAAAREgAREAAAEQAANBEhMQACEBERAiAhAQIAAAEBEAAQIBAQECAwAREAASAFAQEAIBABABIDARAAADEQEAIhIAABMCAAExEAAREQABECERERABExFAAAEyAAAAAAEAACIQAAMREAEMABAwECAwAAAFECEwIDACAQQBEwIAAyEwUBIBIDATEwICAREBEBAAJAEAEBABABAgEAERIBAQAQEAEBACAhAAASAAIQMQEBEQBQIAMQASAAJAAAEAABAAEAAAAgIBEEARARACAhMAEhABERAAEQASMQIAEQARAAIgAAESAAAAAAAAARIBIAACARAAABBBAAAQAAEQAQUDACAgIAMCABEAMUABAgICEhAQIEMgBAAgMSAwAQECQCAwMAMBECMAABFCAAACEQABABEwARAAAAAQAAABAQAQEAAAEQEAAREgABERAAACIAEANAAQABEAABEAEwAgIgAAECARAAIEABAQAQEBAQADMAAAAgABAwMEEQIBEBAgEREBABMBAAAwEQAQMAEQUhAAEBAQEAAQBCEQMCEBAgMDAREBABEgAwIQIBEDICEAAwABQDEAEQEAEgAQEAAFAQMDEBAjAAMCIBMBEAEwAgEwARASBEAAAxEAECEAECIAAhABAjABABERIAESEAEgAAMjAEEAASAAAQAAMhICEQBkAQAREQAAABMQACEAYAAUAAAQEQAgAABREEAAEAEBABAAAAABERICAAABEDAAIgEREQAQAAFiAYEAIEMQICACAAIxESAhAAABAQcSUgAAADAgACARAAAhIBABAQEBFAAwQxAQEAERAgMCAAEBAAEAEAEQBRAiAgAAECAQIAERMQAAEQAQABAQMwAAAAAQIBAABxEAAQEgIAICAgQgEAEAEAEAABAAEAEAAAEBAAAAAUIQABEBARAREQAhABAQAQABABACIhISAQEBAwJgATIhAgIgQCERIBMAAAAQICAgARECEDAwEAAQMQEBESACAQMBIBIAEAAQAgAgEAAQIAIVAAECIAQAIQAgADAAAQAgAQUAICNBAAASAQAgEAIAMAEBACEBEQITAzABAQEAIQAREEBTABACEDEQEAERIQAAAAMAEgIDAQEAEAAgMEAgMAIWMAATAAICAhCBAQECAgEQEQARAAABESARABABAQBzABMBYCAAAQAgUQECACAgADECABEBIAIQACASAwUSACAgARAhMAABEBABAQAQEBARASEAIBACAQAAAgISAQAgEBARARARJyABECAAACAhIAEBAQAQAAERAQIBMQAQAQESABAhUQEBAgIDAREgESAQEREQAAERAAAAAAAAEAAAAREQBgAQARAQIBAQAAAAIQABABEAAQEiEBAEAQARIRQyIAAxARABEABCAwEDEwICAgIAIQJAEQICAwERESAiIAACADACACAAAgEBEAEBAQEhARVAAAAQECAwAgECAQERAQAAAAEwIiAAAhADAQEQAQACEAIBAAMCAQERcAIQAAEwAhEAFREBABMQEBAQABMAEQEBACEAAQIREAACEAEQAQAxBkABEQAxASAAAiEAABAiAABBQAQBEAIAEAACAAAZIAEgIRAQECARADQAEgEBAQAgMgBAQAEBASAAAEIAIgAAEAAAEDEwQDARAAASAEABEAIHEAEQAQEDAgIBAgAAAQARACADCBEAIBAQAQACAgIDAgAAACARAAARMUABAQEBABADMABCAAAgIRERBAQDAQEBEAAQECAAAQASACABEAAAABJEARQgEBEQERADAAEQIgAAMBAAAwFBEAEBAAAQIAcQACEwAiEBEEACIBAQIABAAwERIDIQACAQAQAgBQMQECABAgQDAgERAQEBAQAAECAgNQAxACEQAgMEBAIBAAEAEBAgISCAECAAEBBAIRIgESAAABAQIBAAEBRQEAADAQAQIBJSEBAwYEAwMTAwMkAgAAAgEBEAAgITBAMCAgIBAAAAQQAwMDAAIDAQEBAEBAIAAAAgEQAgAgACAAEBAAImAABgIBAAIAEBCQMBIDACAgMDABEgIBMAIBASARIDEBEBEQEREQEBARAAAAEAEBExABBCAAAhAhAREAEBAgAAEgAAABACETMAECAREAECEBAQEAABABEAIAAUEAECAAEAEBACBDAAATACIAEAIAIQAAFQEBAQEBAQMCABEAAQEQEABkAQARAAAgAwARQAAAAQMQAQARFQEBAFAQAQAQARICAgEBAAAAABQwARADAlABACECAAEQQxAVAACAEREUAQEQAAITECIAEQEGAQAwMCIIAAMAAQAQEAAQIxBBEBEQACADEBMkEBAAIDABBAICMQIBASAgMCAAEAAQEAEAAgAZQwAAowEgARADAQIYACMgAAARACBQAQEDEBAAEFAgEBACBDIAAwMCAwEBABIwIBABARIAIQBBEwAAAREBADIgAUEBEAARABAgEEARAQASAAEBACAwEAACAQBxAAEBAGohAQBAEAEBEyICAAMAAxAQAQAgAhAQASABABEAEAQwEAAyAQAAAAEVAgABAAIgABIAElABEAEQARAQAhEAAAEBEAIAESEFERIAEAAgEQAAATFQERIAMQAQAgEUIhADACIAIBAgAFABABEBEAUBEAIhAAASARIAECICEBADASIAASAQATEQIAIBAgATAAACEBAQBhAAEhJzAAEAAAYQEDkBEBUBAgEQAEEAEAETAAAAECEAACESAQIAAAAQAQABExARAREAACAwAhQAEBAQMQAgARFAECBAMBARAxEAEBAAAAAAAsQAIFARABAhAwAAE1EAARAgARAgECMCEAAEAAMBERASMhARAAMBABIBAXQAEQIgARACBBBSAQEBICAQEAECIQMBIgIBAQEAIxAAEQABAREAAQEAARARABEAAQohkQIBBBAxAAARQgAwAAEQARIQIBIjAAABEAICEAECURAEEAEAACIhATABADADEBAAEQIAAAESARABAAEwAAABAAAABSAQESAAUREBAhMABkgBABEwEAMQASIkIAABJABBAAEAASIAAhABASAQAAFBEQUAFQABBSABASIQAhEQESAAEUABEBARMRAAEAMREAEAIREgAQACQAEBIwMAEgACJQAwAAIAECAkABQAEAIBABACAxITAAEBAQEAATADQCEDAgACBBYBBRACEDAwUDAgIjIDEAMBIBIBAQAQAAAAAAAQAQYxAAAQAgAAABAQIWEzABABAAABJQEDAAAQEQABEAAAMBAgIDAAABABATAQBAACABBBEDFgIQIDAwIEAwAyAAIAEQIgIAASAgFBAAIAIDAAADEjMRAAAEABAQECQyAAAAEQADAhQAIBEgABEBAwMDEiAAADAwMCBAIBBgERARQAAgARBAQBAQIBAQAQICAUEAEgMDAgIAADAQIAADAQAwIhNBEgQCADAiEAACAmBBAAAhEAAwIRIAACAhEAEhQCACAEAgAAECABIgEAEwIBEAEAEAEBUABBIjEgQEFAMBEgICIAAQAQAQEAACACAhAQAQICAAAhBQIAMAAwIAAgNCMQEDAQAxACAAAgAEAAAgACAQAwAFAEBAAhEQEAACAgIwABIQMAACEAIxAAEAACAgEBACASEAARBAAAERBRABAwIQIBAAIQMCARAQMDAQACEwEQAAICAgEBAQAgERAgAhIBAgIxAgEAQQICAgAAISAQAQECARIABDABAUEQABIBEBAQUBARAgcBEAIANQAQEAAQIQABEDARIAMRAgICFQUgEBEAAEARADFABAAgMAMBIBESAAMgIxAhAgAwQwNhEDIDACESAhEwAyABQAUBMCEBAEIgAgAxAgIAMAQQAiACIAFCAwAQUwIQETEBADARBEAAAyAQIAIAAFEAAAEgEgAQAAECQBAQAQAwEAACIREQMQIQABAxEAcwADAQIhAwITABESAgASAQEAATESEAARABAQEAIAIBARAhAAEAASMTACARAAQAEQEAMAAhAAUAESAAQBIgEAECARIBEBAQEiAABAAgEABQFAEABQAUEgBQAEAQAhAUASAQADEzABACAQFBAUABFBAkAAAhASAABBAAICARAQIgERAgAQEAIQEBIAISIAEwIBEBIQEFITACIAEDATARARIhMQACBBEBATESAAAFAQARABAwCDICMAFAEDAgAiETACARACACACRBIBIBEEACEiAAAhAwIQQAMCAAACIRAABBBAEhMAADMgAAExACEwAgEiAQEQABQAQAIDEQACECBAAgEgAVEAAVMEADASAhBCAgEBMRIAERAgNgAREgAEEDIDETABExAgNAIQAAUBEAMQBxAgEgAAQAIBMAADABABBBEBFQAFEEESAyAgJAAwEgEAEAFgEiAQcAESAhAgAwIQMwMAEBIAADEiAQAQBQECASAQAhMCAgIBAAAgICAhIBAgQDAyABEBFgMBABARASAAFiAgEiBAUFASAgMWEgIBABEgEAAQEmMAIAICBgQDAgMQECEQICAQAQFEADABEAABAQERIRAQISAQARIQAgYwMAAgMCAwIBECEBEAEQEAECBQEmAFASAQECBAIBAhAAECAxMhAAARUQAgAgMEAwICAiAhECABIBERAQFAIhEAAAECAgMBAxAUAQMTABEQEDIBMQIDEQEAABICFAAAAAAQISAhICAAAhABAgEAEUADABAREBAgEQIQICAgQEEwAQAhAAEBAAABECADFBAVERABEQAQEBASABEBAEAQEgARASEAAQAQEQAQIAAgADACERAAAgMiQDABEwAAIDARAQAAEQADAAAAEQEBIhAAADEQAAExAAEQADgQIDEiMiAQAhIBACARAAEBAQAAEQABIwEEEBAgEAIDAwERARAQAAAAAQACUAMDEgEDAgERMBAAAgADEBIAAgABYgAQAgARAAFCEAIgAgABEQIRECAAEAEBEQAQARAmAAAAABEQAQABUAARAAABERARARACABAQQCABAAEgMAICAAADAwFGMAEwAgMFEgAScwAwAQIAMCACAAAQACMhEBAgARJQAAIQAhARECEAAAAAACABABABEFEBADEAMAEQAQABAAEAABMAAgARUhAAEBEBABEQAAEAAQEBAAIDAFBCAQEAEBIQIQAQIgEQAFEREAEAAyARAREAAAAQEBAwMAECAQEDAyACMAEwAwIBABAgABETARABABEBACEBAAAAABAAUQIgMBEAIgEQEQFxEgEBAgAAEBAQADADECAREwAAAQJSAAIAEBECAQQBABABEBAwEQIAABUQAQMBASAwQCAQAQExAQAwABIwFkAQARAQIEEBAAAQAAEQMQAAARAEECASAAAQAgAAJQIBEAAAARADAgMCAAARAQAQEAEAEBAQAQAQEBABBDABAQEAIgABABIAACACAAABAQAAEwEQEQABABACAzIBAAAQAhIAABQRADACAQAgAREAUEACACAQAgEQJQAAAFABEQERARAAAAARAhARABAjAQIAESEBEBEAEQEQAwEQAAAAAjUQERABABIQEAAAAAAAAQEAMAEAcQAhIQIQICACAkECEBBwERADIAQAEAMFEHAFEAMAMAMQAEAAMBABAIABAAACABAAAVAQAQMBAgMAEEAwABAQMQAAABAREQIAAAAEAQQCACFAAQARAAAxARACIAAQMDAQARAAFCIgARIAICAABwEDAwEAEUAgISACYDAAEwAgICAAYCFDABASAwMGBgMAYAEBEgAgAQABEQAwEQEAABEBAAAQAAEAEQERARAAECAREBAAEDYQAgEQAQEAADAAAAASABAAAQABEQABARAAAgAAAQAHYQAAEgABEAAgEAwwFDIgACIAESADExACABARAxARJQECBRMDEgEBAQEBAgEBAQEAEBAhEBAQEAAQAAABAQIBAAAAEAAAABYAEgAgEBABAgIBAQABABAAABAlACIAABEAAAEAAAAAAQICAwEBAQABRAEBAQAAEBQAAgUhACABAgIBAgIBAQEBABABAQERASEBAAAQEAAAAAYQAAABAgIDAQEgAQAQBDAAACARQgAQAAEBAxEAAVIEABARAgAQEQJCEAASARABARAVABERADAhAAATIQEAABAgIQAABhMCEQAQEQIAADMBADEAEBEQEQABAAEAAQAxASABEAAQERABAAEAARAwAQAEEBAAEBAhIQMBAgEQIBIQAwABIAAQATACAQIQAgACEgAQERAQABADEDEAAQIAACExEAIRAgESAAEgABAAEEEAEBABEAEREwMAAAAAAgABAAEBEREAAjEAAAAAQwIAEDEQABUAAhAAIAIBUCABAgMBIQAwAEIAEUAwAQIBCBAQQCAwMBECAgEAEAABEgQAECAgEFMBEBEBAwICAAIAQBECAQMDEgABADIBEAEBAhMAElEEEBAQBAAAIDAwEQESARAgIBERAgMBEBUAEDAwMAEQAhAEAxAwICBQAQIDAQMEAgIQMCIAEwEQMDAgAQMFAAAREgEAEEAgERAhAQICAgAAEBEQBgABAgMQIAISEAEgACABAAIBACERAAEQARAAAyFAAAIAEgAAIRECAQABEBAQAhAQBQQRASIAMAEQIAE0EABRAVARAQBBMAARAAAAIDAAQDEAIQARAAAhAQEhACACEAEQEBABBBMAAQABABAQETEBAhABEBEQATEhABEQIAARAREAIAExAAABAAEQAQIQATAQQAABEQEEEAEAEAAQABEAEgIAIQARASARARIBAAIAAQARAAExEAEhICAAEREEMxAEAhAhAQIBABAEARAQMCABEABkAQEQAAIDEwABUTAEAxEDAAEgIEAREQEQIEAAEBQgABAQEAIBAQIDACADASAgQBARAwAQUBACAgAQECAzEAJAAAMDFAUAETAQAQECAQAgITAgAAIQEDEgAgAiBQMQEAIRABElMCAREBAgIFABEwICAAIDAwAgAgMQEQQAMgAgECADARABAQIAAQECQSIQAjAVABIBAQExAQAAEAAAEBAmIAABIBQRAAACEjAQAxAhASACASMgABAQABAABQASAgAgABATEAERBBEAAAEBARAAAwAhABECAQEQIBAxIQIQEREBASAAEWABIgARACAAAHQgAQEAARABAhIAEDAAQRAQAAYiMAAQAQAQACECAgIBAQEhEAMBADECADADBBMSACEQIREgAAICAQAVAQEAIDAhMCAgMCADAAMCAQEAIBEFIQAgMCAgICEAARMQMCABAAEBAAUhARATBAAQMAAhICAxAhAwIAESAQQBAABAEBIBABAQECAgMQABAgEDFQBBABAQAgEBAAIAExACAQAAABEEAGAAYDAgEBAEABABAhAQBAMTECEDAAQEBAMAEAQQBAEAMFCRIDAxIQACEBAAEAEAAQACAhABAQEAEQMQARAAIAIBAhARACIRARABEBARAiAQEAEgIgAgAABRACEAEgAhECEAUCEQEQEBAgABAzAAEAAQAgAxABcDACABEBEwBDARAQEAACARAREAETEBEAAAAgASACARETAAIQAQARARFBAREhIAMAEAEAIwABAgAiAQAQAVIgIAExAQEAAQAhAQIBMQEBAgARUgARAhEQIBABBiABEAAQAQERABVAMCIBABABEAABABIQAAAAEQAAABIUIAABEgEAABYgASEAIAEAABISAzAGEEBAAQQFAQFQUgBAAgEAAgIQACAAIAAhAAIAAgAcEBEQAQAAAwZSABAQAAIAABAoQAEDAQAAABADICACABEAIQEAHAAAEAEBAAAAGWESAQIAIAEAEQAgAAEBEQASABAKCgEBABAAJUABAAAREAAAIAFUAVURAAECEAAQERAwACABAgAQEQEFcAIAAAEAAQAAcAIQUDACBgMAACVQBAAiABAwAAEGEiAQIQMBAQAQACAFACABAQABEAARsQAAEAAAAAAKNxEAAAEBAQIAUgoQIDAwAgMDABAFAjEAMwAiAAAPEAIxABARAAABAGIjAgMEAgAwEAIQEwEQAgEAASAAAIUxEAAEARAAQAMAARAREAAAAQBkBTAAABACABEAAAEBABEQEAEBEAEQkgAAAAAAAAABVBABADABEBAAAAkggAAwAwIAAUBUACIAEAAAAQEAACQAEAARAAAhABIRoAEgECABAAEUhgcCACABAAIACSEQAQEQAAEQAAUDAgAAEAEAEAAIgQMgAAEBAAAAA1gxAAACAQACAgASAAAwIBEAABAiSCAACAADAAAAcgABARMCAAAAAGYRURADIAAwAAAAEAEQAwAAARAAEACTAAAAEAAAAAciAAAQAgAAEQEAA3JgABAAAAAgEUEREABQAiACAAIQUQIgAQAAAAIBQgACAQAAAAAAAEEnYAIABAEDACB6ARABADACABAAIBQAAAAAAQBkFRBBARABIAAQEQBXIBABYAMBAQAgECECEAEBMwIBABESMAEgIAEAIgISAREAAREAAAEQIRAQEAARABAAEQEAAAAQAAAAEAAQQAAAAhABAQAQAgABACEAARABABOAAAEAEAARIBAAEREAEAABAAAgEAACEQABABEAARAQAAAAAQABAAEAABEAAAABABEAARABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+ "exercicios": [
+  {
+   "id": "cdn-1",
+   "num": 1,
+   "nome": "Intro (conferir)",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "barras": 8,
+   "trilhas": {
+    "rd": "x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...",
+    "sn": "....x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x...",
+    "bd": "x...x...x.....x...........x.....x...x...x.....x...........x.....x...x...x.....x...........x.....x...x...x.....x...........x....."
+   },
+   "parte": [
+    1,
+    8,
+    0
+   ],
+   "trecho": [
+    3.2,
+    16.0
+   ]
+  },
+  {
+   "id": "cdn-2",
+   "num": 2,
+   "nome": "Verso 1: caixa quebrada",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "barras": 12,
+   "trilhas": {
+    "hh": "x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.....x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.",
+    "cr": "................................................................................................................................x...............................................................",
+    "sn": "....x..xx.....x.....x.......x.......x..xx.....x.....x.......x.......x..xx.....x.....x.......x.......x..xx.....x.....x.......x.......x..xx.....x.....x.......x.......x..xx.....x.....x.......x...",
+    "bd": "x.........x.............x.x.....x...........x.....x.....x.x.....x.........x.............x.x.....x.........x.............x.x.....x.........x.............x.x.....x.........x.x...........x.x....."
+   },
+   "parte": [
+    8.9995,
+    12,
+    0
+   ],
+   "trecho": [
+    16.0,
+    35.2
+   ]
+  },
+  {
+   "id": "cdn-3",
+   "num": 3,
+   "nome": "Volta da intro, com a virada",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "barras": 8,
+   "trilhas": {
+    "rd": "....x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...............",
+    "cr": "x...............................................................................................................................",
+    "sn": "....x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.....xxxx.xx.x.x...",
+    "bd": "x.......x.....x...........x.....x...x...x.....x...........x.....x...x...x.....x...........x.....x...x...x.....x..............x.."
+   },
+   "parte": [
+    21.0012,
+    8,
+    0
+   ],
+   "trecho": [
+    35.2,
+    48.0
+   ]
+  },
+  {
+   "id": "cdn-4",
+   "num": 4,
+   "nome": "Verso 2, com a virada",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "barras": 12,
+   "trilhas": {
+    "hh": "....x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.....x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.......x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.......",
+    "ho": "................................................................x...............................................................x...............................................................",
+    "cr": "x...............................................................................................................................................................................................",
+    "sn": "....x..xx.....x.....x.......x.......x..xx.....x.....x.......x.......x..xx.....x.....x.......x.......x..xx.....x.....x..xx.....x.....x..xx.....x.....x.......x.......x..xx.....x.....x.....xxxx.x",
+    "bd": "x.........x.............x.x.....x.........x.......x.....x.x.....x.........x.............x.x.....x.........x.......x.......x.xx..x.........x.......x.....x.x.....x.........x.......x.....x......."
+   },
+   "parte": [
+    28.9997,
+    12,
+    0
+   ],
+   "trecho": [
+    48.0,
+    67.2
+   ]
+  },
+  {
+   "id": "cdn-5",
+   "num": 5,
+   "nome": "Refrão 1, com a virada",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "barras": 14,
+   "trilhas": {
+    "ho": "x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...............",
+    "sn": "....x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.....xxxxx.x.x.xx.x",
+    "bd": "x...x...x.....x...........x.....x...x...x.....x...........x.....x...x...x.....x...........x.....x...x...x.....x...........x.....x...x...x.....x...........x.....x...x...x.....x...........x.....x...x...x.....x........x........"
+   },
+   "parte": [
+    48.9992,
+    14,
+    0
+   ],
+   "trecho": [
+    80.0,
+    102.4
+   ]
+  },
+  {
+   "id": "cdn-6",
+   "num": 6,
+   "nome": "Instrumental: condução em colcheias",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "barras": 8,
+   "trilhas": {
+    "rd": "....x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.",
+    "cr": "x...............................................................................................................................",
+    "sn": "....x..xx.....x.....x.......x.......x..xx.....x.....x.......x.......x..xx.....x.....x.......x.......x..xx.....x...xx....xx....xx",
+    "bd": "x.........x.x.....x.....x.x...x.x...x...x.x.x.....x.....x.x...x.x...x...x.x.x.....x.....x.x...x.x...x.....x.x.......x..x..x..x.."
+   },
+   "parte": [
+    62.9905,
+    8,
+    0
+   ],
+   "trecho": [
+    102.38,
+    115.18
+   ]
+  },
+  {
+   "id": "cdn-7",
+   "num": 7,
+   "nome": "Verso 3, até a parada",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "barras": 8,
+   "trilhas": {
+    "hh": "............x.x.x.x.x.x.x.x.x.x.............x.x.x.x.x.x.x.x.x.x.............x.x.x.x.x.x.x.x.x.x.............x.x.x.x.x.x.x.x.....",
+    "ho": "................................x...............................x...............................x...............................",
+    "cr": "x...............................................................................................................................",
+    "sn": "....xxxxx.....x.....x.......x.......xxxxx.....x.....x.......x.......xxxxx.....x.....x.......x.......xxxxx.....x.....x..xx.......",
+    "bd": "x.........x.......x.....x.x...x.x.........x.......x.....x.x...x.x.........x.......x.....x.x...x.x.........x.......x.......x....."
+   },
+   "parte": [
+    71.0026,
+    8,
+    0
+   ],
+   "trecho": [
+    115.2,
+    128.0
+   ]
+  },
+  {
+   "id": "cdn-8",
+   "num": 8,
+   "nome": "Pré-refrão 2: virada e aro da caixa (conferir)",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "barras": 9,
+   "trilhas": {
+    "hh": "....................x.x.x.x.x...x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.................",
+    "sn": "......XXXXXX........x.......x.......x.......x.......x.......x.......x.......x.......x...x...x...x...x...x...x...x...x...x...x...............X...",
+    "t1": "............xx..................................................................................................................................",
+    "ft": "..............xx............................................................................................................................x...",
+    "bd": "..........................................................................................................................................x...x."
+   },
+   "parte": [
+    84.8556,
+    9,
+    0
+   ],
+   "trecho": [
+    137.37,
+    151.77
+   ]
+  },
+  {
+   "id": "cdn-9",
+   "num": 9,
+   "nome": "Refrão 2, com a virada",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "barras": 14,
+   "trilhas": {
+    "ho": "....x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...........x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...............",
+    "cr": "x...............................................................................................................................x...............................................................................................",
+    "sn": "....x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......xxxx....x.......x.......x.......x.......x.....x.x.......x.......x.......x.......x.....x..xxxx.x.xx.x",
+    "bd": "x...x...x.....x...........x.....x...x...x.....x...........x.....x...x...x.....x...........x.....x...x...x.....x...........x.....x...x...x.....x...........x.....x...x...x.....x...........x.....x...x...x.....x.....x..........."
+   },
+   "parte": [
+    93.8554,
+    14,
+    0
+   ],
+   "trecho": [
+    151.77,
+    174.17
+   ]
+  },
+  {
+   "id": "cdn-10",
+   "num": 10,
+   "nome": "Ponte, com as viradas nos tons (conferir)",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "barras": 12,
+   "trilhas": {
+    "hh": "............x...............x...............x...............................x...............x...............x...............................x...............................x...................",
+    "ho": "x...x...x.......x...x...x.......x...x...x.......x...x...x.......x...x...x.......x...x...x.......x...x...x.......x...x...x...........x...x.......x...x...x.......x...x...x.......x...x...x.......",
+    "cr": "................................................................................................................................x...............................................................",
+    "sn": "....x.....x.........x.....x....x....x.....x.........x.....xxxxxx....x.....x.........x.....x.........x.....x.........x.....xx........x.....x.........x.....x.........x.....x.........x.....xx....",
+    "t1": "............................................................................................................................xx..............................xxxx............................xx..",
+    "ft": "..............................................................................xx..............................................xx..............................................xx..............xx",
+    "bd": "x.x...x.x.......x.x...x.x.......x.x...x.x.......x.x...x.x.......x.x...x.x.......x.x...x.x.......x.x...x.x.......x.x...x.x.......x.x...x.x.......x.x...x.x.......x.x...x.x.......x.x...x.x......."
+   },
+   "parte": [
+    107.8657,
+    12,
+    0
+   ],
+   "trecho": [
+    174.19,
+    193.39
+   ]
+  },
+  {
+   "id": "cdn-11",
+   "num": 11,
+   "nome": "Ponte repete: bumbo nos 4 tempos",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "barras": 12,
+   "trilhas": {
+    "rd": "................................................................................................................................x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.................",
+    "cr": "x...............................................................................................................................................................................x...............",
+    "sn": "......................................x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x.X.....X...X...X.X.X.X.X...X...X...X.X.....X...X.................",
+    "bd": "x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x.x.x.x.x.x.x.x.x..............."
+   },
+   "parte": [
+    119.8748,
+    12,
+    0
+   ],
+   "trecho": [
+    193.4,
+    212.6
+   ]
+  },
+  {
+   "id": "cdn-12",
+   "num": 12,
+   "nome": "Refrão 3, com a parada e a virada",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "barras": 14,
+   "trilhas": {
+    "ho": "x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...............................x...x...x...x...x...x...x...x...x...x...x...................",
+    "cr": "............................................................................................................................................................x...................................................................",
+    "sn": "....x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x...................x...........x.......x.......x..xx.....x.....x..xx.....xxxx.xxxxx........",
+    "t1": "..................................................................................................................................................................................................................x......xxx....",
+    "ft": ".............................................................................................................................................................................................................................xxx",
+    "bd": "x...x...x...x.x...........x.....x...x...x.....x...........x.....x...x...x.....x...........x.....x...x...x.....x...........x.....x.x...x.....................x.......x...x.....x...x.......x.x...x.x.......x.x..................."
+   },
+   "parte": [
+    131.8535,
+    14,
+    0
+   ],
+   "trecho": [
+    212.57,
+    234.97
+   ]
+  },
+  {
+   "id": "cdn-13",
+   "num": 13,
+   "nome": "Ponte 2",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "barras": 12,
+   "trilhas": {
+    "ho": "....x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...................x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...",
+    "cr": "x...............................................................................................................................x...............................................................",
+    "sn": "....x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.....x.....x...xxxx....x...x...x...x...x...x...x.......x...x...x...x...x...x...x...",
+    "bd": "x.......x.....x...........x.....x...x...x.x...x...........x.....x...x...x.x...x...........x.....x...x...x.x...x.....x.x...x.....x.........x...x...........x...x.x.........x...x...........x...x."
+   },
+   "parte": [
+    145.8531,
+    12,
+    0
+   ],
+   "trecho": [
+    234.96,
+    254.16
+   ]
+  },
+  {
+   "id": "cdn-14",
+   "num": 14,
+   "nome": "Final",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "barras": 8,
+   "trilhas": {
+    "rd": "....x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x.......",
+    "cr": "x...............................................................................................................................",
+    "sn": "....x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......xxxx",
+    "bd": "x.......x.....x...........x.....x...x...x.....x...........x.....x...x...x.....x...........x.....x...x...x.....x...........x....."
+   },
+   "parte": [
+    157.8616,
+    8,
+    0
+   ],
+   "trecho": [
+    254.18,
+    266.98
+   ]
+  }
+ ]
+}

@@ -38,6 +38,16 @@
       "levada": "cho-7",
       "virada": "cho-8",
       "notas": "Intro, verso 1, pré-refrão, refrão 1 quase sem bateria, instrumental, verso 2, pré-refrão, refrão 2, instrumental, ponte em crescendo, refrão final."
+    },
+    {
+      "id": "culto-de-novo",
+      "nome": "De novo",
+      "artista": "João Manô",
+      "bpm": 150,
+      "levada": "cdn-5",
+      "virada": "cdn-12",
+      "notas": "Levada rápida com a caixa no 2 e no 4. No verso a caixa quebra o tempo; na ponte o bumbo sincopa e as viradas vão para os tons.",
+      "link": "https://www.youtube.com/watch?v=q0CicwQLRL0"
     }
   ]
 }
