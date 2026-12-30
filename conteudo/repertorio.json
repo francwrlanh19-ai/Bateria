@@ -88,6 +88,16 @@
       "virada": "cgs-6",
       "notas": "Medley de 4 louvores, com muita convenção de bumbo e caixa. Até 1:27 quem toca é o loop do VS. Em \"Ele é exaltado\" o compasso muda para 6/8: conte 1-2-3-4-5-6, com a caixa no 4.",
       "link": "https://www.youtube.com/watch?v=3_rQdAgI-T4"
+    },
+    {
+      "id": "culto-eu-vou-viver-uma-virada",
+      "nome": "Eu vou viver uma virada",
+      "artista": "Toque no Altar",
+      "bpm": 160,
+      "levada": "cvv-7",
+      "virada": "cvv-8",
+      "notas": "Rápida e reta: caixa no 2 e no 4 quase o tempo todo e o bumbo em colcheias. O VS não tem chimbal: o aluno pode somar chimbal nos 4 tempos. O arquivo já traz o clique e a voz-guia do próprio VS.",
+      "link": "https://www.youtube.com/watch?v=MEHGkMZQViU"
     }
   ]
 }
