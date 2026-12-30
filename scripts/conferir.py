@@ -23,7 +23,7 @@ def servir(pasta):
 
 async def conferir(pasta):
     srv, porta = servir(pasta)
-    problemas, erros, total = [], [], 0
+    problemas, erros, total, linhas_treino = [], [], 0, 0
     async with async_playwright() as p:
         nav = await p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
         ctx = await nav.new_context(viewport={'width': 390, 'height': 844})
@@ -60,6 +60,16 @@ async def conferir(pasta):
                 total += 1
                 if not st['svg'] or st['casas'] == 0:
                     problemas.append(f"{cat} › {st['nome']}: " + ('sem partitura' if not st['svg'] else 'grade vazia'))
+                # folhas com mais de uma linha: o toque na última linha deixa só ela, e Folha toda volta
+                if await pg.locator('#pecBox').is_visible():
+                    linhas_treino += 1
+                    q = await pg.locator('#vf svg').bounding_box()
+                    await pg.locator('#vf svg').click(position={'x': q['width'] * .4, 'y': q['height'] * .8}); await pg.wait_for_timeout(60)
+                    um = await pg.locator('#pecTit').text_content()
+                    tem = await pg.locator('#vf svg').count()
+                    await pg.locator('#pecToda').click(); await pg.wait_for_timeout(60)
+                    if not um.startswith('Treinando só') or not tem or await pg.locator('#pecToda').is_visible():
+                        problemas.append(f"{cat} › {st['nome']}: treinar só uma linha não funcionou ({um})")
                 await pg.go_back(); await pg.wait_for_timeout(40)
             await pg.go_back(); await pg.wait_for_timeout(60)
         # toca um exercício por 1 segundo
@@ -67,7 +77,7 @@ async def conferir(pasta):
         await pg.click('#tpPlay'); await pg.wait_for_timeout(1000); await pg.click('#tpPlay')
         await nav.close()
     srv.shutdown()
-    print(f'Exercícios conferidos: {total} em {ncat} categorias.')
+    print(f'Exercícios conferidos: {total} em {ncat} categorias ({linhas_treino} com treino de uma linha).')
     if problemas:
         print('Problemas:\n- ' + '\n- '.join(problemas))
     if erros:

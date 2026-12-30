@@ -169,13 +169,30 @@ h1,h2,h3,p{margin:0}
 .leitura .pend{outline:2px dashed currentColor;outline-offset:-5px}
 .leit-linha .btn-linha{flex:none;min-height:40px}
 #moNav{flex-wrap:nowrap;gap:6px}#moNav .seg{flex:none}#moNav .btn-linha{min-height:44px;padding-inline:9px}#moNav .seg button{padding-inline:7px}
-#moPed summary,#moMais summary{cursor:pointer;padding:8px 0;font-weight:600;font-size:14.5px}
+#moMais summary{cursor:pointer;padding:8px 0;font-weight:600;font-size:14.5px}
 #moMais .seg{width:fit-content}#moMais .leit-linha{justify-content:flex-start;margin-bottom:10px}
 #moMix{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;font-size:14px;font-weight:600;margin-top:8px}#moMix[hidden]{display:none}#moMix input{width:100%;height:32px;accent-color:var(--bd)}
 .folha-longa .grade:not(.editando){display:none}
 .na-musica #escada,.na-musica .escada-legenda{display:none}
-.mus-ouve.tocando #moPed:not(.ativo),.mus-ouve.tocando #moPed>*:not(summary){display:none}.mus-ouve.tocando #moPed summary{list-style:none;pointer-events:none;padding-bottom:0}
-#moPedN{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin:8px 0}#moPedN button{min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:inherit;font-weight:700;font-size:16px}#moPedN button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}#moPedN .toda{grid-column:1/-1}
+/* Treinar só uma linha: um toque na linha da folha deixa só ela na tela, e o Tocar repete só ela */
+.peca{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.peca-topo{display:flex;align-items:center;justify-content:space-between;gap:10px}.peca-topo p{font-size:14.5px;line-height:1.3;color:var(--muted);min-width:0}
+.peca .btn-linha{min-height:44px;flex:none}.peca-nav{display:flex;justify-content:space-between;gap:8px}
+.peca.ativo .peca-topo p{color:var(--ink);font-weight:700;font-size:16px}
+.peca:not(.ativo) .peca-nav,.peca:not(.ativo) #pecToda,.peca.ativo .peca-topo .pec-esc,.peca.tocando:not(.ativo),.peca.tocando .peca-nav,.peca.tocando #pecEsc,.peca.tocando #pecToda{display:none}
+.papel.da-linha:not(.tocando){cursor:pointer}.papel.da-linha{-webkit-tap-highlight-color:transparent}
+#moNav .so-peca,.mus-ouve.so-pedaco #moNav>.btn-linha{display:none}.mus-ouve.so-pedaco #moNav .so-peca{display:block}
+body.leitor .peca{display:none !important}
+/* tela deitada: funções no topo, ao lado do título. Com uma linha escolhida, as setas passam de linha em vez de folha */
+.leg-ferr{display:flex;gap:6px}
+.leg-f{height:42px;min-width:58px;padding:0 9px;border-radius:12px;border:1.5px solid rgba(29,35,41,.16);background:rgba(29,35,41,.05);color:#1d2329;display:grid;align-content:center;justify-items:center;gap:2px;line-height:1;white-space:nowrap;touch-action:manipulation}
+.leg-f[hidden]{display:none}.leg-f:disabled{opacity:.3}.leg-f:active{background:rgba(29,35,41,.14)}
+.leg-f small{font-size:10.5px;font-weight:600;color:#4a5058}.leg-f b{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.leg-f[aria-pressed="false"] b{color:#4a5058}.leg-seta{min-width:40px;padding:0}.leg-seta svg{width:20px;height:20px}
+.leg-f.em-treino{background:rgba(29,35,41,.82);border-color:transparent;color:#fff}.leg-f.em-treino small{color:rgba(255,255,255,.82)}
+body.leitor.com-peca #btnAnt,body.leitor.com-peca #btnProx{display:none}
+@media (max-width:719px){body.leitor .leg-ferr{gap:4px}.leg-f{min-width:48px;padding:0 6px}.leg-seta{min-width:34px;padding:0}}
+#pecN{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin:8px 0}#pecN button{min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:inherit;font-weight:700;font-size:16px}#pecN button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .mus-ouve.tocando #moTit,.mus-ouve.tocando #moInfo,.mus-ouve.tocando #moMais{display:none}
 body.foco .leitura{display:none}
 .leitura>.btn-linha{justify-self:start;min-height:40px}
@@ -702,7 +719,7 @@ body.leitor .papel.rola{place-items:start center;overflow-y:auto;overscroll-beha
 body.leitor .papel.rola .papel-in{max-width:none}
 body.leitor .papel.rola .conta-grande{position:fixed;inset:54px 86px 0 0}
 body.leitor .papel.rola::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(54px + env(safe-area-inset-top,0px));background:#fff;z-index:1}
-body.leitor .legenda-deit{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;position:fixed;z-index:31;
+body.leitor .legenda-deit{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:10px;position:fixed;z-index:31;
   top:calc(5px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px));right:calc(10px + env(safe-area-inset-right,0px));color:#4a5058}
 body.leitor-manual .leg-fechar,body.leitor-travado .leg-fechar{display:grid}
 /* ajustes abertos pela engrenagem da tela de leitura: a folha sobe por cima da partitura */
@@ -953,7 +970,6 @@ body.sub-louvor .topo,body.sub-estudo .marca{display:none}body.sub-estudo .barra
 @media(max-width:759px){
   body.tela-treino.no-louvor:not(.leitor) .colecao,body.tela-treino.no-louvor .ex-acoes,body.tela-treino.no-louvor #exFolha,body.tela-treino.no-louvor #btnFoco{display:none}
   body.tela-treino.no-louvor .part-topo{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
-  body.tela-treino.no-louvor #moPedN button{min-width:0}
   body.tela-treino.no-louvor #exNome{font-size:22px;line-height:1.15}
   body.tela-treino.no-louvor .part-topo:has(~ .mus-ouve.tocando) .part-acoes{display:none}
 }
@@ -1165,6 +1181,7 @@ body.leitor.pad-aberto .papel{padding-right:calc(98px + min(380px,42vw) + env(sa
         <div class="leit-linha" id="moNav">
           <button type="button" class="btn-linha" id="moAnt" aria-label="Parte anterior">‹ Parte</button>
           <div class="seg seg-mini" id="moVel" role="group" aria-label="Velocidade da música">
+            <button type="button" data-v="0.4" class="so-peca">40%</button>
             <button type="button" data-v="0.6">60%</button>
             <button type="button" data-v="0.8">80%</button>
             <button type="button" data-v="1">100%</button>
@@ -1174,11 +1191,6 @@ body.leitor.pad-aberto .papel{padding-right:calc(98px + min(380px,42vw) + env(sa
         <label id="moMix"><span>Música</span><input type="range" id="moMixV" min="0" max="100" step="5" aria-label="Volume: música ou bateria"><span>Bateria</span></label>
         <p class="nota" id="moInfo" role="status"></p>
         <input type="file" id="moArq" accept="audio/*,.mp3" hidden>
-        <details id="moPed">
-          <summary id="moPedTit">Repetir só um pedaço</summary>
-          <p class="nota" id="moPedDica">Toque no primeiro e no último compasso que você quer repetir.</p>
-          <div id="moPedN" role="group" aria-label="Compassos para repetir"></div>
-        </details>
         <details id="moMais">
           <summary>Opções de som</summary>
           <div class="leit-linha">
@@ -1208,12 +1220,26 @@ body.leitor.pad-aberto .papel{padding-right:calc(98px + min(380px,42vw) + env(sa
           <button type="button" data-v="desenho">Redesenhada</button>
         </div>
       </div>
+      <div class="peca" id="pecBox" hidden>
+        <div class="peca-topo"><p id="pecTit" role="status"></p><button type="button" class="btn-linha" id="pecToda">Folha toda</button><button type="button" class="btn-linha pec-esc" aria-expanded="false" aria-controls="pecEsc">Por compasso</button></div>
+        <div class="peca-nav" id="pecNav"><button type="button" class="btn-linha" id="pecAnt" aria-label="Treinar a linha anterior">‹ Linha</button><button type="button" class="btn-linha pec-esc" aria-expanded="false" aria-controls="pecEsc">Por compasso</button><button type="button" class="btn-linha" id="pecProx" aria-label="Treinar a próxima linha">Linha ›</button></div>
+        <div id="pecEsc" hidden><p class="nota">Toque no primeiro e no último compasso que você quer treinar.</p><div id="pecN" role="group" aria-label="Compassos para treinar"></div></div>
+      </div>
       <div class="papel" id="papel">
         <div class="papel-in"><img class="foto" id="foto" alt="" hidden><div id="vf"></div><div class="cursor" id="cursor" hidden></div><div class="conta-grande" id="contaGrande" aria-hidden="true"><span></span></div></div>
       </div>
       <div class="legenda-deit" id="legDeit">
         <div class="leg-lado"><button type="button" class="leg-nav" id="btnAnt" aria-label="Exercício anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="leg-nav" id="btnAjustesLeitor" aria-label="Ajustes" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.3 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1c.5.4 1.1.7 1.7 1l.3 2.5h4l.3-2.5c.6-.3 1.2-.6 1.7-1l2.4 1 2-3.4-2.1-1.6ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z" transform="translate(-1 0)"/></svg></button><button type="button" class="leg-nav leg-pad" id="btnPadLeitor" aria-pressed="false" aria-controls="padPainel" aria-label="Pad de louvor"><span class="pad-ponto" aria-hidden="true"></span><b>Pad</b></button></div>
         <div class="leg-centro"><p class="leg-titulo" id="legNome"></p><p class="leg-sub"><span id="legInfo"></span><span class="leg-exec" id="legExec"></span></p></div>
+        <div class="leg-ferr" id="legFerr" role="group" aria-label="Funções">
+          <button type="button" class="leg-f leg-seta" id="lfAnt" aria-label="Treinar a linha anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" class="leg-f" id="lfLinha"><small></small><b></b></button>
+          <button type="button" class="leg-f leg-seta" id="lfProx" aria-label="Treinar a próxima linha"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></button>
+          <button type="button" class="leg-f" id="lfVel"><small>Velocidade</small><b></b></button>
+          <button type="button" class="leg-f" id="lfMus"><small>Música</small><b></b></button>
+          <button type="button" class="leg-f" id="lfSobe"><small>Subir BPM</small><b></b></button>
+          <button type="button" class="leg-f" id="lfClique"><small>Clique</small><b></b></button>
+        </div>
         <div class="leg-lado"><button type="button" class="leg-nav" id="btnProx" aria-label="Próximo exercício"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></button><button type="button" class="leg-nav leg-fechar" id="btnFechaLeitor" aria-label="Sair da tela de leitura"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg></button></div>
       </div>
       <div class="leit-deit" id="leitDeit" role="group" aria-label="Leitura" hidden>
@@ -2068,16 +2094,17 @@ function agendaPasso(){
       }
     }
   }
-  fila.push({comeca:p===0||!!(eng.mus&&eng.tipo==='toca'&&p===eng.mus.ini*porComp),t,passo:p,sub,ini:tempo,nbt:nb,tipo:eng.tipo,ouvindo:eng.ouvindo,inicioComp,calado:!!eng.calado,posL:eng.ordem&&eng.ordem[eng.iOrdem]===eng.ex?eng.iOrdem:eng.ex,lista:eng.lista,ex:eng.ex,bpm:eng.bpm,noDegrau:eng.noDegrau,fase:eng.mus?eng.mus.k:eng.fase,nl:eng.mus?eng.mus.antes:nLevada(eng.lista),porComp,mus:eng.mus?{k:eng.mus.k,total:eng.mus.ate?ex.barras:eng.mus.total,volta:eng.mus.volta}:null,rt:eng.rotina&&eng.rotina.itens[eng.rotina.i]?{i:eng.rotina.i,n:eng.rotina.itens.length,tipo:eng.rotina.tipo,resta:Math.max(0,eng.rotina.itens[eng.rotina.i].min*60-(t-eng.rotina.inicioT))}:null});
+  fila.push({comeca:p===0||!!(eng.ate&&p===eng.ini)||!!(eng.mus&&eng.tipo==='toca'&&p===eng.mus.ini*porComp),t,passo:p,sub,ini:tempo,nbt:nb,tipo:eng.tipo,ouvindo:eng.ouvindo,inicioComp,calado:!!eng.calado,posL:eng.ordem&&eng.ordem[eng.iOrdem]===eng.ex?eng.iOrdem:eng.ex,lista:eng.lista,ex:eng.ex,bpm:eng.bpm,noDegrau:eng.noDegrau,fase:eng.mus?eng.mus.k:eng.fase,nl:eng.mus?eng.mus.antes:nLevada(eng.lista),porComp,mus:eng.mus?{k:eng.mus.k,total:eng.mus.ate?ex.barras:eng.mus.total,volta:eng.mus.volta}:null,rt:eng.rotina&&eng.rotina.itens[eng.rotina.i]?{i:eng.rotina.i,n:eng.rotina.itens.length,tipo:eng.rotina.tipo,resta:Math.max(0,eng.rotina.itens[eng.rotina.i].min*60-(t-eng.rotina.inicioT))}:null});
   eng.t+=60/eng.bpm/sub;
   eng.passo++;
   /* a contagem dura um compasso da fórmula, mesmo quando o exercício tem 2 compassos */
-  if(eng.passo>=(eng.tipo==='contagem'||(eng.mus&&eng.tipo==='levada')?porComp:eng.mus&&eng.mus.ate?eng.mus.ate*porComp:n)){
+  if(eng.passo>=(eng.tipo==='contagem'||(eng.mus&&eng.tipo==='levada')?porComp:eng.mus&&eng.mus.ate?eng.mus.ate*porComp:eng.ate||n)){
     eng.passo=0;fimCompasso();
     if(eng.fim)fila.push({t:eng.t,fim:true,fimRotina:!!eng.fimRotina,sessao:eng.rotina?{tipo:eng.rotina.tipo,plano:eng.rotina.plano,nome:eng.rotina.nome,n:eng.rotina.itens.length,min:minDe(eng.rotina.itens)}:null,bpm:eng.bpm,lista:eng.lista,ex:eng.ex});
   }
 }
 function inicioCompasso(){
+  eng.ate=0;
   if(eng.mus){musCompasso();return;}
   if(eng.pend){const mudou=eng.pend.lista!==eng.lista;eng.lista=eng.pend.lista;eng.ex=eng.pend.ex;eng.pend=null;eng.ordem=null;eng.faixa=null;eng.noDegrau=0;eng.fase=0;eng.crashProx=true;if(mudou)eng.bpm=cfg.progressao?cfg.inicio:cfg.bpmFixo;}
   if(leitPend){aplicaLeitura(leitPend);leitPend=null;fila.push({t:eng.t,releitura:true});}
@@ -2086,7 +2113,10 @@ function inicioCompasso(){
   if(eng.contagem>0){eng.contagem--;eng.tipo='contagem';return;}
   eng.ouvindo=!cfg.ouvir||eng.noDegrau%2===0;
   if(eng.fase<nLevada(eng.lista)){eng.tipo='levada';eng.crashAgora=eng.fase===0&&eng.crashProx;}
-  else eng.tipo='toca';
+  else{
+    eng.tipo='toca';
+    const q=pecaEng();if(q){const ex=exDe(eng.lista,eng.ex),c=passos(ex)/(ex.barras||1);eng.passo=eng.ini=q.a*c;eng.ate=(q.b+1)*c;}
+  }
 }
 function fimCompasso(){
   if(eng.tipo==='contagem')return;
@@ -2110,12 +2140,13 @@ function fimCompasso(){
   eng.noDegrau++;
   if(eng.noDegrau<precisa())return;
   eng.noDegrau=0;
-  if(eng.fixoMus&&!cfg.lista)return;
-  registra(exDe(eng.lista,eng.ex),eng.bpm);
+  const so=pecaEng();   /* só uma linha: repete ela, sem passar para a próxima folha e sem contar como recorde da folha */
+  if(eng.fixoMus&&(!cfg.lista||so))return;
+  if(!so)registra(exDe(eng.lista,eng.ex),eng.bpm);
   if(cfg.leitTroca&&exDe(eng.lista,eng.ex).__leit){novaLeitura();fila.push({t:eng.t,releitura:true});}
   if(exDe(eng.lista,eng.ex).__mix){cfg.mixSemente=novaSemente();salvaCfg();fila.push({t:eng.t,releitura:true});}
   const l=lista(eng.lista),varios=l.exercicios.length>1;
-  const emLista=cfg.lista&&!eng.rotina;
+  const emLista=cfg.lista&&!eng.rotina&&!so;
   /* folha inteira: na ordem da lista ou, com "Sortear a ordem", numa ordem sorteada que passa por todos antes de repetir */
   const sorteio=emLista&&varios&&cfg.sorteio;
   if(sorteio&&(!eng.ordem||eng.ordem.length!==l.exercicios.length||eng.ordem[eng.iOrdem]!==eng.ex)){eng.ordem=novaOrdem(l.exercicios.length,eng.ex);eng.iOrdem=0;}
@@ -2172,7 +2203,7 @@ function aplica(ev){
     const av=$('#aviso'),ss=ev.sessao;
     if(ev.fimRotina&&ss&&ss.tipo==='hoje')concluiHoje();
     if(ev.fimRotina&&ss&&ss.tipo==='plano')concluiPlano(ss.plano);
-    av.textContent=ev.fimRotina&&ss?`${ss.tipo==='hoje'?'Treino de hoje concluído':ss.tipo==='plano'?`${ss.nome} concluído`:ss.tipo==='musica'?`"${ss.nome}" treinada no andamento da música`:`Rotina "${ss.nome}" concluída`}: ${ss.n} ${ss.n===1?'exercício':'exercícios'}, ${ss.min} minutos.`:cfg.lista?`Meta concluída: a folha inteira a ${ev.bpm} BPM.`:`Meta concluída: ${ex.nome} a ${ev.bpm} BPM.`;av.hidden=false;
+    av.textContent=ev.fimRotina&&ss?`${ss.tipo==='hoje'?'Treino de hoje concluído':ss.tipo==='plano'?`${ss.nome} concluído`:ss.tipo==='musica'?`"${ss.nome}" treinada no andamento da música`:`Rotina "${ss.nome}" concluída`}: ${ss.n} ${ss.n===1?'exercício':'exercícios'}, ${ss.min} minutos.`:pecaDe(ex)?`Meta concluída: ${textoPeca(pecaDe(ex))} a ${ev.bpm} BPM.`:cfg.lista?`Meta concluída: a folha inteira a ${ev.bpm} BPM.`:`Meta concluída: ${ex.nome} a ${ev.bpm} BPM.`;av.hidden=false;
     return;
   }
   if(ev.releitura){renderPartitura();return;}
@@ -2195,7 +2226,7 @@ function aplica(ev){
     mostraBpm(ev.bpm);
     const need=precisa();
     let frac=ev.noDegrau/need;
-    if(cfg.lista){const len=lista(ev.lista).exercicios.length;frac=((ev.posL!=null?ev.posL:ev.ex)*need+ev.noDegrau)/(len*need);}
+    if(cfg.lista&&!(eng&&pecaEng())){const len=lista(ev.lista).exercicios.length;frac=((ev.posL!=null?ev.posL:ev.ex)*need+ev.noDegrau)/(len*need);}
     atualizaEscada(ev.bpm,frac);
     if(ev.tipo==='toca'){
       const r=cfg.ouvir?Math.floor(ev.noDegrau/2)+1:ev.noDegrau+1;
@@ -2230,13 +2261,14 @@ function soltarTela(){try{if(trava)trava.release();}catch(e){}trava=null;}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&eng)pedirTela();});
 
 /* ---------- Notação (VexFlow) ---------- */
-let posX=null,posLin=null,linhasNot=1,larguraCursor=3;
+let posX=null,posLin=null,linhasNot=1,larguraCursor=3,posIni=0,linhasC=[];   /* posIni: primeira casa desenhada; linhasC: compassos de cada linha */
 const mqDeitado=window.matchMedia('(orientation:landscape) and (max-height:560px)');
 /* Compassos em cada linha da partitura: no máximo 2 por linha. Na tela de leitura, 2 compassos viram 2 linhas,
    um em cima do outro; 3 compassos ficam 2 + 1 e 4 ficam 2 + 2 (em pé e deitado) */
 let porLinha=2;
 function linhasPartitura(ex){
   const b=ex.barras||1;
+  if(ex.__num!=null&&b<=2&&telaPequena())return Array(b).fill(1);   /* linha escolhida, no celular: um compasso por linha, maior */
   if(b>2&&porLinha!==2&&document.body.classList.contains('leitor')){const out=[];for(let r=b;r>0;r-=porLinha)out.push(Math.min(porLinha,r));return out;}
   if(b===2)return document.body.classList.contains('leitor')?[1,1]:[2];
   const out=[];for(let r=b;r>0;r-=2)out.push(Math.min(2,r));
@@ -2316,7 +2348,7 @@ function notacaoFiguras(ex,box,papel){
    assim ficar pequena, usa 2 por linha enchendo a largura e a folha rola sozinha com a música */
 const LEGIVEL=0.72;
 function notacao(){
-  const papel=$('#papel'),ex=exAtual();
+  const papel=$('#papel'),ex=recorte(exAtual());
   porLinha=2;linhaVista=-1;papel.classList.remove('rola');papel.scrollTop=0;
   desenhaNotacao();
   const svg=()=>$('#vf svg');
@@ -2330,7 +2362,8 @@ function notacao(){
   if(mel<LEGIVEL)papel.classList.add('rola');
 }
 function desenhaNotacao(){
-  const ex=exAtual(),box=$('#vf'),papel=$('#papel'),img=$('#foto'),foto=FOTOS[ex.id];
+  const ex=recorte(exAtual()),box=$('#vf'),papel=$('#papel'),img=$('#foto'),foto=FOTOS[ex.id];
+  posIni=ex.__num!=null?ex.__num*passos(ex)/ex.barras:0;linhasC=[ex.barras||1];
   box.innerHTML='';posX=null;posLin=null;linhasNot=1;$('#cursor').hidden=true;
   $('#vistaBox').hidden=!foto;
   $$('#segVista button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cfg.vista?'true':'false'));
@@ -2361,7 +2394,7 @@ function desenhaNotacao(){
     const mao=temMao(ex),extraT=ESC.tercina?(mao?30:18):0,topoBase=(mao?(acentoCima?46:30):0)+extraT;
     /* LB: compassos de cada linha; iniL: primeira casa de cada linha. A linha mais curta (a última dos 3 compassos)
        fica com a pauta mais curta, para o compasso ter a mesma largura dos outros */
-    const LB=linhasPartitura(ex),NL=LB.length,BL=Math.max(...LB),porComp=bpc*sub;linhasNot=NL;
+    const LB=linhasPartitura(ex),NL=LB.length,BL=Math.max(...LB),porComp=bpc*sub;linhasNot=NL;linhasC=LB;
     const iniL=LB.map((_,i)=>LB.slice(0,i).reduce((a,b)=>a+b,0)*porComp);
     const linhaDe=p=>{let li=0;while(li+1<NL&&p>=iniL[li+1])li++;return li;};
     /* Tela de leitura: os tambores usados ganham o nome à esquerda da pauta, bem apagado, na altura de cada um.
@@ -2463,7 +2496,7 @@ function desenhaNotacao(){
       const caixas=vozesL.map((vs,li)=>{
         const grp=c.openGroup('linha');
         pautas[li].setContext(c).draw();
-        if(barras>4){const nc=LB.slice(0,li).reduce((a,b)=>a+b,0)+1;c.save();c.setFont('Barlow',13,'bold');c.fillText(String(nc),pautas[li].getX()+1,pautas[li].getYForLine(0)-7);c.restore();}
+        if(barras>4||ex.__num!=null){const nc=(ex.__num||0)+LB.slice(0,li).reduce((a,b)=>a+b,0)+1;c.save();c.setFont('Barlow',13,'bold');c.fillText(String(nc),pautas[li].getX()+1,pautas[li].getYForLine(0)-7);c.restore();}
         new VF.Formatter().joinVoices(vs).formatToStave(vs,pautas[li]);vs.forEach(v=>v.draw(c,pautas[li]));
         vigas.forEach(o=>{if(o.li===li)o.b.setContext(c).draw();});
         tercinas.forEach(o=>{if(o.li===li)o.t.setContext(c).draw();});
@@ -2576,14 +2609,14 @@ function renderRegua(ex){
 function renderGrade(){
   if(exAtual().subs){renderRegua(exAtual());return;}
   const ex=exAtual(),tr=trilhas(ex),sub=ex.sub,n=passos(ex),bpc=ex.compasso[0],beats=n/sub,g=$('#grade');
-  g.innerHTML='';g.classList.toggle('editando',editando);g.parentElement.classList.toggle('folha-longa',(ex.barras||1)>4);
+  g.innerHTML='';g.classList.toggle('editando',editando);const pc=pecaDe(ex);g.parentElement.classList.toggle('folha-longa',(pc?pc.b-pc.a+1:ex.barras||1)>4);
   colunas=Array.from({length:n},()=>[]);ultimaCol=-1;
   const linhas=ORDEM.filter(k=>k in tr);
   /* Com fusas (8 casas por tempo) a grade vira blocos de 2 tempos, para caber no celular */
   const porBloco=sub>=6?2:bpc,pulados=[];
   const vazio=(a,b)=>linhas.every(k=>!/[^.]/.test(tr[k].slice(a*sub,b*sub)));
-  for(let b0=0;b0<beats;b0+=porBloco){
-    const b1=Math.min(beats,b0+porBloco),i0=b0*sub,i1=b1*sub;
+  for(let b0=pc?pc.a*bpc:0,fim=pc?(pc.b+1)*bpc:beats;b0<fim;b0+=porBloco){
+    const b1=Math.min(fim,b0+porBloco),i0=b0*sub,i1=b1*sub;
     if(!editando&&porBloco<beats&&vazio(b0,b1)){pulados.push([b0+1,b1]);continue;}
     const bl=el('div','grade-bloco');bl.style.setProperty('--n',i1-i0);
     bl.append(el('span'));
@@ -2650,9 +2683,10 @@ function marcaPasso(p){
   ultimaCol=-1;
   const cur=$('#cursor');
   if(p>=0&&colunas[p]){colunas[p].forEach(e=>e.classList.add('agora'));ultimaCol=p;}
-  if(p>=0&&posX&&posX[p]!=null){const w=larguraCursor;cur.style.width=w+'%';cur.style.left=(posX[p]-w/2)+'%';
-    if(posLin&&linhasNot>1){const li=posLin[p]||0,NL=linhasNot;cur.style.top=(li*100/NL+6/NL)+'%';cur.style.bottom=((NL-1-li)*100/NL+4/NL)+'%';}else{cur.style.top='';cur.style.bottom='';}
-    cur.hidden=false;segueLinha(posLin&&linhasNot>1?posLin[p]||0:0);}
+  const pd=p-posIni;   /* com uma linha escolhida, a partitura começa no compasso dela */
+  if(p>=0&&posX&&posX[pd]!=null){const w=larguraCursor;cur.style.width=w+'%';cur.style.left=(posX[pd]-w/2)+'%';
+    if(posLin&&linhasNot>1){const li=posLin[pd]||0,NL=linhasNot;cur.style.top=(li*100/NL+6/NL)+'%';cur.style.bottom=((NL-1-li)*100/NL+4/NL)+'%';}else{cur.style.top='';cur.style.bottom='';}
+    cur.hidden=false;segueLinha(posLin&&linhasNot>1?posLin[pd]||0:0);}
   else cur.hidden=true;
 }
 /* folha que não cabe deitada: a linha que está tocando fica no alto, com a próxima logo abaixo */
@@ -2791,8 +2825,7 @@ function escolhe(lid,i,manterAba){
   sel={lista:lid,ex:i};salvaSel();
   if(!manterAba){abaAtiva=abaDe(lista(lid));memoAba[abaAtiva]=comId(lid,i);LS.set('memoAba',memoAba);}
   if(mudouLista)carregaAndamento(lid);
-  if(moPeca&&moPeca.id!==(lista(lid).exercicios[i]||{}).id)moPeca=null;
-  if(!moPeca)$('#moPed').open=false;
+  if(moPeca&&moPeca.id!==(lista(lid).exercicios[i]||{}).id)tiraPeca();
   if(eng&&eng.mus&&lid!==eng.lista)parar();
   if(eng){eng.pend={lista:lid,ex:i};if(eng.mus)musPrepara(lista(lid),lista(lid).exercicios[i]).catch(()=>{});}
   renderColecao();renderPartitura();renderPulsos();renderAjustes();
@@ -2805,7 +2838,7 @@ function renderCabecalho(){
 }
 function renderPartitura(){
   if(editando&&(exAtual().__leit||exAtual().__lev||exAtual().__mix))editando=false;
-  renderCabecalho();renderLeitura();renderLevada();renderMusOuve();renderMistura();renderLegenda();notacao();renderGrade();renderEditar();
+  renderCabecalho();renderLeitura();renderLevada();renderPeca();renderMusOuve();renderMistura();renderLegenda();notacao();renderGrade();renderEditar();
   $('.bpm-u').textContent=exAtual().compasso[1]===8?'BPM (colcheia)':'BPM';
   atualizaBtnRotina();atualizaFav();
   const b=$('#btnEditar');b.setAttribute('aria-pressed',editando?'true':'false');b.textContent=editando?'Concluir edição':'Editar notas';
@@ -3038,7 +3071,7 @@ function renderAndamento(){
 }
 function atualizaPlay(){
   const b=$('#tpPlay'),on=!!eng;
-  $('#musOuve').classList.toggle('tocando',on&&!!eng.mus);
+  $('#musOuve').classList.toggle('tocando',on&&!!eng.mus);$('#pecBox').classList.toggle('tocando',on);$('#papel').classList.toggle('tocando',on);renderLegenda();renderFerr();
   contando=false;b.classList.remove('contando','bate');b.removeAttribute('aria-label');$('#contaGrande').classList.remove('on','bate','tocando');
   b.setAttribute('aria-pressed',on?'true':'false');
   b.innerHTML=on
@@ -3085,6 +3118,7 @@ function renderAjustes(){
     $('#o-'+s.k).textContent=cfg[s.k];
     const box=$(`.stp[data-k="${s.k}"]`);box.hidden=s.prog!==null&&s.prog!==cfg.progressao;
   });
+  renderFerr();
   $('#l-reps').textContent=cfg.progressao?'Repetições em cada andamento':'Repetições por rodada';
   $$('#segContagem button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===cfg.contagem?'true':'false'));
   $$('#segGap button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===(cfg.gap||0)?'true':'false'));
@@ -3195,7 +3229,7 @@ function segurar(btn,fn){
 
 /* ---------- Transporte ---------- */
 function ajustaBpm(d){
-  if(eng?eng.mus:musTem(lista(sel.lista),exAtual())){const i=MO_VELS.indexOf(moVel)+d;if(MO_VELS[i])musVel(MO_VELS[i]);return;}
+  if(eng?eng.mus:musTem(lista(sel.lista),exAtual())){const vs=moVels(),i=vs.indexOf(moVel)+d;if(vs[i])musVel(vs[i]);return;}
   if(eng){eng.bpm=clamp(eng.bpm+d,30,300);mostraBpm(eng.bpm);if(cfg.progressao)atualizaEscada(eng.bpm,0);return;}
   mudaValor(cfg.progressao?'inicio':'bpmFixo',d);
 }
@@ -3550,7 +3584,7 @@ document.addEventListener('keydown',e=>{
   if(e.code==='Space'&&tela==='treino'&&!(alvo&&alvo.tagName==='BUTTON')){e.preventDefault();tocar();}
   else if(e.key==='ArrowUp'){e.preventDefault();ajustaBpm(1);}
   else if(e.key==='ArrowDown'){e.preventDefault();ajustaBpm(-1);}
-  else if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&document.body.classList.contains('leitor')){e.preventDefault();vaiVizinho(e.key==='ArrowRight'?1:-1);}
+  else if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&document.body.classList.contains('leitor')){e.preventDefault();const d=e.key==='ArrowRight'?1:-1;if(pecaDe(exAtual()))andaPeca(d);else vaiVizinho(d);}
   else if(/^[0-5nN]$/.test(e.key)&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&document.body.classList.contains('leitor')&&leituraPossivel(exAtual())){
     /* na tela de leitura: 1 a 5 escolhem o nível, 0 deixa só o sistema, N pede uma leitura nova */
     const ex=exAtual(),v=+e.key;
@@ -3814,6 +3848,7 @@ function novaRotina(nome){
 function comecaSessao(itens,info){
   itens=acertaItens(itens);if(!itens.length)return;
   if(eng)parar();
+  tiraPeca();
   const it=itens[0];sel={lista:it.lista,ex:it.ex};salvaSel();carregaAndamento(it.lista);
   renderPartitura();renderPulsos();renderAjustes();renderAndamento();
   if(tela!=='treino')mudaTela('treino');
@@ -4302,8 +4337,9 @@ function linhaDitado(c,passo){
    conta com o compasso anterior do próprio VS (que já tem clique e guia), toca a parte e repete sem buraco; ao trocar de
    exercício, conta e entra na parte nova. O VS está na grade do bpmMusica, com 2 compassos de contagem no começo.
    O MP3 é escolhido no aparelho, fica no IndexedDB e nunca é enviado: o site é público e não guarda gravação de ninguém. */
+/* 40% só aparece com uma linha escolhida: é para as notas muito rápidas */
 let moDe=null,moIdx=null,moEst='',moDesl=0,moVs=true,moErro='',moVel=1,moPrep=0;   /* moEst: 'abre', 'ok' ou 'erro' */
-const MO_VELS=[0.6,0.8,1],moCache=new Map();
+const moVels=()=>pecaDe(exAtual())?[0.4,0.6,0.8,1]:[0.6,0.8,1],moCache=new Map();
 function moBanco(){return new Promise((ok,er)=>{const r=indexedDB.open('bateria-audios',1);r.onupgradeneeded=()=>r.result.createObjectStore('mp3');r.onsuccess=()=>ok(r.result);r.onerror=()=>er(r.error);});}
 async function moLe(id){const b=await moBanco();return new Promise((ok,er)=>{const q=b.transaction('mp3').objectStore('mp3').get(id);q.onsuccess=()=>{b.close();ok(q.result||null);};q.onerror=()=>{b.close();er(q.error);};});}
 async function moGrava(id,f){const b=await moBanco();return new Promise((ok,er)=>{const t=b.transaction('mp3','readwrite');t.objectStore('mp3').put(f,id);t.oncomplete=()=>{b.close();ok();};t.onerror=()=>{b.close();er(t.error);};});}
@@ -4425,22 +4461,100 @@ function estica(chs,vel,sr,tam){
   }
   return out.map(y=>y.slice(0,tam));
 }
+/* ---------- Treinar só uma linha ----------
+   Nas folhas com mais de 2 compassos: um toque numa linha deixa só ela na partitura e na grade, e o Tocar repete só ela, com ou
+   sem a música. Com a linha já escolhida, o toque num compasso fica só com ele. Não conta como recorde da folha. */
 let moPeca=null;   /* {id do exercício, a: primeiro compasso, b: último} a partir de 0; null = folha toda */
-const pecaDe=ex=>moPeca&&moPeca.id===ex.id&&(ex.barras||1)===ex.parte[1]?moPeca:null;
-function renderPeca(ex){
-  const n=ex.barras||1,box=$('#moPed'),da=n===ex.parte[1]&&n>1;box.hidden=!da;if(!da)return;
-  const q=pecaDe(ex),g=$('#moPedN');box.classList.toggle('ativo',!!q);
-  $('#moPedTit').textContent=!q?'Repetir só um pedaço':q.a===q.b?`Repetindo só o compasso ${q.a+1}`:`Repetindo do compasso ${q.a+1} ao ${q.b+1}`;
-  g.innerHTML='';
-  for(let i=0;i<n;i++){const b=el('button');b.type='button';b.textContent=i+1;b.setAttribute('aria-label',`Compasso ${i+1}`);b.setAttribute('aria-pressed',q&&i>=q.a&&i<=q.b?'true':'false');b.addEventListener('click',()=>marcaPeca(ex,i));g.append(b);}
-  if(q){const t=el('button','toda');t.type='button';t.textContent='Voltar à folha toda';t.addEventListener('click',()=>{moPeca=null;renderMusOuve();});g.append(t);}
+let pecEscolhe=false;
+const temPeca=ex=>!!ex&&!ex.subs&&(ex.barras||1)>2&&(!Array.isArray(ex.parte)||ex.parte[1]===ex.barras);
+const pecaDe=ex=>moPeca&&ex&&moPeca.id===ex.id&&temPeca(ex)&&moPeca.b<ex.barras?moPeca:null;
+const pecaEng=()=>eng&&!eng.rotina?pecaDe(exDe(eng.lista,eng.ex)):null;
+const textoPeca=q=>q.a===q.b?`só o compasso ${q.a+1}`:q.b===q.a+1?`só os compassos ${q.a+1} e ${q.b+1}`:`só os compassos ${q.a+1} a ${q.b+1}`;
+function tiraPeca(){moPeca=null;pecEscolhe=false;if(moVel<0.6)moVel=0.6;}
+/* o exercício só com os compassos escolhidos, para desenhar; __num guarda o número do primeiro */
+function recorte(ex){
+  const q=pecaDe(ex);if(!q)return ex;
+  const c=passos(ex)/ex.barras,i0=q.a*c,i1=(q.b+1)*c,tr=trilhas(ex),o={},r=Object.assign({},ex,{id:`${ex.id}#${q.a}-${q.b}`,barras:q.b-q.a+1,trilhas:o,__num:q.a});
+  for(const k in tr)o[k]=tr[k].slice(i0,i1);
+  if(temMao(ex))r.mao=Array.from({length:i1-i0},(_,i)=>maoEm(ex,i0+i));
+  delete r.acentos;return r;
 }
-/* primeiro toque: só aquele compasso; o segundo estende até onde tocou; o seguinte começa outro pedaço */
-function marcaPeca(ex,i){
-  const q=pecaDe(ex);
-  moPeca=q&&q.a===q.b&&q.a!==i?{id:ex.id,a:Math.min(q.a,i),b:Math.max(q.a,i)}:{id:ex.id,a:i,b:i};
-  renderMusOuve();
+/* linhas de 2 compassos, como na folha em pé: a anterior (-1) ou a próxima (1); num pedaço de outro tamanho, anda o mesmo tanto */
+function pecaVizinha(ex,d){
+  const q=pecaDe(ex);if(!q)return null;
+  const n=ex.barras,ehLinha=q.a%2===0&&q.b===Math.min(q.a+1,n-1),t=ehLinha?2:q.b-q.a+1,a=q.a+d*t;
+  return a<0||a>=n||(!ehLinha&&a+t>n)?null:{a,b:Math.min(a+t-1,n-1)};
 }
+function mudaPeca(q){
+  const ex=exAtual(),antes=pecaDe(ex);
+  if(eng||moPrep)parar();moPrep=0;
+  if(q)moPeca={id:ex.id,a:q.a,b:q.b};else tiraPeca();
+  renderPartitura();renderAjustes();renderAndamento();
+  if(document.body.classList.contains('leitor'))return;
+  /* em pé: a linha escolhida fica no alto da tela; de volta à folha toda, a tela para na linha que estava em treino */
+  let y=null;
+  if(q){const r=$('#pecBox').getBoundingClientRect(),p=$('#papel').getBoundingClientRect();if(r.top<0||p.bottom>window.innerHeight-$('.transporte').offsetHeight)y=r.top-8;}
+  else if(antes){const r=$('#vf').getBoundingClientRect(),h=r.height/linhasNot;y=r.top+Math.floor(antes.a/2)*h-window.innerHeight/3;}
+  if(y!=null)window.scrollTo({top:Math.max(0,window.scrollY+y)});
+}
+function renderPeca(){
+  const ex=exAtual(),da=temPeca(ex),q=da?pecaDe(ex):null,box=$('#pecBox');
+  box.hidden=!da;box.classList.toggle('ativo',!!q);$('#papel').classList.toggle('da-linha',da&&!(q&&q.a===q.b));
+  $('#musOuve').classList.toggle('so-pedaco',!!q);document.body.classList.toggle('com-peca',!!q);renderFerr();
+  if(!da)return;
+  $('#pecTit').textContent=q?'Treinando '+textoPeca(q):'Toque numa linha da folha para treinar só ela.';
+  $('#pecEsc').hidden=!pecEscolhe;$$('.pec-esc').forEach(b=>{b.setAttribute('aria-expanded',pecEscolhe?'true':'false');b.setAttribute('aria-pressed',pecEscolhe?'true':'false');});
+  const g=$('#pecN');g.innerHTML='';
+  if(pecEscolhe)for(let i=0;i<ex.barras;i++){const b=el('button');b.type='button';b.textContent=i+1;b.setAttribute('aria-label',`Compasso ${i+1}`);b.setAttribute('aria-pressed',q&&i>=q.a&&i<=q.b?'true':'false');b.addEventListener('click',()=>marcaPeca(i));g.append(b);}
+  if(!q)return;
+  const lin=q.b>q.a?'Linha':'Comp.';$('#pecAnt').textContent='‹ '+lin;$('#pecProx').textContent=lin+' ›';
+  $('#pecAnt').disabled=!pecaVizinha(ex,-1);$('#pecProx').disabled=!pecaVizinha(ex,1);
+}
+/* escolha pelo número: o primeiro toque fica só com aquele compasso; o segundo estende até onde tocou; o seguinte começa outro pedaço */
+let pecUm=false;
+function marcaPeca(i){
+  const q=pecaDe(exAtual()),ext=pecUm&&q&&q.a===q.b&&q.a!==i;pecUm=!ext;
+  mudaPeca(ext?{a:Math.min(q.a,i),b:Math.max(q.a,i)}:{a:i,b:i});
+}
+/* toque na partitura parada: acha a linha tocada e, com a linha já escolhida, o compasso */
+$('#papel').addEventListener('click',e=>{
+  const ex=exAtual(),svg=$('#vf svg');if(eng||moPrep||!temPeca(ex)||!svg)return;
+  const q=pecaDe(ex),r=svg.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width*100,fy=(e.clientY-r.top)/r.height;
+  if(fy<0||fy>1||(q&&q.a===q.b))return;
+  const li=clamp(Math.floor(fy*linhasNot),0,linhasNot-1);let a=(q?q.a:0)+linhasC.slice(0,li).reduce((s,n)=>s+n,0),n=linhasC[li]||1;
+  if(q&&n>1&&posX){const c=passos(ex)/ex.barras,p0=(a-q.a)*c;let k=0;while(k+1<n&&posX[p0+(k+1)*c]!=null&&fx>=posX[p0+(k+1)*c]-3)k++;a+=k;n=1;}
+  pecUm=false;mudaPeca({a,b:a+n-1});
+});
+$$('.pec-esc').forEach(b=>b.addEventListener('click',()=>{pecEscolhe=!pecEscolhe;pecUm=false;renderPeca();}));
+const andaPeca=d=>{const v=pecaVizinha(exAtual(),d);if(v){const t=!!eng;pecUm=false;mudaPeca(v);if(t)tocar();}};
+['#pecAnt','#lfAnt'].forEach(s=>$(s).addEventListener('click',()=>andaPeca(-1)));
+['#pecProx','#lfProx'].forEach(s=>$(s).addEventListener('click',()=>andaPeca(1)));
+$('#pecToda').addEventListener('click',()=>mudaPeca(null));
+/* a linha que está tocando; parado, a primeira que aparece na tela */
+function linhaAgora(){
+  let li=0;const pp=$('#papel');
+  if(eng&&ultimaCol>=0&&posLin&&posLin[ultimaCol-posIni]!=null)li=posLin[ultimaCol-posIni];
+  else if(pp.classList.contains('rola'))li=Math.round(pp.scrollTop/($('#vf').getBoundingClientRect().height/linhasNot||1));
+  li=clamp(li,0,linhasNot-1);const a=linhasC.slice(0,li).reduce((s,n)=>s+n,0);return {a,b:a+(linhasC[li]||1)-1};
+}
+/* funções no topo da tela deitada: treinar a linha, velocidade e música nos louvores; subir o andamento e clique no resto */
+function renderFerr(){
+  const ex=exAtual(),l=lista(sel.lista),q=pecaDe(ex),mus=musTem(l,ex),ok=mus&&moDe===l.id&&moEst==='ok',com=cfg.comMus!==false;
+  const poe=(id,v,on)=>{const b=$(id);$('b',b).textContent=v;if(on!=null)b.setAttribute('aria-pressed',on?'true':'false');};
+  $('#lfAnt').hidden=$('#lfProx').hidden=!q;$('#lfAnt').disabled=!pecaVizinha(ex,-1);$('#lfProx').disabled=!pecaVizinha(ex,1);
+  const b=$('#lfLinha');b.hidden=!temPeca(ex);b.classList.toggle('em-treino',!!q);
+  $('small',b).textContent=!q?'Treinar só':q.a===q.b?`Comp. ${q.a+1}`:`Comp. ${q.a+1} ${q.b===q.a+1?'e':'a'} ${q.b+1}`;$('b',b).textContent=q?'Folha toda':'esta linha';
+  b.setAttribute('aria-label',q?`Treinando ${textoPeca(q)}. Voltar à folha toda`:'Treinar só esta linha');
+  $('#lfVel').hidden=!mus;poe('#lfVel',Math.round(moVel*100)+'%');
+  $('#lfMus').hidden=!ok;poe('#lfMus',com?'Ligada':'Desligada',com);
+  const sess=!!(eng&&eng.rotina);
+  $('#lfSobe').hidden=mus||sess;poe('#lfSobe',cfg.progressao?'Ligado':'Desligado',cfg.progressao);
+  $('#lfClique').hidden=mus;poe('#lfClique',cfg.clique?'Ligado':'Desligado',cfg.clique);
+}
+$('#lfLinha').addEventListener('click',()=>{const t=!!eng,q=pecaDe(exAtual())?null:linhaAgora();pecUm=false;mudaPeca(q);if(t&&q)tocar();});
+$('#lfVel').addEventListener('click',()=>{const vs=moVels();musVel(vs[(vs.indexOf(moVel)+1)%vs.length]);});
+$('#lfMus').addEventListener('click',()=>{const t=!!eng||!!moPrep;if(eng)parar();moPrep=0;cfg.comMus=cfg.comMus===false;salvaCfg();renderMusOuve();renderAndamento();if(t)tocar();});
+[['#lfSobe','progressao'],['#lfClique','clique']].forEach(([s,k])=>$(s).addEventListener('click',()=>{const w=$(`.sw[data-k="${k}"]`);if(w)w.click();renderFerr();}));
 const musPr=()=>clamp(cfg.contagem||1,1,2);
 const musChave=ex=>{const q=pecaDe(ex);return `${moDe}|${ex.id}|${moVel}|${musPr()}|${q?q.a+'-'+q.b:''}`;};
 /* som da parte: os compassos da contagem e a parte inteira, na velocidade escolhida, com uma sobra para a emenda da volta */
@@ -4514,7 +4628,7 @@ function musCompasso(){
     if(P.lista===eng.lista&&P.ex===eng.ex)eng.pend=null;
     else{
       const c=moCache.get(musChave(ex)),r=c&&c.pronto;
-      if(r){eng.pend=null;eng.ex=P.ex;Object.assign(m,r,{k:0,volta:0});eng.contagem=m.pr;musAdianta();}
+      if(r){eng.pend=null;eng.ex=P.ex;eng.bpm=r.bpm;Object.assign(m,r,{k:0,volta:0});eng.contagem=m.pr;musAdianta();}
     }
   }
   eng.ouvindo=true;
@@ -4526,7 +4640,7 @@ function musCompasso(){
 function musVel(v){const t=eng&&eng.mus;moVel=v;if(t)parar();renderMusOuve();if(t)iniciarMus();else{if(eng&&eng.fixoMus)eng.bpm=lista(eng.lista).bpmMusica*v;renderAndamento();musAdianta();}}
 function renderMusOuve(){
   const ex=exAtual(),l=lista(sel.lista),box=$('#musOuve'),tem=musTem(l,ex);
-  box.hidden=!tem;if(!tem)return;
+  box.hidden=!tem;renderFerr();if(!tem)return;
   const meu=moDe===l.id,bate=meu&&moEst==='ok',com=cfg.comMus!==false,faixa=`de ${moTempo(ex.trecho[0])} a ${moTempo(ex.trecho[1])}`;
   $('#moToca').hidden=meu&&moEst!=='erro';$('#moTroca').hidden=!meu;$('#moCom').hidden=!bate;$('#moMix').hidden=!bate||!com;$('#moMixV').value=cfg.musMix!=null?cfg.musMix:70;
   const ip=l.exercicios.findIndex(x=>x.id===ex.id);$('#moAnt').disabled=ip<=0;$('#moProx').disabled=ip>=l.exercicios.length-1;
@@ -4539,7 +4653,7 @@ function renderMusOuve(){
     :'O Tocar toca só a partitura, no andamento escolhido.';
   if(!meu)Promise.all([moLe(l.id),moLe('info:'+l.id)]).then(([f,info])=>{if(f&&lista(sel.lista).id===l.id&&moDe!==l.id)moUsa(l.id,f,info);}).catch(()=>{});
   else musAdianta();
-  renderPeca(ex);renderTimbre();
+  renderTimbre();
 }
 /* arquivos do repertório: os MP3 (reconhecidos pelo nome) e o arquivo de timbres, escolhidos de uma vez */
 const soLetras=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
