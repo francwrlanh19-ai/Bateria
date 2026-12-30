@@ -1699,7 +1699,7 @@ function comLevada(ex,l){
     tr.cr='x'+(tr.cr||'.'.repeat(2*n)).slice(1);
     ['hh','ho','hm','rd','rb'].forEach(k=>{if(tr[k])tr[k]='.'+tr[k].slice(1);});
   }
-  const d=Object.assign({},ex,{sub:S,barras:2,trilhas:tr,cresc:null,__lev:{id:g.id,num:g.num,nome:g.nome,lista:o.l.titulo}});
+  const d=Object.assign({},ex,{sub:S,barras:2,trilhas:tr,cresc:null,desloca:null,__lev:{id:g.id,num:g.num,nome:g.nome,lista:o.l.titulo}});
   const m=maoDe(ex);
   if(m&&[...m].some(t=>t&&t!=='.')){
     const v=[];[...(Array.isArray(m)?m:m)].forEach(t=>{v.push(t==='.'?'':t);for(let j=1;j<fv;j++)v.push('');});
@@ -2016,7 +2016,8 @@ function volCresc(ex,k,p){
 }
 let volNota=1;
 function tocaNota(ex,tr,k,p,t,pan){
-  const c=tr[k][p],v=volCresc(ex,k,p);
+  const c=tr[k][p],v=volCresc(ex,k,p),q=ex.desloca&&ex.desloca.find(z=>z[0]===p);
+  if(q)t+=q[1]*60/eng.bpm/ex.sub;   /* "desloca":[[casa,quanto]]: a nota soa um pouco depois (ou antes) da casa, em fração de casa */
   if(v==null||c==='X'||c==='g'){toca(k,t,notaContraste(c,comContraste(k,tr[k])),pan);return;}
   volNota=v;try{toca(k,t,c,pan);}finally{volNota=1;}
 }
@@ -2475,7 +2476,7 @@ function desenhaNotacao(){
           const dm=emTercina?{1:'8',2:'q'}:emSexta?{1:'16',2:'8',3:'8d',4:'q',6:'qd'}:ESC.dmap,ini=notas.length;
           if(!on.length&&barras>2){
             const c0=Math.floor(b0/porCompasso)*porCompasso,toca=d=>ORDEM.some(k=>tr[k]&&vozDe(k)===d&&/[^.]/.test(tr[k].slice(c0,c0+porCompasso)));
-            if(!unica&&!toca(dir)&&toca(-dir)){notas.push(new VF.GhostNote({duration:G*4/sub===4?'q':'8'}));continue;}
+            if(!unica&&!toca(dir)&&toca(-dir)){notas.push(new VF.GhostNote({duration:composto(ex)?'qd':G*4/sub===4?'q':'8'}));continue;}
           }
           if(!on.length){notas.push(...pausas(G,dir,b0,ESC.tercina?{3:'q'}:ESC.sexta?{6:'q'}:dm));continue;}
           if(on[0]>0)notas.push(...pausas(on[0],dir,b0,dm));
@@ -2709,6 +2710,7 @@ function renderDica(ex,tr){
   if(temFusa)t.push('Fusas: as casas com ponto (·) ficam no meio das semicolcheias. Cabem duas fusas no espaço de uma semicolcheia; na partitura, elas têm três traços.');
   if(ex.sub===6&&ex.compasso[1]===4)t.push('Tercina com nota no meio: o chimbal toca a tercina (o tempo e os dois pontos ·) e o bumbo ou a caixa caem no "&", na metade exata do tempo, entre a segunda e a terceira nota da tercina. Conte "1 & 2 &" em voz alta e encaixe a tercina por cima, bem devagar.');
   if(tem('f'))t.push('Flam (eD): a esquerda toca bem fraquinho, quase junto, logo antes da direita.');
+  if(ex.desloca&&ex.desloca.length)t.push('Semicolcheias com balanço: nesta folha, a segunda nota de alguns pares vem um pouquinho atrasada, quase uma tercina. Ouça a gravação e copie o balanço.');
   if(crescDe(ex).length)t.push('Crescendo (as duas linhas que vão se abrindo): comece bem leve e aumente o volume aos poucos, sem degraus, até a abertura maior.');
   if(tem('g'))t.push('Nota fantasma (entre parênteses): toque bem de leve.');
   d.hidden=!t.length;d.innerHTML=t.map(x=>`<span>${esc(x)}</span>`).join('');
@@ -3094,7 +3096,7 @@ function renderAndamento(){
     $('#escIni').textContent=ds[0]+' BPM';$('#escMeta').textContent='meta '+ds[ds.length-1]+' BPM';
   }
   const lm=lista(sel.lista),daMus=musTem(lm,exAtual());$('#escada').parentElement.classList.toggle('na-musica',daMus);
-  if(!eng&&daMus){mostraBpm(lm.bpmMusica*moVel);$('#estado').textContent='Pronto';$('#rep').textContent=moVel===1?'No andamento da música':`${Math.round(moVel*100)}% do andamento da música`;}
+  if(!eng&&daMus){mostraBpm(bpmDaParte(lm,exAtual())*moVel);$('#estado').textContent='Pronto';$('#rep').textContent=moVel===1?'No andamento da música':`${Math.round(moVel*100)}% do andamento da música`;}
   else if(!eng){
     mostraBpm(cfg.progressao?cfg.inicio:cfg.bpmFixo);
     if(cfg.progressao)atualizaEscada(cfg.inicio,0);
@@ -4602,7 +4604,7 @@ function musPrepara(l,ex){
   p=(async()=>{
     await null;   /* garante que p já existe quando a função termina */
     const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext,dc=new OAC(2,44100,44100);   /* decodifica sem precisar do toque na tela */
-    const bar=240/l.bpmMusica,b=ex.parte[0]+(q?q.a:0),n=q?q.b-q.a+1:ex.parte[1],t0=(b+1-pr)*bar+desl,dur=(n+pr)*bar,sobra=0.05;
+    const bar=barraMus(l,ex),b=ex.parte[0]+(q?q.a:0),n=q?q.b-q.a+1:ex.parte[1],t0=(b+1-pr)*bar+desl,dur=(n+pr)*bar,sobra=0.05;
     let buf,ini;
     if(X.off){
       const r0=t0*X.sr+X.atraso,i0=clamp(Math.floor(r0/1152)-10,0,X.off.length-2),i1=clamp(Math.ceil((r0+(dur+0.3)*X.sr)/1152)+2,i0+1,X.off.length-1);
@@ -4612,13 +4614,16 @@ function musPrepara(l,ex){
     for(let c=0;c<Math.min(2,buf.numberOfChannels);c++){const y=new Float32Array(Math.ceil((dur+0.25)*sr)),d=buf.getChannelData(c);y.set(d.subarray(Math.max(0,a),Math.max(0,a+y.length)),Math.max(0,-a));chs.push(y);}
     const tam=Math.round((dur/vel+sobra)*sr),y=estica(chs,vel,sr,tam),out=dc.createBuffer(y.length,tam,sr);
     y.forEach((c,k)=>out.getChannelData(k).set(c));
-    const r={buf:out,ex,pr,vs,total:n,antes:ex.parte[2]||0,barras:q?n:ex.barras||1,ini:q?q.a:0,ate:q?q.b+1:0,bpm:l.bpmMusica*vel,compasso:bar/vel};
+    const r={buf:out,ex,pr,vs,total:n,antes:ex.parte[2]||0,barras:q?n:ex.barras||1,ini:q?q.a:0,ate:q?q.b+1:0,bpm:bpmDaParte(l,ex)*vel,compasso:bar/vel};
     p.pronto=r;return r;
   })();
   p.catch(()=>moCache.delete(ch));
   moCache.set(ch,p);while(moCache.size>4)moCache.delete(moCache.keys().next().value);
   return p;
 }
+/* bpmMusica é sempre da semínima. A parte pode ter outra fórmula (6/8 no meio de uma música em 4/4): o compasso dura o que a
+   fórmula manda, "parte" conta em compassos dessa fórmula, e o andamento é o da figura que ela conta (em 6/8, a colcheia) */
+const barraMus=(l,ex)=>240/l.bpmMusica*ex.compasso[0]/ex.compasso[1],bpmDaParte=(l,ex)=>l.bpmMusica*ex.compasso[1]/4;
 const musTem=(l,ex)=>!!(l.audio&&l.bpmMusica&&Array.isArray(ex.parte));
 const musPode=()=>{const l=lista(sel.lista);return cfg.comMus!==false&&moDe===l.id&&moEst==='ok'&&musTem(l,exAtual());};
 /* deixa pronta a parte aberta (e a seguinte), para o Tocar e a troca saírem na hora */
@@ -4636,7 +4641,7 @@ function tocar(){
   if(moPrep){moPrep=0;renderAndamento();return;}
   if(musPode())iniciarMus();
   else if(moEst==='abre'&&moDe===sel.lista&&cfg.comMus!==false){const eu=moPrep=Math.random()+1;audio();$('#estado').textContent='Abrindo o MP3';const v=setInterval(()=>{if(moPrep!==eu||eng){clearInterval(v);return;}if(moEst!=='abre'){clearInterval(v);moPrep=0;tocar();}},100);}
-  else iniciar(musTem(lista(sel.lista),exAtual())?{bpmMus:lista(sel.lista).bpmMusica*moVel}:undefined);
+  else iniciar(musTem(lista(sel.lista),exAtual())?{bpmMus:bpmDaParte(lista(sel.lista),exAtual())*moVel}:undefined);
 }
 async function iniciarMus(){
   const eu=moPrep=Date.now()+Math.random();audio();pedirTela();
@@ -4674,7 +4679,7 @@ function musCompasso(){
   eng.tipo=m.k<m.antes?'levada':'toca';eng.crashAgora=false;
   if(m.ini&&eng.tipo==='toca'){const ex=exDe(eng.lista,eng.ex);eng.passo=m.ini*passos(ex)/(ex.barras||1);}
 }
-function musVel(v){const t=eng&&eng.mus;moVel=v;if(t)parar();renderMusOuve();if(t)iniciarMus();else{if(eng&&eng.fixoMus)eng.bpm=lista(eng.lista).bpmMusica*v;renderAndamento();musAdianta();}}
+function musVel(v){const t=eng&&eng.mus;moVel=v;if(t)parar();renderMusOuve();if(t)iniciarMus();else{if(eng&&eng.fixoMus)eng.bpm=bpmDaParte(lista(eng.lista),exDe(eng.lista,eng.ex))*v;renderAndamento();musAdianta();}}
 function renderMusOuve(){
   const ex=exAtual(),l=lista(sel.lista),box=$('#musOuve'),tem=musTem(l,ex);
   box.hidden=!tem;renderFerr();if(!tem)return;
@@ -4746,7 +4751,8 @@ function limpaPacote(j){
     for(const k of Object.keys(e.trilhas))if(INSTR[k]&&typeof e.trilhas[k]==='string'&&e.trilhas[k].length===n&&/^[A-Za-z.]+$/.test(e.trilhas[k]))tr[k]=e.trilhas[k];
     if(!Object.keys(tr).length)return null;
     const bar=60*c[0]*4/c[1]/bpm,cresc=(Array.isArray(e.cresc)?e.cresc:[]).slice(0,20).map(z=>Array.isArray(z)?z.slice(0,2).map(x=>num(x,0,n-1)):[]).filter(z=>z.length===2&&z.every(Number.isInteger)&&z[0]<z[1]);
-    return {id:e.id,num:i+1,nome:txt(e.nome,90),compasso:c,sub,...(barras>1?{barras}:{}),trilhas:tr,...(cresc.length?{cresc}:{}),parte,trecho:[(parte[0]+1)*bar,(parte[0]+1+parte[1])*bar]};
+    const desloca=(Array.isArray(e.desloca)?e.desloca:[]).slice(0,200).filter(z=>Array.isArray(z)&&Number.isInteger(z[0])&&z[0]>=0&&z[0]<n&&Number.isFinite(z[1])&&Math.abs(z[1])<=0.5).map(z=>[z[0],z[1]]);
+    return {id:e.id,num:i+1,nome:txt(e.nome,90),compasso:c,sub,...(barras>1?{barras}:{}),trilhas:tr,...(cresc.length?{cresc}:{}),...(desloca.length?{desloca}:{}),parte,trecho:[(parte[0]+1)*bar,(parte[0]+1+parte[1])*bar]};
   }).filter(Boolean);
   if(!exs.length)return null;
   const grupo={id:g.id,aba:'culto-musicas',titulo:txt(g.titulo,80),descricao:txt(g.descricao,900),audio:txt(g.audio,120),bpmMusica:bpm,

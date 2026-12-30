@@ -131,6 +131,13 @@ export function validar() {
         else ex.cresc.forEach(([a, b]) => { if (!['sn', 't1', 't2', 'ft'].some(k => /[^.]/.test((trilhas[k] || '').slice(a, b + 1)))) E(`${P}: não há caixa nem tom no trecho de "cresc" [${a}, ${b}]`); });
       }
 
+      // Notas com balanço: "desloca" é uma lista de [casa, quanto], com quanto entre -0.5 e 0.5 de casa
+      if (ex.desloca != null) {
+        if (ex.subs) E(`${P}: "desloca" não funciona com "subs"`);
+        if (!Array.isArray(ex.desloca) || ex.desloca.some(z => !Array.isArray(z) || z.length !== 2 || !Number.isInteger(z[0]) || z[0] < 0 || z[0] >= casas || !(Math.abs(z[1]) <= 0.5))) E(`${P}: "desloca" precisa ser uma lista de [casa, quanto], com casa de 0 a ${casas - 1} e quanto de -0.5 a 0.5`);
+        else ex.desloca.forEach(([c]) => { if (!Object.values(trilhas).some(t => t[c] && t[c] !== '.')) E(`${P}: "desloca" aponta a casa ${c}, que não tem nota`); });
+      }
+
       // Sistema com leitura: o app gera uma linha de leitura e põe na peça indicada
       if (ex.leitura != null) {
         if (!INSTRUMENTOS.includes(ex.leitura)) E(`${P}: "leitura" precisa ser uma peça (${INSTRUMENTOS.join(', ')})`);
