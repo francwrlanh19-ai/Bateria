@@ -3,7 +3,7 @@
  "categoria": "culto-musicas",
  "ordem": 80,
  "titulo": "Bondade de Deus",
- "descricao": "Isaias Saad, 68 BPM. Balada: caixa no 2 e no 4, chimbal em colcheias e o bumbo muda de lugar a cada parte. O clique do VS vem no dobro (136): conte dois cliques para cada tempo. As partes seguem a ordem da música. Tirado da gravação por computador: confira de ouvido.",
+ "descricao": "Isaias Saad, 68 BPM. Balada: caixa no 2 e no 4, chimbal em colcheias e o bumbo muda de lugar a cada parte. O clique do VS vem no dobro (136): conte dois cliques para cada tempo. No refrão 1 e no refrão calmo quem toca é o loop do VS: ali o baterista pode só esperar. As partes seguem a ordem da música. Tirado da gravação por computador: confira de ouvido.",
  "fonte": "Gravação de Isaias Saad",
  "andamento": {
   "inicio": 48,
@@ -20,7 +20,7 @@
   {
    "id": "cbd-1",
    "num": 1,
-   "nome": "Refrão 1: só o bumbo, leve",
+   "nome": "Refrão 1: loop do VS (bumbo leve)",
    "compasso": [
     4,
     4
@@ -185,7 +185,7 @@
   {
    "id": "cbd-7",
    "num": 7,
-   "nome": "Refrão calmo e a volta",
+   "nome": "Refrão calmo: loop, e a volta",
    "compasso": [
     4,
     4
