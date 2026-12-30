@@ -1,0 +1,323 @@
+{
+ "id": "culto-salmo-126",
+ "categoria": "culto-musicas",
+ "ordem": 70,
+ "titulo": "Salmo 126",
+ "descricao": "Thamires Garcia, 148 BPM. Quase sem chimbal: a levada é bumbo, caixa e tons. No refrão o bumbo vai nos 4 tempos; no pré-refrão e no \"Quem diria\" os tons entram na levada. As partes seguem a ordem da música. Tirado da gravação por computador: confira de ouvido.",
+ "fonte": "Gravação de Thamires Garcia",
+ "andamento": {
+  "inicio": 104,
+  "fim": 148,
+  "bpmFixo": 148
+ },
+ "audio": "Salmo 126 - com voz.mp3",
+ "bpmMusica": 148.02,
+ "duracoes": [
+  270.66
+ ],
+ "marca": "APAAAAAAAAAAAAAAAAAAAAAAAAAA8QAAAAAAAAAAAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAAAAAAAAAAAA8gAAAAAAAAAAAAAAAAAAAAAAAAAPAAqVAgIBAQABEAAAAgAAAQAAAA9AGEJVACEAEAAQAAMwAQAAAAABAPAG8DIBABIAAQAAITIgAAABAAAA9wHAowAAAAAAAA1oQQMCBAAQAA+iIDIAAQAQAAAEEgECEgMEAgIAEBAgAjACAgEAEBACARAgAEAgEABAIABAABEAABAQARUTACEQADAgIGAhJBAQEAEgAAQUAgAgIAAAEDEgUFAwJBEBAQIBAAAgIBEFAgABABAQICEwEQEAABEBABAhEQIBECAwMDAwIVACAAAAEAACAhIBEgEDAQEQICAgIREgBAMCEAADEwIiARABIAAQIAASAiAAAAAAAQAAEQFCAhEAIAEBABAiIRABEAESAAQgAREAIAARAQAgEDJBEAAAADAABwEAICEQEwAgEQIQQRUAAAAAASEAFRABIAIQABEQAgAHIgEBADEABBABIAAhACAAAQEAEQERUQARAAAxEDIAIBECEDEAAAEAEBE0ABEAAAIBAiASEBAwMAUABBEAMTEgAQAAARABBxEQAhAAIAADIQEQIQIQADEQURAQAAEjAQAyABIxARATADMAAAcAEBACQAAEIQBBAAAiAEMRAQUAEBAAEgARERQAAQAgQTEQATMRARAQAgARIAMBATEQEAIBAAYBMTAAIQMCEEAQAgAgEBACAAAQABAxQAAQAQAgAAEBADARAAEAEgEQEEAkAQEgAgARISEDAhECAAAAIRARAgIQIgIAMAQDACIwAREQMAACAgEBEDAhEAEhADMAADADADAgAQMAEAARQwARABEBEAMQAgBwIQICARABARAxEQEQARABASECAgQSAAICAQAgEQICERAxAWAFIBMBIQAAAgAgECASAzEBEQFBIwARABECAwBAAhIBERAgAxABEBAwEiBAEwAgIQExADAAUiMQEQEQEQAAAWABIDABIBIQABBAARAwAkADAFAFMRQBIAIAEAEgEQAyAkABQAEzEBECABBQAhBjIAEgMQEgIRAAEgEwEQMRAQABARAgADAgAQIBAQICAQEAMCAQERAQICAgICACBhEDIBIDAAYAIAAwIBERAQICAQIDIgEBABAQEAAAEBBUABAQECAgMECkAiQBAAEBAQABADAgICAgMDAwMCIQEQERAQEBAAIQEBEBEAAAARICCAAFAwESAQQBARAwECAQMiJAUFAwCgMCAAEAAAABAAEhAgIBEVFCAAAFEBMwAAACAhABAAAgAxABATARAxAhAQAAAAEBABABAwEAIAIAEBAAEQsgETMRAAIAEAEAIAAAIAEAICABAXAQAAAQEBABEQAREAEBABAQAQBFcAQGEBAAAAEAAAEBAAAAAQEAEBAFAAIAIAEQMAIBASABABAAESAAELQBMQExADEAQQIAEAEAECACAAAgEFcwMAEgEQMBADAAAwEDAJEgAgEYICUBECABIAAQAAAgABAQAAAAAQEBEQABAhAQEAABAREAEhAgERAAAAFSATEAIQAQEBAAAAAQIQEhEQABEAIAAAMAAAEQABEBAREQAAAAIAABACERECARAAEQAQEDEAAhAAETAQAAQAABMREBABAQEAABAAASARAAEACgATEQASEgIBACARABAQIDJAEQEAIQYAAAEQAgAxAAAyNAARMAESACJSABYQAwESAgAQEAEAATAAYRERABAwECEAAgEgABAgAQEBAgEQERACASYBMiAQICEBAhEAAQAAABABACEDERAxEAAQABACASYgQCACIAAFAAImQQMSEQIAAjAQBCMBAAAAADUBEAUDACMAAAYgAgALMAIhARACQAAEOQBDABAQIEAQAAMiAhIgAUEAIwADcAQBEAEAARBAIAEBMAABUDAQBCUSARIBAgECAQABEBAAESBRIBAgMCAQBAQDAwEBAQEAAhAgIQARAQEBASEDIAESAgECAgAAABAQECAhQFAwQBAQEBAAAgMEBBQRMAESAwISAgIIEBYBAwAAMBBQECAgQAEDAwICEhMDISEgQFAxIAABARIREQMDAwMiMAADBgAhEFAwQABAIxAUEACAAgFwIAAzABcgAxEBABAgAgBAQQERQAIiARECBAAgEREREAAQABIQABADABAAABEAABEDERMBIAEBAAABAQESAHICIgIQEBEBARAAAgAAMBIBABEBcAADEAEAEAIAERIBAwAAEBABACAbEBMgIAIAECACAgAQEQAAACABABEQAQEAEBABAQAZMHEAAgMhIRARAXABAwEQAAEBAAAgUAIAEDEAAyEQIDABAFAwAgIwYAEiEiQAIBUSEDAWAQQCETADACBRAAYxAgEAEAIQEAEAABAAEQAREAIBAQEQAQAAEAAQEhUwFBABEAEAEAAgEgIDIQEAAgEBEQAQABACAgEAECNVAAEAAgAAIAEAEzASEBAQAgEAEAEBARABAAEQARAQEQEQAwAAEAEAYgEhAAAQEQABEAIQAhAwEAMCAwEhEQIDAwERAwQEBgAAAAIhEAEAATEiEAAAERAwECEFAAEAAgARABAwMBIDARAAABAAEBEDABABARAREDABAxEgMDARAwAwEQMRAEAQAxEQIBAQACAAAAACAwEQQEEFEAMBAQMBAAEDEwAAEAARAAAQRAFhACACAgIQABBgIQAQATAEAiEQQBAAIBAQAgAxYyARAQECIAABAyMHIRAgExEwASACEAQREjAUETUQATEBASAAFREAUSEREAABAwEBMAIQERAgEAQBAAESEhEhIAEBEQQDAgIhMwAAAAIEBQIBEAUgAgBRAkIBIAEBECESEAAFAgAFUAMAYCYQNQAFAjETACIAAhQAATMCEAEhEQAiECAWIQIBAQEBAgIhICEGMCARECAQEQQDAxUgECAgERAQBEAiAQQQECEDEREhEBADMhECECUREAIBIRMAMBAFEBEABSIEMAESACAgACQRAAYxEQISECIRAyAAABABAAEzExEiEABCAAIRAhEgARAABBADISIDIBMQUAIDEAMBABBAIAEBAQERAhARAyAVADAgESEBIQAABCAQQgQgEBQAEBACMgAEQAAkAhAAIAEAERAFAwEBASEABBEBEjIgAQARAgAEEQIVAAACAQADIAIxABAQEwABEBEiBCAREwEBAwADERAQAUEQEgATEAAxARASAxICAwBBAUEAAgABEQMwAwIFIQAQERMABEAjIQQAIgEgUAQCMEMAAQAhAXEAABESAgICIBEyEANQARATIBAgABEgAUYQAAAyAAERIhQzAQIQAQMBIAEjBSAQIAESAAMQBSAQIwAhIQcAMDEAJQMAMAMBIFARBAEAQABgAwAAECIhFQBRAQQgASEDMwIRAEMAETAIEDACEREUABUhABUTAgEQECMAAUUAIAFAEBEhIQERECEAEwACEAEAUAEhExRAABEBIAAAMBISIABAFBECEQAQAFMQACAgAjEREBESEDADAQAQARAwEhAEMAERQwIgAxMBEUEABBEACiAiEAIQEBAAUSAREAMQAgByEAAFQhAAAQATEAEDYAIBABAwUAEBASAxASIAIgBCEyABEAIQABAQQgEGACIhAhATEQJAAAQSIDAgIBABEgEiABMABAIRAAAAUFAxAAECAgESEAEFICEAARAgAAECMRIQEgAQQBERIBFABAAgEwMAQQAiQQEAUAEnAEEAQTQAMQEDURACQSEiAAMRABExACAFUgECEGASAgAwQAYAQRMCEREAIEAhFBMBAAARAQEAIGAgADIBFQAxAQARASABFyAQATAAIwAQAgIxABAhQxEANCAAQhAEEAIBMRAAAEECAEABAgADEAIAAhEAEQABBQEAATAAExABEBEiAAAAIQAEERQQAhEBAQQQEQIwIQBEAAAxAAAwUgEAAyEgAAIAIEMEADIgEVIABBMyIQEREBAiEBAQIQEAIBARIBEAERAQVAAQAAABEAADETUAEQAAAQAgAgIxARAEAAIQAAQQQyAQAhAAFAAEBBAAMAIRECACIREDEBJAARIAABECEAAhMAEAQgEiABIBAQEgBCASQgAQEQAAITEAEDBDFQAREEAGAgITIwEAUAUBEAECABEAIhEQMBIAAzIgEQADEBAVAgIBIjAgEQEBQACSACkgEiABExAhEAIwAQEBEDEgECAAAyAjAQEQIQMBACACM0EAEQEAIDASEzADABAAAAIEAAMiECAhIAAAEQMRMCAhAVAQFBABUiABUBQBEBAABBMQABMhAAAyEAAFMQIBAAAEEQIAIQEAADARIBAAASIDEAAVAAQhAEMBAwABECAgBAAQEBEQAQAQBBAVIBEhAQEEABASAQEAQhQQIyAQAEAAABAwIQEABAEBBAIxASEQAgASEAAEEABREBMAAQBQAIMjIDAQEBACIBAQAAQAkgEQgwABIBAQFBIBAgMAAAIEARABAGEABgAhAlARAQACAgEAMAECBBAgMAcBECAiAwIBUBAgICAQBAIBIQAAAAECBAMAESEBABAgAQEBAQAwMBAgABEgMAASIQQgQCAgAAMDAQFQEREBASAQAQIBECEBAQMBAABQYWABARAAIDBAIAURBgEBARECABAAAhEQUAECECBRAyIzAAEBAQEAEAEAIwAQMBYBAAACUQQwIBAAEAACAgAhARADAAAiAAETAyAAExABExAUIQAgAgAAIAABERADIBECMgACIQBgAgEhAwAAEBIAICIhEAAAAgABQAAhICAAATEEARAREUAUAAAAEAAgABEBQgASASAQEAECEzEBAREBARAAMAAWACEAAgAhAAMgAiAREAAAAAIBAQMAACMAIgAAETMjAAAQAAEBEQkwAAAQMAIgAQAwAiUiATAAMAIAQRMgEREQQAIAAAFDMhACADAQAwEgQREBAwAQEAIQFREQEjIBADAEEgAwASMBAwAgICAQATQREgABACARBgAgMABAMAICAAAgBgAFIgAQIAICMSAgAxAQMAAiACIABDIQAgAgAgIBIAAgYCADAAEiACBGAAQAIAIAIAAhAQQAQgAwIAMBBAIXIAEAAAEBACARAwEAAEECAwADE0AyECACARBAIAAjEhEgAgAQQAMCIQMAAgAjECAFIQEGEBAAEgIAAAFQABERAAACIQIAAwFCEBASAwAAAgIDIRIQEAAQAhARAwAAAEACARABQgEyABIAAABBAyEQEAAQMAAxABAUMEEQACAAMAMBIBECAxEAEQAgECAhIAABABEQIAEEAgAAEgExABIQAiBDABAQARAAABQAARACEyAgACECEQMwEQAgABAWACIAEQEQEQMSAAQEIBAQAAEAERAhAwAAAQICARAQACMQQAMCAgMDABAQIGESAwIAQCABAhMxARIBEAAAIBEAAQIQMQEBATAwIEEDAREBAAAAMAAAISBAQBBAIBARIUAxAQEBAAAhAxEwQDAAMSAQACBScBEEAgMDARIgQAEDAEAwAAEgMDARUxERABAQQDARAgQAABAwIBARIzAhAREAAQEAABAgMCEAABAgECARMRACAQAAAREAQAEDEDAAEDECAQEVABEQADIQAhAAIAIhAAAQAgAQEAIiMBAAEiABMQAEAAEgBhAQAxAgIxASEAAAIAACMAABIAAAACABAwAgMjEBAAAgAAMgBBAAEBAgEBAREAEUARIQAAIQABIQAAEQARAwASAQABQUMAABEAAiABYgADABEBMSICACEhAmEQAwMBAgMAUQEQABAQIDABBSQAARAAEAICACARIUAREAEwARMgQBYBAAEAAAARABMgMBAFEAEhARADATIgQAIBAFAhAQEBARAAAQAgIQIAAiACACAEAgAREDACAQMQAEAAQDQGEQAQAQAgMAECBQAREBERACEAFBEhEEAGAEABBBAQMEEAAwATIAIhASECEFAEABAwAgABAAMAAwATIRA0AhBQAwAgEAEBEQUAEAAQEBAQETUAMAAhAAUwACABQBIRAwEEAUAAIhAxIQEyFEAEAEEBIBAQICAAAgASEiEQERACAEIAQQECAAEQIREgAwNAEgICASAgAQIhESAiABEQMAQQEyAgITAQUAEQEAAwAgADAQIAICAxATAQAgECACACEiABEAAQQQARACBCICAwACEBEAIBIiAREAESABAhAAIAMAEBETACCAAkECAQIAFgAyAhEhARAgEwAEFBBQEhMQARIQESIBACEQESAQEDAQAQIAEDETASFBAgQAMEECQQABEBAAUDESBAMwYAECAFBAQwFQEgEBAAAgIAEDAQEBADAAAQAiQjAQAREBAQAQIAMQASAhIBAQAEAABAAwISAQAAECABABECAgQQAEIDQAERAQACAQAhMDEQAEABIAICADEiAQAAAgIUAwIWAAEAECIBIAAQAiICEQAAQQAUEEMAAwAgEQAgAAEBBxAUABEQAQAAAAAwEiAQMQIQIAEBMQMgEAAiAQUxECAQEQACABAxEgBRAQAREBFAABQQEQIAEBEwASAQACIGEAARAAEAAyABEgABAREAERARBiAiABAAAQADEAIRAQEBABEAMAAAMyEBEQAhAAMQAjAQEAITAQAQAgEQMQIBAgAxACAGEAMQEQBgAgECAwUhAAAAAAAAEAAVADAQIAEBEgIAAwAhADABACAgEgEBMAAhAQIAMAABMCIAARAQAQIAEDEDAQACAgEhAQNhAAQgAwAQIhMAAQMgIAMCAQAQEBMjICARFABAEBIAIBACAgAQEAIAAXADMAQAEAADBAEAIwAiISEABAAAUEQSEBECADEwAhMQASEQIBEAAhACEEIAEQEAIQITEgBQIEAgIAABABAxBAAhABEAMAQAQREgEBAgAwIAESQBAxEAUQAwBBACAxEAAkAAEBERAiBQIQETAFEDEAEAIAMEAQEQEgIAcQJDECAAEBEQExAQAwABAwAgEAEjMDEAIBAAMAMAAAEgEAEBAAAwEBQgQSAAEgAxASADAAEAACEAEQIAABI0IQIQEQEDASAjAAEAJQAQEAADFCIRABAAIQIAVgERAwIBIBIQEQEgBQEAAQEBAAAhAAMBAhAAEEBAQhARMBAQICARAhEDAgISABEBAAAgMSQQAAEAEQISABAxMAAQABAgEDBwABEwMSAQEAEDEgADAhABACAQICFgQRAAAAABABAAICAwICAgMTAwYhEUAQIBAQEAETAxUDAwICAhMEAwMiAAEBAAAQABJAEwIAMQAwIFAgQFIgEAAAEDAQETADIAECACAAIEAxMyAAERIAAQARMQExAAARAAMQAQJgFCAAABEAADEAAgIBADIQECAAEAVTEAAgAAEQABEAUgABECABAQAREQAhEAIRAQIRAEABAhAiAQIAEQEAUWMAEAABAQAgAAMQEQAAEAAQAwI4EAEAEAEAAAIQAQEwAgERBAEAIAMgMhAAEQAAIAA2EAIQAhEREAEQAgMSABABEQAwAzEAARAgIgEQEQABETIBAhAgEQMQIBEgQAEAMAIBMAUSIAExEwAwAwUBIAFQICIAIwEDAAJQMQEAEBABAwAQIAMAABBQIRAgAgYwAxACECETEAARABMAACAhMAIBAQQAMRARAQAwAAMAURIBARAQMBARFAAQQQAgEQIBEDEBAgEBEEAQAgIBQjEREhASEgAwMAACIgEAABEBIBBAEgACAAAAAQUAITIRAAECEBAQEBMAACEAEQAgAiAyBAAAABADADICIiBiAAMAFBAwADMAAgIgAQARAAERISAAEAEAAAABASUiAAAAAAEBEhCAAgAQAwABACESIxAQIBAhECEFESUhABAQQBIQBAEhAAIQAwABEDARASQAEBAQACACERAyAQEAAQABBhEQMTAgIBEBAAEQAwABAwEBAQAAEAUQATARAgARAQAgACAAEEAAAhACMSIABAIAATEBAQEgMAEDIEAQAwMRMhABABAQAAIAAgIAAEAwEBMAIDAjIwAQABEQAQIAAEADEAEAEBAQAhExMBAQESAgAQEQIAABERAAICAgEggQECABECAAAQEwQUAgEAAAEQEBIgAgEBEQEBACExACABBAIDAgMCEyMBAgECERAAIRAgEBECAwABAyAgIAISAQABABAjAzEBAFAwABEBAEMxAQUQADABAQABEAABABAQAAIDITAQABEAAAEjEAAREAEBACIyEQAQERAwAAEBADEAIgACIAEAAgAQEAEBEhAAACIAFyEDEBEQESAQARAREgAwMQAAADAQIgADEQAgAQMQISETADJhEAAQABAQAwASIBIQAxEAIgIQFEEQAAAAAAEQAFAGAQAnADAAAAAQQyAAAAABAAAAEWMQACECIQQAMAITEAEAAAAgAgASEDAwEgEBABEQAgBAEBESAUARAwEQARABABAQAgECADBCAhEgAgAgQAIBASACAiAgEAAgERUhAQEBEAECAQAhAQEBICAQAQESAiERARIAIAIDACAgAQEQIDEQBAIlFAARAAAgEAMCAAAxEBAAEAESARIEIQAQEgARIAQQACABJAEQEAEBMyASACEFARFAAyACABBAMwAAEhIUAhEAAgAxAFADIAEFEBMQFBAwIQEiMQAiADABIAQQEwMAAQFAEQABAgJTEQAQEAAAEAMAIRAAEAMAAgEBIGQwABIAEBEQEhAxEQMAAiAQABABIRIQAAAAEQAQIDEBEBEQAwATERAgUBAAQBACAQBxEQEhACIQAQEAACAxABACIQERIwARQgAQFCACIQESAQEQAQABMBIxAQIgQRAQABMAIQABEQEhECAAAQEQAAAREBAhERAAABIAAAARERADAQEAIAAAIgAgAQEAEBMREUAAEAASABBAAAMQECAgISAQMBQAQAAwACAgIBEBAgACAQERAQAABANAMAAgERAgAQEAAyIAEgAgAQUQQTAwAgECAAEBEDAiMgEBMQARARCQBBMAADACADAQEQIDEAYAAQEBQgQwIGAAAAACARIBABIAAREAAQARE0EQEBAQEBAgABEBACEgIQAQIAUQIBABEQAQEAIBADAgEQEAADABAhITYCIQABAgAQMBAgEQEwMBAQAwggBCAwEAAQABEBMAAAABAgAQECECQxAhADEAAgEQABAhAhEBIAEBAQciEAMAEDAQEAAAIBAiAgASEAAQADMHAiAAIQAAEAADAAEQAQMBEQEAVBMwARAhEBARABARAQATAQARMAEhQRMiAgIBAgAAAwEgAREBEAAAECIxECIBIBACABABACAAIgAQEgADAhECAwMAABABAwIBEAADICERABEANAIBACEhAAEAEAIAACASEgEAEBAiMAEQESIBAAIAAEACABARIAAAEgIwAgEBExEAEQAgEBAAACIhMAIBAQIAAQFCARIAEBADABACIDABASEBJRAQAQMBEBEAARAAAAIgARAQMgEBZAAhMAIAAgECAAAQASIAABAQAQNyEABBEAEQEBABIQABAhASIAICADFBATAgEBACAQIQMQEgERQAAAABJSAwIgBgAQEAMBITAAAQUxEBAAARBQAgMDEBIAARABAQEQYDIQAQAQEwEAEAEhEQAQMQUAQAIBAhAQERECAwMSIAIAIAEBADEAEwADEBAAEAIxAwFAIAMBAAAQERAwECAgABAQARFQAQECAAEAARAAAAEBAgcBAgECJQAhIBEBABAgICBSMCBBECAQAQACEQESAhEDARAwEQADAAMAAhECEAMSAQAQIDBAECAgQBAwMBAgEAAAAEFQABAjAABAERAwECAlAQEBAAEDBAEQEBExAAECAgISAhEAEAEQAAEBBAQCAxECIgIBEQEBAhAgECAQMBCBAAEAIAEQMCBQECAQEQARAAAgAQMxACEBIQMAICAAEAEBAAAQAAEBJBIAEAMQAwAQAQEAEBIWABEAARADAAEgAREBEQEgARAAIxARIBASAAAgIAEhEwEQAQAQIRAQAAAQABAAECFTADABAyABAQEBBTIQAREBAAERFCIREgAQABAQABAQEQEwEQAgEQEAEhIQARIQMQEAMAIAAAEAMgAwJAIBARAQEBARAAEBERICAQABAQARAAJhABAiBGAUACADIAMBASABIGAEExQBEDAgIAEAMABBQAERASACEAAhACARERIAQAAwEAIAMAQgAQABEBAQMAAQAiABAQERAhAAEAACEAAAAAAyAAACMRABEAQAACAgESEAEAABADAABCAxACACAQABAkMCARECACAAIAACEwEBEgMCEABRACARAQEAAAAAEAEgAQAQEAABAhADABAgAAAAEQAAQQEiABIAAAAAEVACIAAQAAEBAEASMBIAEgEAIBADERERAQECAAAAICUBAAIgEBARAgIBABEAARAAECABARASAQESABAQACABAxADAQIBEBAQMQEgITEBEAAQAgEAIBAAFBEAAgAgAAEBIQEBMBMEARAAABIAEBMBAQEAAQQgAgACABIQAUACERADAAEBAgABASABABACAAAQIBEAAAIAEAAxQxAQAAABARARIAAHMwEBAAAQFBBUMAQQADATACBgEQEBMBBBADASEQADMDAAIABAABARAQEgIgAQAAECERYBEwIAEAAQEFAQIDEgARAAAQBhIAQgAhAQEAIQERECFxEBABEAEQMwAgBQABAQIBEBASARMCAAABACMQJgIRASABAFEAECEQBBAABAIwQRIAEhAgEQMAIAIhETEAAhAAATIAAUIBAAEAACABAhMFIAAQAAACAQAyFVAEARABACACARAQIBEAAAACAAAgAgAQAgECAgAREAISAQAgAgEwEgYAIgECAAIAMCEDAQAAAAABAQAgEhQBAQERAgAQEQYRECAREQARAQAUUwEhAiABAQEAIAECEQEhAEEQQAFBCBIBATEWERIQEBAHEAAyAAcSMBJRAQIwAREAAxAAETEQAAAAEgAAMyMBQAEAAwAAEDECYwACECMDAhACITEBBCAAAQACEgAhIxARIBAjAgUQAgMiEAMgATAQQgAAAgABMwAxATIgIwAzEAQCAgABEAABAQEAMBACACICAQACBAMAIEIUIBEAAAAQEBACKQBDACADACAEAEEQEBAQARAQAhAQAgIAIQIAEAEAEQAQACAQIAABAQQwIAAgIDABAAMEIAQSEAEANAAgISEDIQBCAAFQACUBMBIhAAMxAAADgCAQABECMAAAExMAAQMgAAAzEBBDMQEBEQEAISAAEDAgAhARAQEgIDNQAQEwIAEBAAICAREQAwICAAAgAGEhERAQABAUABMgEBAAMDEAIBAAEiMBEAEQAgEyABMCAAAAQDIAARASFDABAAAQAQAABEAQAAEiAhAQESESIgARABEDABQDICABMDAQAAAiIhEBBAEBJAEBQCADEQAgAgAwIBIEABEgIQIAQBAGABETMSEQIDAQEBMDIAIQAgBAFCAQEhAREQAyIAQDADECAgAgAEBABQABBRIDBQAwIAMCIkARARAAAgAQABIgMjEBAAEBIAAQAjEBBQEDABIDASARMgABAQAQEBACFAMhERAQJAAhBAARBQAAVRFBIAUAAwBAAgAkAhACABMgEAADMBAAITABIQEBMQASMAATIRAQAhAABBABQAAwACAgAQAREQAUAgEQAAEQABIAcQIRACBQABAQACAwExADEAEDAgURABABMRAEEAACABIQIREREQAQASADEiAAABEBAhARIkEQEAAAEQEFIUIDABEwAAIBIAEzEAAQAAEAEBAEQAIQIxERAgAgIQAwIQQBICQBAAQAAwAwAUAAIRAgMBAAFAATAAEjERAhAiARUCMAEhADIBADIAEgBCEUQAMgAhAAIgAFARIiATABAwAwEBESAQJAAjECAjEAAxEAEAIQICECEgBAAUAAAgAAAxACAAEBIgECEAIyAFEBEAEAEUADBQIyEgAQACACEQAwQRAQEgAQEAAQIDAjFAEQIAIAICACAjAyARIBABAAUREQATEBAwAhAQJAAgITAEEAUAEQECEBADEBEGAAAlIBAAEQAQIhABARAQEAExEAADEQIwExEAIBAAABICIDIAECADEAEAQDMQMBEAABEAAACBAgIAACAwATAAFhAhEAAAAzAAEGIQEBEBAQAAEAACIgAREEMQAhAAYwEAAQIQEHERAyESACACIBEAAEICEBEwEAEgAQAAEjAxEAEQMAERACISEgADABQCMAEQNAAFADEiAAAgMzAGIBABIAAAEwARIQAgIhEQEgEQExEAASIBACAiAgJSIBEBAAIDACBAEUICAQAEEgEABDAxBRAQIRAhJAAQQhACAAMBAAIQMQEhAAEgAAMhMgFAAxATERAhICIAJAACAyAQMhASIAMRMgQAMBEEEAAQAxAxAgIAECAAAjABAgEKADAwEwIAYDESAREAAgARIDATARARAAQCABAQQgAxEBAQMDBSMAMREBEgBAIAUhEBAVEABiABMREAMBMSARAAIBAhAQEQAABCAAJBECABAQAAEAAxASEQEBEAAAMxBBASMDEAAAMhAQECARFBAEIAACABEBARASACAQEAIAATIRIAMBABQQA2MAAAIAMQAhEBACASIRACAxABBSAAEwEgAwAQEQEBEAECA0AhIhAQEwAAIAcgEDAQEQMhEBASICABMABQBQARAzAQIhAQEkAQAjIQADMQEHIAAhEiARAAEBABAwEREgEBAjACABBgAlMAQQAAEQQRIgADIRQBEAMAIAAyABIBAWAgACMAFCIAEDEEEDAwAgEQMCMQBDEAAyAAMwMCIAMQQAIAE0IRMQARASMAACQQEDEAMhAxEDIBQ0ADAAEgIAIRAEIRQxEBAAAhEAAxIAQSISAhAgEBATIAAgExABAhEBBBADAAIQAAQwAQIzEBMAAAITIAIQAzERAAIBAAEwAAIyAhAAEAMQAwB0AxMQAwAyAEEBFDARIgASEDAAIAYAEREAAAEAAAARFwAyEQARACACIBcAUhECAAIAQAMBICAQMBECEyAEASADAxEBABQQMgIwEiAAIgAiAEAGMAEBMRAREAMAIQIgIwASAAIQEBAiAwBgEBAgABEDAQEAEBABECAQEBEQIQAyECAQAAESEBExAQBREAIgAQEgEgAQAQARABAAAgERAQARARAAEBAAMREQEAABARAQEAAQAAAQESAgEBAQEAARACARIEAQNAEQAAAAIQABAgEBEQEBABAgMBERAQAQEBAAAQICAQAAEQAAAAAgADEBIBARAAABAQEAADEAAAEAEAAQEBACAQIRAQIBEBAAAAMRAhARAAAwARACERECABEAEBEAEDAAQAQ1ACAAQBEAAhADECASELMBEAEAAAAiABFkAAEAEBARABAAEhARAAAAMQEgECAQEDAAkAAAEAIAEAAQEAAAAREDACAQERAwIAEREAMDAgICAgAxIwASADECEBIQAwAEAAIQMEASACEBMAMBUhMAABIBECAQARIAIAAQERMBAQQAEBACAQEBMAEAEjAgEgEQASAhACECAAICEDAAEAIAAAIDABBCITAgMBAEAAQABSARABAgAAMQAQABMiARARABACAQIgAQIAAhAEAACGAAAhAQABAQACEAAwABABABEQADATAQUCADMSAgIFMBAAAQAAAAARIAESAgEDAwEBAFEVECABIAEAADJiABABEBAgEAAQFCAREBMBIAARAQIBkQAgAQEgEDAgABBSAQMAEQARMAICAgACABERAQAAMBABEAEAECAQEBEgAgERABADADEwERAAAiAQAgBRMQAQEBAhAQEABEABARACAAEAATEgAQAQABAQAAAAIBEiEQEAABAgAhCCEQEQAgABASEAMQAQECAAADARARQgAyAAAAEAAQABECAAAQAAAgACAgIAEBAgAAAAIAEAIAIAEgAQIBFAIGIAEAABAAAAAAQDABEiECIAIQAlAAMCIAABAAETA2QQABASERAAACcTEAEBAREQEREQAAAgEDAxQCAQEBAAAgMDAwEBABAwMEEgIBAQEREQEAEBAhIAAQEAAQEBAQARIBAQABABAQISAwAAEBAQERAQICAwICAQEAAgAAEDBAQDAgMBAQAAABAAABAgMEAwEAEAAAECAgEBAQAAABEgECAgMDAgAQARAQACESNRABAQAAAQAAQEAQAgEQIBEBAQABAQEBECAQAgEBAyUiAAAAARAQUwADIAMAABEAIAIAICACABAREQEAABADAhAhEgAQEAEQATAQAQEAIAIBEBEBAAEAIAEQEBABEBAQAAABABABABEQAQEAEBACAyAwAgEREAABACAQAQAgEAEBAAAAERAxEQAAABARAQAwAQABABABAgFAAQIAEBAQACASAAEwAjATMAIDATAUEBAwMxBAAwAEMgEAMABCEAARQAMREAMQAFEBABEQASIAMgADEBJAAFAQYQBDACMABAEHAAQgEEAAMQACASEQECABEBAQARAAIAAQAAEAEBAQAQEAAQAQESAAAQEBABAAEAABEAEQEEAQEQEhECAAIEEBAQAAMCAwMFEQEAAQAQECAAIAMAEQIQEQEAAQAAExAgERIBARAQEAASEgAAEBEQARACAQAAECAQAAEAARAgEBEBAgERMwABAQEhERACAxAzAQAQAxIQEBMGAgARMAAVMBAQACAAAREBECAQIQIBBxADAAQAAGQAAQEAAgQwEBESAAAUEAQQAgAAIhABAAAAECAQEAYgAQABIQARAyAgEVIAEgIBAQAREwABAQAxIEEAYwIQIQIBABAQEQEAcgIAERBRADEBEUABARABAgAwAAExAyEBIQABEAEgEAAxAAEAEQAQIBAgAQABAQAREQAQARAAABEBAAJBAxAgIFARIAMBAgEQIBEDECAwABASA1MBAwBBAiA0EAMQEiEABDARECMwMBAgAQEAARQRAAECAQEAAgEAACBgBjAwIRABBBMBEUADAQAQIgAQECAwAxAREAABAAABARISAwIEARACADISAAEAAAAAAAYgAyAAIBARQTEwEjMAEBAAAQAAEwQAEAAEAAYRAgIDEBAQAQABAQMABBEEABAgEhAhAQIwEAEyAAIwEFIAEBEAEAEDICIQECAxAQEQAAEgAxABMRMAIxABAgAQAwAQESAAEBACMQAgIAIRAAIREgATAyABEAAAAEESECAAASARAhAQEQFAAyEBAhERIgAAIQMQEgEQEQEAAAIVMRABAQAAAAAAIQMCAQICIgABFSACMAABEQERADEjAxAAEBAQAgAUIiEgERAQARAhARURIgAiIAUQAzIwEyIDIWAEAwBQIRIBEhAwABMAAzEjABEREQEBEEAAExADACAgAiACMQEhAAIBICAAEQAQUABREDEAMgAVEgAQAQEQMAIEEEICAwEgMDABIAMwABQQQAMAICADABMQAFABMAARADMgASAAABAAIQAQAQEDAhAQIgADIhAiECAQAgEDBQMgQBAAAxAgMAEBMAEAEAAQAEATADEDEBEBAgIAABEiEAARACAAMANBATAAAwABAQECAEMiAQAgAEAFABEAEAEQMAIBAgAxFTASEAEwASADADEQIAIDEQIAMAASEzAQABAREAQQUgECABAAEAABACAgBSABAAAQIBADESAQIQECABACFBACIDAwECAgIGAEAQAwEgARAwIBEABBABAQICIAVgAQMBABEQEgACESEAAQNABQEAERIUMAIAEBASERACESABEAABEAAQMwUBAQEQEAAAERAQMhABAQAAACEwIAABECAAAQICABQAUBAAABAREABQEEACAwAQMAIEAiIQYgQCAQEAEEEgAQIAIDAgAwAQAXEFIBEQECAQARMEAQMBAwIBAQAQUTECAAAAAAEjBAAUAAQAADERECEAAQUAEQEhAEADABQxBDABADERAUAAAiEAAhAQBBACEiEAIAAAABAQBRQBARAAARAQQRMxEQIAAAERAQAwUSEAECEQATAAIwAFEBABAgABAgBQAhAAEhEAMgABEAAgEQAAAQAQFXECIgAQEQAjERQBAAACIBIQEAABADAzAAAQAAAQESBQARIAADAAARAQAgQBABAgARIABRAQEAAAICEBEQEQAQARQRAwBDARIgEyAQACERAEAwIAMhABAgEQEAADIBAwACIQBCEEIQQiAQIQEAMCABEGIAASABEAAgARIBIiEQEBAAEBAQEgIQMQBgAQMABBEwBAAQEAEAAEAAQQERADIAFAAFAgcRAVACACAwFAQBIDEQAQEAEQEAECIhABEBAQAQMQYAEgACAAAQAQMRBCEBEAAAAAAAAXQQARAQMAICEWACADADAAAQAwECMQAwAQEDAAICAyEBAQMQQSAQICAiEhABEQEBIAMhAVIAARAAABACEAcAIAEBEgEAECAiAiEAEAASABEAQCIRABAAIAEgBDECAQAQEBAAEAADIAADAAIAMgBQQgETERMQMwIBAgEDABAAIQIAEgEEERACEQIgBAByARAyADIQIQAgAwARIiEBABUQIQQAAgQwAEABIAAiEDIQAyAAIAADIAEAAQERADEAAiEQIQAEARAAQAATARAzAwIAIDICAQMAURAhAQADAQAgMAAAEUAwMAMSAAMwExEBAAAAASBQEEAGAQAAQBQCAjBSADAxICACAgAwAAQhAhEwMCADMhBAIBAQABQEADEDAQAyEAIAYSERAFAAARAAACAwEABxIAAQUCEQAyQQARAQICAwIRARIAICEQEAACAwESAREQAQEQExQBEQUgEBEQIRERAxJAcQARAAASAAAhAAECATAxAQABESIAIREAABABABAiIAEAABAAACEDAUACICMQAUEAEgAhEBEAACAAIDESAgAQAQACAAAhEQIgABAUAAIRABACEBYQEAAAAAIBAEAQABATACIBERASICEAEAAAAAEgACAQABAhEBIBEBIRExAAARAAIQARUAABEAARAQQQAVAAEQABAgAiEAMCAQAhAEAEMAQEIAQzEAMQQQMwARBAABIREQARARASICEDAhAxAgIQAgECAQUQATABMBFwAhAQAAAAEBMAERIQAEADMQBCAXABEzADAhBgAgIAEEAAMAMCADAAQgAhARABEAEAIAMAYBATEAIwAxATQCEAcAIAAFBBATAAEQBCADQBNCEBQgAwEQMBECIAIgEAIEACAABQIQEAAQEQAQEAICQSAAEAEAICADBgEQABEQAEEREQAFQAEAEQBBBCEEQBAQAQMCEAATARAhABABAAAAMANAIhEFAAIAIBABExACAAEBIQFAA1ACIBBAATARIQMVIAEQAAASACEBMgEREAMQERATBBABQAABABEBIAIAUREQABEBAAEhIBIjEQADAAEAYAIwEyECECADAwABIRJBMSEhABIQAxEQARASASBAACEQEBEQAAEwMRACAHEDEQExACEAACAhAAUTARAjEAMFASBAEQNAMCAABhAhEAQFAQACBAMSASAQAAITEQERAQIDAgAQEhEgEDAhITAQAREAAgIAAgMDASAAMDARICAABRAQACAgExMDAwMCAgUEEAABAQIBICAHQCAhICAAAgEAFBBCUBEDAgAQICEgIAARBAIEADEhBAQCFAMFEwQSAAEgEBACADFAYSIQERAAIVBBEAQBIwIBEgEBAgEBA2AgIDAgAwIAETAhQCEgAhQEAwAAYAMCAQAxISIRAhECAQAgEAAQEQQBQBEAAgEABCEDABEEIAADAAcQQQEgABEAMEIBIBJQBRBBABEABjQREAAAAQABEBEAISAAABFBAhEBAAEAACAAAQEAEBAQJwAAAQABAAAAAAAAAAAAAAAAAAAfEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+ "exercicios": [
+  {
+   "id": "csl-1",
+   "num": 1,
+   "nome": "Intro: bumbo e viradas",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "barras": 8,
+   "trilhas": {
+    "cr": "x...............................................................x...............................................................",
+    "sn": "..............................xx..............................................................xx..........................xxx...",
+    "t1": "..........................................................xxxx........................................................xx.....x..",
+    "t2": "..............................................................xx..............................................................x.",
+    "ft": "................................................................x..............................................................x",
+    "bd": "x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x......."
+   },
+   "parte": [
+    1,
+    8,
+    0
+   ],
+   "trecho": [
+    3.24,
+    16.21
+   ]
+  },
+  {
+   "id": "csl-2",
+   "num": 2,
+   "nome": "Verso 1: sem chimbal",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "barras": 16,
+   "trilhas": {
+    "cr": "................................................................................................................................x...............................................................................................................................",
+    "sn": "....x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.....x.....",
+    "t1": "..................................................................................................................x.............................................................................................................................................",
+    "t2": "......................................................................................................................x.......................................x...........................x...................................................................x.",
+    "ft": "........................................................................................................................x.......................................x...............................................................................................",
+    "bd": "x..x............................x..x............................x..x............................x..x....................x.x...x.x...............................x..x..........................x.x.x.............................x.x...............x...x.x...x..."
+   },
+   "parte": [
+    9.0094,
+    16,
+    0
+   ],
+   "trecho": [
+    16.23,
+    42.17
+   ]
+  },
+  {
+   "id": "csl-3",
+   "num": 3,
+   "nome": "Pré-refrão: levada nos tons",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "barras": 16,
+   "trilhas": {
+    "cr": "................................................................................................................................................................................................................................x...............................",
+    "sn": "....x...............x...............x...............x...............x...............x...............x...............x.....x.........x...............x...............x...............x...............x...............x...........x.........x.x.x...x.....x.......",
+    "t2": "..........x...x...........x...xx..........x...x...........x...xx..........x...x...........x...xx..........x...x...........x...xx..........x...x...........x...xx..........x...x...........x...xx..........x...x...........x.................................x...",
+    "ft": "............x...............x...............x...............x...............x...............x...............x...............x...............x...............x...............x...............x...............x...............x.........x.x.......................",
+    "bd": "x.x...x.x.......x.x...x.x...x...x.x...x.x.......x.x...x.x...x...x.x...x.x.......x.x...x.x...x...x.x...x.x...x...x.x...x.x...x...x.x...x.x...x...x.x...x.x...x...x.x...x.x...x...x.x...x.x...x...x.x...x.x...x...x.x...x.x.....x.....x...x...x...x...x.x...x...x."
+   },
+   "parte": [
+    25.0066,
+    16,
+    0
+   ],
+   "trecho": [
+    42.17,
+    68.11
+   ]
+  },
+  {
+   "id": "csl-4",
+   "num": 4,
+   "nome": "Refrão",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "barras": 16,
+   "trilhas": {
+    "cr": "x...............................................................x...............................................................x...............................x...............................x...............................................................",
+    "sn": "....x.......x.......x.......x.......x.......x.......x.....x...xx....x.......x.......x.......x.......x.......x.....xx......xx..xx....x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x...x.....x.....x.....xx..xx..xxx...",
+    "t1": ".............................................................................................................................................................................................................................................................x..",
+    "t2": "..............................................................................................................................................................................................................................................................xx",
+    "bd": "x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x.x.x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x.x.x...x...x...x...x...x...x..x..x.x...x...x...x...x...x...x...x.x...x.x...x.x...x.x...x...x......."
+   },
+   "parte": [
+    41.0148,
+    16,
+    0
+   ],
+   "trecho": [
+    68.12,
+    94.07
+   ]
+  },
+  {
+   "id": "csl-5",
+   "num": 5,
+   "nome": "Eu já andei chorando",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "barras": 16,
+   "trilhas": {
+    "cr": "x...............................x...............................x...............................x...............................x...............................x...............................x...............................................................",
+    "sn": "....x.......x.......x.....x...x.....x.......x.......x.....xx..xx....x.......x.......x.....x...x.....x.......x.......x.....xx..xx....x.......x.......x.....x...x.....x.......x.......x.....xx..xx....x.......x.......x.......x...x.....x.....x.....x.....x.x.x...",
+    "bd": "x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x.x...x.x...x.x...x.x...x.x.......x."
+   },
+   "parte": [
+    57.0072,
+    16,
+    0
+   ],
+   "trecho": [
+    94.05,
+    120.0
+   ]
+  },
+  {
+   "id": "csl-6",
+   "num": 6,
+   "nome": "Instrumental",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "barras": 10,
+   "trilhas": {
+    "cr": "x...............................................................................................................................................................",
+    "sn": "...........................................................x..............................xx..xx................................................................",
+    "t1": "..........................xxx...................................................................................................................................",
+    "t2": "..............................x.........................................................................................x.x.x.x.................................",
+    "ft": "................................x.................................................................................x.x.x.........x...............................",
+    "bd": "x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x.x.x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x..................................."
+   },
+   "parte": [
+    73.0025,
+    10,
+    0
+   ],
+   "trecho": [
+    119.99,
+    136.2
+   ]
+  },
+  {
+   "id": "csl-7",
+   "num": 7,
+   "nome": "Quem diria 1",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "barras": 16,
+   "trilhas": {
+    "cr": "................................................................................................................................x...............................x...............................x...............................x...............................",
+    "sn": "....x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.......x.....xx......xx........x.......x.......x.......x.x.....x.......x.......x.......x.......x.......x.......x.......x.......x.....x.........x.xx.x......",
+    "t1": "......................x...............................x...........x...........................x...........................................................................................................................................................xxxx..",
+    "t2": "........................x...............................x.....................................................................x.........x...............x....x..........x...............x.x..x..........x...............x.....................x.................",
+    "ft": "......................................................................x.........................x.............................................................................................................................................................x.",
+    "bd": "x.x.......................x...x.x.x.....................x.x...x.x...............................x.x.............x...x...x...x...x.....x...x.....x.x...x...x.....x.x...x...x.....x.x...x.......x.x.....x...x.....x.x...x...x...x.x.....x.x...x...x..x....x......."
+   },
+   "parte": [
+    96.9984,
+    16,
+    0
+   ],
+   "trecho": [
+    158.89,
+    184.84
+   ]
+  },
+  {
+   "id": "csl-8",
+   "num": 8,
+   "nome": "Quem diria 1, com os tons",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "barras": 10,
+   "trilhas": {
+    "cr": "x...............................................................................................x...............................x...............................",
+    "sn": "......x...............x...............x.....x.........x.....x.........x.....x...x.....x.........x.......x.x.x.x.x.x.x.x.........................................",
+    "t1": ".........................xxxxx..........................................................................................x.......................................",
+    "t2": "...............x..............xx..........................................................................................x.x.x.................................",
+    "ft": "..x.......x.......................x.......x...x...x.......x...x...x.......x...x...x.x.....x.x.x.................................................................",
+    "bd": "x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x.........x.x.x.x.x.x.x.x.x.x.x.x.......x..............................."
+   },
+   "parte": [
+    113.0084,
+    10,
+    0
+   ],
+   "trecho": [
+    184.85,
+    201.07
+   ]
+  },
+  {
+   "id": "csl-9",
+   "num": 9,
+   "nome": "Parte calma e a volta da banda",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "barras": 8,
+   "trilhas": {
+    "cr": "x...............................................................x...............................................................",
+    "sn": "..........................................................................................................x.x.x.x.x.x.x.x.x.x.x.",
+    "t1": ".........................................................xxxxx..................................................................",
+    "t2": "..............................................................xx........................................x.......................",
+    "ft": "..................................................................................................x.x.x.........x.x.x.x.x.x.x.x.",
+    "bd": "x.........................x.....x...............................x...............................x...x...x...x...x...x..........."
+   },
+   "parte": [
+    128.9996,
+    8,
+    0
+   ],
+   "trecho": [
+    210.78,
+    223.75
+   ]
+  },
+  {
+   "id": "csl-10",
+   "num": 10,
+   "nome": "Quem diria 2",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "barras": 16,
+   "trilhas": {
+    "cr": "....x...........................................................x...............................................................................................................................x...............................................................",
+    "sn": "............x.......x.....x...xx....x.......x.......x.......x.......x.......x.......x.......x.xx......x.....x.....x.....xxxxx.........x.....x...x.....x.....x.x.x.....x.....x...x.....x...x.x.x.x.....x.....x...x.....x.....x...x.....x.....x...x.....x.x.x.x...",
+    "t1": "......x......................................................................................................................x..................................................................................................................................",
+    "t2": "........x.....................................................................................................................xx................................................................................................................................",
+    "ft": "x.........x.....................................................................................................................................................................................................................................................",
+    "bd": "....x...x...x...x...x...x...x...x...x...x...x...x...x...x...x.x.x...x...x...x...x...x...x...x...x...x...x...x...x...x...x.......x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x.x...x...x.x...x.x...x...x.x.x.x.x.x.x."
+   },
+   "parte": [
+    137.0068,
+    16,
+    0
+   ],
+   "trecho": [
+    223.76,
+    249.71
+   ]
+  },
+  {
+   "id": "csl-11",
+   "num": 11,
+   "nome": "Final",
+   "compasso": [
+    4,
+    4
+   ],
+   "sub": 4,
+   "barras": 12,
+   "trilhas": {
+    "cr": "x...............................................................x...............................................................x...............................................................",
+    "sn": "x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x...x.......................................................................",
+    "t2": "............................................................................................................................xx..................................................................",
+    "ft": "...............................................................................................................................x................................................................",
+    "bd": "x...x...x...x...x...x...x.x...x.x...x...x...x...x...x...x.x...x.x...x...x...x...x...x...x.x...x...x...x...x...x...x...x...x...x.x...............x.x.x.x.x.x.x.x.x.x.x.x.x.x.x.x................."
+   },
+   "parte": [
+    153.0119,
+    12,
+    0
+   ],
+   "trecho": [
+    249.72,
+    269.17
+   ]
+  }
+ ]
+}
