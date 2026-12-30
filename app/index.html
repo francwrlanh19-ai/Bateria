@@ -1699,7 +1699,7 @@ function comLevada(ex,l){
     tr.cr='x'+(tr.cr||'.'.repeat(2*n)).slice(1);
     ['hh','ho','hm','rd','rb'].forEach(k=>{if(tr[k])tr[k]='.'+tr[k].slice(1);});
   }
-  const d=Object.assign({},ex,{sub:S,barras:2,trilhas:tr,__lev:{id:g.id,num:g.num,nome:g.nome,lista:o.l.titulo}});
+  const d=Object.assign({},ex,{sub:S,barras:2,trilhas:tr,cresc:null,__lev:{id:g.id,num:g.num,nome:g.nome,lista:o.l.titulo}});
   const m=maoDe(ex);
   if(m&&[...m].some(t=>t&&t!=='.')){
     const v=[];[...(Array.isArray(m)?m:m)].forEach(t=>{v.push(t==='.'?'':t);for(let j=1;j<fv;j++)v.push('');});
@@ -1987,7 +1987,7 @@ function tocaCamada(k,t,lv,ganho,pan,m,cams,c){
   const lista=cams[lv],i=rrIdx[k+lv]=((rrIdx[k+lv]||0)+1)%lista.length,a=lista[i];
   const src=ac.createBufferSource(),g=ac.createGain(),daMus=!!(kitMus()&&Object.values(kitMus()).includes(cams)),af=daMus?null:AF[k],taxa=m[1]*(af?af.r:1);
   src.buffer=a.buf;if(taxa!==1)src.playbackRate.value=taxa;
-  const nivel=ganho*(0.93+Math.random()*0.12)*(cfg.mix[GRUPO_MIX[k]]!=null?cfg.mix[GRUPO_MIX[k]]:1);
+  const nivel=ganho*volNota*(volNota===1?0.93+Math.random()*0.12:1)*(cfg.mix[GRUPO_MIX[k]]!=null?cfg.mix[GRUPO_MIX[k]]:1);
   g.gain.value=nivel;src.connect(g);
   if(ac.createStereoPanner){const pn=ac.createStereoPanner();pn.pan.value=pan!=null?pan:(PAN[k]||0);g.connect(pn).connect(busG);}else g.connect(busG);
   if(k==='hh'||k==='hp')abafaAberto(t);
@@ -2004,11 +2004,27 @@ function tocaCamada(k,t,lv,ganho,pan,m,cams,c){
   if(af&&af.ab)abafa(g,src,k,t,nivel,af.ab);
   return true;
 }
+/* crescendo: "cresc":[[de,ate]] no exercício, em casas (a primeira é 0). O volume sobe contínuo, igual em decibéis, da
+   primeira à última casa. Vale para a caixa e os tons; o resto da bateria segue como está. [de,ate,f0,f1] guarda a fração
+   já percorrida quando só um pedaço do trecho aparece. */
+const SOBE_COM=['sn','t1','t2','ft'];
+const crescDe=ex=>ex&&!ex.subs&&Array.isArray(ex.cresc)?ex.cresc.map(([a,b,f0=0,f1=1])=>({a,b,f0,f1})):[];
+function volCresc(ex,k,p){
+  if(!SOBE_COM.includes(k))return null;
+  const q=crescDe(ex).find(o=>p>=o.a&&p<=o.b);if(!q)return null;
+  const f=q.f0+(q.f1-q.f0)*(q.b>q.a?(p-q.a)/(q.b-q.a):1);return Math.pow(10,(19*f-17)/20);
+}
+let volNota=1;
+function tocaNota(ex,tr,k,p,t,pan){
+  const c=tr[k][p],v=volCresc(ex,k,p);
+  if(v==null||c==='X'||c==='g'){toca(k,t,notaContraste(c,comContraste(k,tr[k])),pan);return;}
+  volNota=v;try{toca(k,t,c,pan);}finally{volNota=1;}
+}
 function toca(k,t,c,pan){
   if(cfg.gravada&&kit&&tocaGravado(k,t,c,pan))return;
   const v=VEL[c]||0.8,mx=cfg.mix[GRUPO_MIX[k]]!=null?cfg.mix[GRUPO_MIX[k]]:1;
   if(c==='f')tocaSint(k,t-0.03,0.3*mx);
-  tocaSint(k,t,v*mx);
+  tocaSint(k,t,v*mx*volNota);
 }
 function tocaSint(k,t,v){
   const af=AF[k],r=af?af.r:1,d=af?[1,0.6,0.35][af.ab]||1:1;
@@ -2079,7 +2095,7 @@ function agendaPasso(){
   if(eng.tipo==='contagem'||eng.mus)eng.calado=false;
   else if(inicioComp){eng.nComp=(eng.nComp||0)+1;const g=GAP[cfg.gap];eng.calado=!!g&&(eng.nComp-1)%(g[0]+g[1])>=g[0];}
   /* com a música, o clique e a contagem falada já vêm no MP3 do VS */
-  if(eng.mus){if(eng.tipo==='contagem'&&!eng.mus.vs){if(tempo)clique(t,nb===0,med);}else if(eng.tipo==='toca'&&(cfg.musMix==null||cfg.musMix>0)){const tr=trilhas(ex);for(const k in tr){const c=tr[k][p];if(hit(c)&&!mudo[k]&&INSTR[k])toca(k,t,notaContraste(c,comContraste(k,tr[k])));}}}
+  if(eng.mus){if(eng.tipo==='contagem'&&!eng.mus.vs){if(tempo)clique(t,nb===0,med);}else if(eng.tipo==='toca'&&(cfg.musMix==null||cfg.musMix>0)){const tr=trilhas(ex);for(const k in tr){const c=tr[k][p];if(hit(c)&&!mudo[k]&&INSTR[k])tocaNota(ex,tr,k,p,t);}}}
   else if(eng.tipo==='contagem'){if(tempo)clique(t,nb===0,med);}
   else if(!eng.calado){
     const suaVez=cfg.ouvir&&!eng.ouvindo;
@@ -2090,7 +2106,7 @@ function agendaPasso(){
         if(nLevada(eng.lista)>0&&p<inicioVirada(ex))tocaLevada(p,sub,t,false);
         const tr=trilhas(ex);
         const lado=lista(eng.lista).panMao?{D:0.45,d:0.45,E:-0.45,e:-0.45}[maoEm(ex,p).slice(-1)]:undefined;
-        for(const k in tr){const c=tr[k][p];if(hit(c)&&!mudo[k]&&INSTR[k])toca(k,t,notaContraste(c,comContraste(k,tr[k])),lado);}
+        for(const k in tr){const c=tr[k][p];if(hit(c)&&!mudo[k]&&INSTR[k])tocaNota(ex,tr,k,p,t,lado);}
       }
     }
   }
@@ -2504,6 +2520,7 @@ function desenhaNotacao(){
         let alto=Infinity;
         vs.forEach(v=>v.getTickables().forEach(t=>{if(t instanceof VF.StaveNote&&!t.isRest()&&t.getStemDirection()===1)alto=Math.min(alto,t.getStemExtents().topY);}));
         if(!isFinite(alto))alto=pautas[li].getYForLine(0)-6;
+        sinaisCresc(c,ex,vs,pautas[li],caixa(grp),iniL[li],iniL[li]+LB[li]*porComp,VF);
         const med=caixa(grp),cimaNotas=med?med.y:alto-(acentoCima?16:0)-extraT;
         /* Mãos (D/E) numa linha única acima das hastes, como na folha (uma por linha da partitura) */
         let yMao=null;
@@ -2570,6 +2587,23 @@ function desenhaNotacao(){
     $('.papel-in').style.setProperty('--asp',(W/H).toFixed(3));
     if(svg){svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.removeAttribute('width');svg.removeAttribute('height');svg.style.width='100%';svg.style.height='auto';svg.setAttribute('role','img');svg.setAttribute('aria-label','Partitura de '+ex.nome);}
   }catch(e){console.error(e);box.innerHTML='';posX=null;papel.classList.add('sem-notacao');}
+}
+
+/* o sinal de crescendo (duas linhas que vão se abrindo), embaixo das notas. Quando o trecho passa de uma linha para a
+   outra, a de baixo continua com a abertura em que a de cima parou. */
+function sinaisCresc(c,ex,vs,pauta,med,p0,p1,VF){
+  const ns=[];
+  crescDe(ex).forEach(q=>{
+    const a=Math.max(q.a,p0),b=Math.min(q.b,p1-1);if(a>b)return;
+    if(!ns.length)vs.forEach(v=>v.getTickables().forEach(t=>{if(t instanceof VF.StaveNote&&!t.isRest()&&t.__passo!=null)ns.push(t);}));
+    const d=ns.filter(t=>t.__passo>=a&&t.__passo<=b).sort((x,y)=>x.__passo-y.__passo);if(!d.length)return;
+    const n=q.b-q.a+1,fr=p=>q.f0+(q.f1-q.f0)*(p-q.a)/n,ALT=20;
+    const x0=a===q.a?d[0].getNoteHeadBeginX():Math.min(d[0].getNoteHeadBeginX(),pauta.getNoteStartX()),x1=b===q.b?d[d.length-1].getNoteHeadEndX():pauta.getNoteEndX()-4;
+    const h0=ALT*fr(a)/2,h1=ALT*fr(b+1)/2,y=(med?med.y+med.h:pauta.getYForLine(4)+44)+7+ALT/2;
+    c.save();c.setLineWidth(1.7);c.setStrokeStyle('#1d2329');
+    c.beginPath();c.moveTo(x1,y-h1);c.lineTo(x0,y-h0);if(h0<0.5){c.lineTo(x1,y+h1);}else{c.moveTo(x0,y+h0);c.lineTo(x1,y+h1);}c.stroke();
+    c.restore();
+  });
 }
 
 /* ---------- Grade ---------- */
@@ -2675,6 +2709,7 @@ function renderDica(ex,tr){
   if(temFusa)t.push('Fusas: as casas com ponto (·) ficam no meio das semicolcheias. Cabem duas fusas no espaço de uma semicolcheia; na partitura, elas têm três traços.');
   if(ex.sub===6&&ex.compasso[1]===4)t.push('Tercina com nota no meio: o chimbal toca a tercina (o tempo e os dois pontos ·) e o bumbo ou a caixa caem no "&", na metade exata do tempo, entre a segunda e a terceira nota da tercina. Conte "1 & 2 &" em voz alta e encaixe a tercina por cima, bem devagar.');
   if(tem('f'))t.push('Flam (eD): a esquerda toca bem fraquinho, quase junto, logo antes da direita.');
+  if(crescDe(ex).length)t.push('Crescendo (as duas linhas que vão se abrindo): comece bem leve e aumente o volume aos poucos, sem degraus, até a abertura maior.');
   if(tem('g'))t.push('Nota fantasma (entre parênteses): toque bem de leve.');
   d.hidden=!t.length;d.innerHTML=t.map(x=>`<span>${esc(x)}</span>`).join('');
 }
@@ -4477,6 +4512,8 @@ function recorte(ex){
   const c=passos(ex)/ex.barras,i0=q.a*c,i1=(q.b+1)*c,tr=trilhas(ex),o={},r=Object.assign({},ex,{id:`${ex.id}#${q.a}-${q.b}`,barras:q.b-q.a+1,trilhas:o,__num:q.a});
   for(const k in tr)o[k]=tr[k].slice(i0,i1);
   if(temMao(ex))r.mao=Array.from({length:i1-i0},(_,i)=>maoEm(ex,i0+i));
+  r.cresc=crescDe(ex).filter(z=>z.a<i1&&z.b>=i0).map(z=>{
+    const a=Math.max(z.a,i0),b=Math.min(z.b,i1-1),n=z.b-z.a+1,f=p=>z.f0+(z.f1-z.f0)*(p-z.a)/n;return [a-i0,b-i0,f(a),f(b+1)];});
   delete r.acentos;return r;
 }
 /* linhas de 2 compassos, como na folha em pé: a anterior (-1) ou a próxima (1); num pedaço de outro tamanho, anda o mesmo tanto */
@@ -4708,8 +4745,8 @@ function limpaPacote(j){
     if(c.length!==2||c.includes(null)||!sub||!Number.isInteger(n)||parte.length!==3||parte.includes(null)||parte[0]<1||parte[2]>=parte[1]||(parte[1]-parte[2])%barras)return null;
     for(const k of Object.keys(e.trilhas))if(INSTR[k]&&typeof e.trilhas[k]==='string'&&e.trilhas[k].length===n&&/^[A-Za-z.]+$/.test(e.trilhas[k]))tr[k]=e.trilhas[k];
     if(!Object.keys(tr).length)return null;
-    const bar=60*c[0]*4/c[1]/bpm;
-    return {id:e.id,num:i+1,nome:txt(e.nome,90),compasso:c,sub,...(barras>1?{barras}:{}),trilhas:tr,parte,trecho:[(parte[0]+1)*bar,(parte[0]+1+parte[1])*bar]};
+    const bar=60*c[0]*4/c[1]/bpm,cresc=(Array.isArray(e.cresc)?e.cresc:[]).slice(0,20).map(z=>Array.isArray(z)?z.slice(0,2).map(x=>num(x,0,n-1)):[]).filter(z=>z.length===2&&z.every(Number.isInteger)&&z[0]<z[1]);
+    return {id:e.id,num:i+1,nome:txt(e.nome,90),compasso:c,sub,...(barras>1?{barras}:{}),trilhas:tr,...(cresc.length?{cresc}:{}),parte,trecho:[(parte[0]+1)*bar,(parte[0]+1+parte[1])*bar]};
   }).filter(Boolean);
   if(!exs.length)return null;
   const grupo={id:g.id,aba:'culto-musicas',titulo:txt(g.titulo,80),descricao:txt(g.descricao,900),audio:txt(g.audio,120),bpmMusica:bpm,

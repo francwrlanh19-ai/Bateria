@@ -123,6 +123,14 @@ export function validar() {
         else if (/[^.xXgf]/.test(v)) E(`${P}: trilha "${k}" tem caractere inválido (use . x X g f)`);
       }
 
+      // Crescendo: o volume da caixa e dos tons sobe contínuo da casa "de" até a casa "ate" (a primeira casa é 0)
+      if (ex.cresc != null) {
+        if (ex.subs) E(`${P}: "cresc" não funciona com "subs"`);
+        if (!Array.isArray(ex.cresc) || ex.cresc.some(z => !Array.isArray(z) || z.length !== 2 || !z.every(Number.isInteger) || !(z[0] >= 0 && z[1] > z[0] && z[1] < casas))) E(`${P}: "cresc" precisa ser uma lista de [de, até], em casas de 0 a ${casas - 1}`);
+        else if (ex.cresc.some((z, i) => i && z[0] <= ex.cresc[i - 1][1])) E(`${P}: os trechos de "cresc" precisam estar em ordem, sem se sobrepor`);
+        else ex.cresc.forEach(([a, b]) => { if (!['sn', 't1', 't2', 'ft'].some(k => /[^.]/.test((trilhas[k] || '').slice(a, b + 1)))) E(`${P}: não há caixa nem tom no trecho de "cresc" [${a}, ${b}]`); });
+      }
+
       // Sistema com leitura: o app gera uma linha de leitura e põe na peça indicada
       if (ex.leitura != null) {
         if (!INSTRUMENTOS.includes(ex.leitura)) E(`${P}: "leitura" precisa ser uma peça (${INSTRUMENTOS.join(', ')})`);
