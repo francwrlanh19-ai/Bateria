@@ -47,7 +47,7 @@ export function validar() {
   for (const id of ['rotina', 'meus']) if (!especiais.has(id)) erros.push(`categorias.json: a categoria especial "${id}" precisa existir, com "especial": true`);
 
   const nivelOk = n => Number.isInteger(n) && n >= 1 && n <= 5;
-  const LIM = { inicio: [30, 300], fim: [30, 300], bpmFixo: [30, 300], passo: [1, 30], reps: [1, 64] };
+  const LIM = { inicio: [30, 300], fim: [30, 300], bpmFixo: [30, 300], passo: [1, 30], reps: [1, 64], minEx: [0, 30] };
   const dir = path.join(raiz, 'conteudo/grupos');
   const idsGrupo = new Set();
   const idsExercicio = new Set();

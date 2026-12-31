@@ -1,6 +1,6 @@
 {
   "nome": "Meu treino",
-  "descricao": "Um treino por dia da semana, de uns 25 minutos: primeiro o que é mais difícil, depois uma revisão mais leve. Todo dia começa com flam devagar para aquecer, passa pelo rudimento difícil do dia (flam tap na segunda, quarta e sexta; rulo de 5 na terça, quinta e sábado) e pelo baião nos pés com os 16 padrões de acento, e termina revisando o que você já sabe: Rock Beats ou o bumbo lendo sobre colcheias. No domingo, dia de culto, só o aquecimento e o baião. Cada exercício toca parado no andamento do dia. No fim, diga como foi: se saiu limpo, o próximo treino sobe 4 BPM; o exercício só passa depois de sair limpo na meta em dois dias. O que você já domina, marque Já domino para pular.",
+  "descricao": "Um treino por dia da semana, de uns 25 minutos: primeiro o que é mais difícil, depois uma revisão mais leve. Todo dia começa com flam devagar para aquecer, passa pelo rudimento difícil do dia (flam tap na segunda, quarta e sexta; rulo de 5 na terça, quinta e sábado) e pelo baião nos pés com os 16 padrões de acento, e termina revisando o que você já sabe: Rock Beats ou o bumbo lendo sobre colcheias. No domingo, dia de culto, só o aquecimento e o baião. Cada exercício toca parado no andamento do dia. No fim, diga como foi: se saiu limpo, o próximo treino sobe um pouco; o exercício só passa depois de sair limpo na meta em dois dias. O que você já domina, marque Já domino para pular.",
   "treinos": [
     {
       "id": "A",

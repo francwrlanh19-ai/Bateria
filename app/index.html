@@ -1056,6 +1056,10 @@ body.sub-louvor .topo,body.sub-estudo .marca{display:none}body.sub-estudo .barra
 .hub-celular .hi-abre small{font-size:12px}
 .hub-celular .hi-troca{min-height:32px;font-size:13px}
 .hub-celular .mini{padding:12px}
+.perg-treino{margin-top:10px}
+.perg-treino .mt-pergunta{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:12px}
+body.leitor .perg-treino:not([hidden]){position:fixed;z-index:40;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,calc(100vw - 120px));max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);overflow:auto;margin:0;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.28)}
+body.leitor .perg-treino .mt-pergunta{background:#fff;color:#1d2329;border:0}
 /* Neste celular: fechado, abre ao tocar */
 .cel-det>summary{list-style:none;cursor:pointer;position:relative}
 .cel-det>summary::-webkit-details-marker{display:none}
@@ -1244,6 +1248,7 @@ body.leitor.pad-aberto .papel{padding-right:calc(98px + min(380px,42vw) + env(sa
         </div>
         <div class="leg-lado"><button type="button" class="leg-nav" id="btnProx" aria-label="Próximo exercício"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></button><button type="button" class="leg-nav leg-fechar" id="btnFechaLeitor" aria-label="Sair da tela de leitura"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg></button></div>
       </div>
+      <div class="perg-treino" id="pergTreino" hidden></div>
       <div class="leit-deit" id="leitDeit" role="group" aria-label="Leitura" hidden>
         <span class="leit-deit-t" aria-hidden="true">Leitura</span>
         <div class="leit-deit-niv" id="leitDeitNiv" role="group" aria-label="Nível da leitura"></div>
@@ -1524,7 +1529,7 @@ const EX_POR_ID=new Map();FOLHAS.forEach(l=>l.exercicios.forEach(e=>EX_POR_ID.se
 
 /* ---------- Estado salvo ---------- */
 const PADRAO={metaDia:20,durHoje:30,gap:0,sorteio:false,progressao:true,inicio:60,fim:100,passo:5,reps:4,bpmFixo:80,lista:false,ouvir:false,contagem:1,leitOn:true,leitNivel:1,leitComp:2,leitTroca:true,deitar:true,tempos:true,mixNivel:1,ditNivel:1,ditBpm:70,ditClique:true,ditVezes:2,groove:true,clique:true,volGroove:0.9,volClique:0.7,vista:'foto',gravada:true,levada:1,afinacao:'natural',mix:{bd:1,sn:1,hh:1,hp:1,pr:1,tm:1}};
-const LIMITES={inicio:[30,300],fim:[30,300],passo:[1,30],reps:[1,64],bpmFixo:[30,300]};
+const LIMITES={inicio:[30,300],fim:[30,300],passo:[1,30],reps:[1,64],bpmFixo:[30,300],minEx:[0,30]};
 let cfg=Object.assign({},PADRAO,LS.get('cfg',{}));
 cfg.mix=Object.assign({},PADRAO.mix,cfg.mix||{});
 cfg.porLista=cfg.porLista||{};
@@ -2057,6 +2062,8 @@ function iniciar(op){
   if(cfg.lista&&cfg.sorteio&&!(op&&op.sessao)&&lista(sel.lista).exercicios.length>1){eng.ordem=novaOrdem(lista(sel.lista).exercicios.length,sel.ex);eng.iOrdem=0;}
   if(op&&op.sessao){eng.rotina=Object.assign({i:0,inicioT:eng.t},op.sessao);eng.faixa=faixaDe(eng.rotina.itens[0]);if(eng.faixa&&(cfg.progressao||eng.rotina.tipo==='musica'||eng.rotina.tipo==='plano'))eng.bpm=eng.faixa.ini;}
   if(op&&op.bpmMus){eng.bpm=op.bpmMus;eng.fixoMus=true;}
+  if(!(op&&(op.sessao||op.mus||op.bpmMus))&&guiadoLigado()){const ex=exAtual();eng.guiado={min:cfg.minEx,inicioT:eng.t};eng.bpm=bpmGuiado(ex);marcaPendGuiado(ex,eng.bpm);}
+  {const pb=$('#pergTreino');if(pb)pb.hidden=true;}
   if(op&&op.mus){
     eng.rotina=null;eng.ordem=null;eng.bpm=op.mus.bpm;eng.contagem=op.mus.pr;eng.mus=op.mus;
     const g=ac.createGain();g.connect(limG);eng.mus.saida=g;aplicaVolumes();
@@ -2113,13 +2120,13 @@ function agendaPasso(){
       }
     }
   }
-  fila.push({comeca:p===0||!!(eng.ate&&p===eng.ini)||!!(eng.mus&&eng.tipo==='toca'&&p===eng.mus.ini*porComp),t,passo:p,sub,ini:tempo,nbt:nb,tipo:eng.tipo,ouvindo:eng.ouvindo,inicioComp,calado:!!eng.calado,posL:eng.ordem&&eng.ordem[eng.iOrdem]===eng.ex?eng.iOrdem:eng.ex,lista:eng.lista,ex:eng.ex,bpm:eng.bpm,noDegrau:eng.noDegrau,fase:eng.mus?eng.mus.k:eng.fase,nl:eng.mus?eng.mus.antes:nLevada(eng.lista),porComp,mus:eng.mus?{k:eng.mus.k,total:eng.mus.ate?ex.barras:eng.mus.total,volta:eng.mus.volta}:null,rt:eng.rotina&&eng.rotina.itens[eng.rotina.i]?{i:eng.rotina.i,n:eng.rotina.itens.length,tipo:eng.rotina.tipo,resta:Math.max(0,eng.rotina.itens[eng.rotina.i].min*60-(t-eng.rotina.inicioT))}:null});
+  fila.push({comeca:p===0||!!(eng.ate&&p===eng.ini)||!!(eng.mus&&eng.tipo==='toca'&&p===eng.mus.ini*porComp),t,passo:p,sub,ini:tempo,nbt:nb,tipo:eng.tipo,ouvindo:eng.ouvindo,inicioComp,calado:!!eng.calado,posL:eng.ordem&&eng.ordem[eng.iOrdem]===eng.ex?eng.iOrdem:eng.ex,lista:eng.lista,ex:eng.ex,bpm:eng.bpm,noDegrau:eng.noDegrau,fase:eng.mus?eng.mus.k:eng.fase,nl:eng.mus?eng.mus.antes:nLevada(eng.lista),porComp,mus:eng.mus?{k:eng.mus.k,total:eng.mus.ate?ex.barras:eng.mus.total,volta:eng.mus.volta}:null,gt:eng.guiado&&!eng.rotina?Math.max(0,eng.guiado.min*60-(t-eng.guiado.inicioT)):null,rt:eng.rotina&&eng.rotina.itens[eng.rotina.i]?{i:eng.rotina.i,n:eng.rotina.itens.length,tipo:eng.rotina.tipo,resta:Math.max(0,eng.rotina.itens[eng.rotina.i].min*60-(t-eng.rotina.inicioT))}:null});
   eng.t+=60/eng.bpm/sub;
   eng.passo++;
   /* a contagem dura um compasso da fórmula, mesmo quando o exercício tem 2 compassos */
   if(eng.passo>=(eng.tipo==='contagem'||(eng.mus&&eng.tipo==='levada')?porComp:eng.mus&&eng.mus.ate?eng.mus.ate*porComp:eng.ate||n)){
     eng.passo=0;fimCompasso();
-    if(eng.fim)fila.push({t:eng.t,fim:true,fimRotina:!!eng.fimRotina,sessao:eng.rotina?{tipo:eng.rotina.tipo,plano:eng.rotina.plano,nome:eng.rotina.nome,n:eng.rotina.itens.length,min:minDe(eng.rotina.itens)}:null,bpm:eng.bpm,lista:eng.lista,ex:eng.ex});
+    if(eng.fim)fila.push({t:eng.t,fim:true,fimGuiado:!!eng.fimGuiado,fimRotina:!!eng.fimRotina,sessao:eng.rotina?{tipo:eng.rotina.tipo,plano:eng.rotina.plano,nome:eng.rotina.nome,n:eng.rotina.itens.length,min:minDe(eng.rotina.itens)}:null,bpm:eng.bpm,lista:eng.lista,ex:eng.ex});
   }
 }
 function inicioCompasso(){
@@ -2154,6 +2161,16 @@ function fimCompasso(){
       return;
     }
   }
+  if(eng.guiado&&!eng.rotina&&eng.tipo!=='levada'){
+    const g=eng.guiado;
+    if(eng.t-g.inicioT>=g.min*60){
+      if(cfg.lista&&eng.ex<lista(eng.lista).exercicios.length-1){
+        g.inicioT=eng.t;eng.noDegrau=0;trocaEx(eng.ex+1);
+        const ex=exDe(eng.lista,eng.ex);eng.bpm=bpmGuiado(ex);marcaPendGuiado(ex,eng.bpm);return;
+      }
+      eng.fim=true;eng.fimGuiado=true;return;
+    }
+  }
   if(eng.tipo==='levada'){eng.fase++;return;}
   eng.fase=0;eng.crashProx=!terminaNoPrato(exDe(eng.lista,eng.ex));
   eng.noDegrau++;
@@ -2164,6 +2181,7 @@ function fimCompasso(){
   if(!so)registra(exDe(eng.lista,eng.ex),eng.bpm);
   if(cfg.leitTroca&&exDe(eng.lista,eng.ex).__leit){novaLeitura();fila.push({t:eng.t,releitura:true});}
   if(exDe(eng.lista,eng.ex).__mix){cfg.mixSemente=novaSemente();salvaCfg();fila.push({t:eng.t,releitura:true});}
+  if(eng.guiado)return;
   const l=lista(eng.lista),varios=l.exercicios.length>1;
   const emLista=cfg.lista&&!eng.rotina&&!so;
   /* folha inteira: na ordem da lista ou, com "Sortear a ordem", numa ordem sorteada que passa por todos antes de repetir */
@@ -2220,6 +2238,8 @@ function aplica(ev){
   if(ev.fim){
     const ex=exDe(ev.lista,ev.ex);parar();
     const av=$('#aviso'),ss=ev.sessao;
+    if(ev.fimGuiado){av.textContent=cfg.lista?'Tempo da folha concluído. Diga como foi cada exercício.':`Tempo do exercício concluído (${cfg.minEx} min). Diga como foi.`;av.hidden=false;mostraPergunta();return;}
+    if(ss&&ss.tipo==='plano')setTimeout(mostraPergunta,0);
     if(ev.fimRotina&&ss&&ss.tipo==='hoje')concluiHoje();
     if(ev.fimRotina&&ss&&ss.tipo==='plano')concluiPlano(ss.plano);
     av.textContent=ev.fimRotina&&ss?`${ss.tipo==='hoje'?'Treino de hoje concluído':ss.tipo==='plano'?`${ss.nome} concluído`:ss.tipo==='musica'?`"${ss.nome}" treinada no andamento da música`:`Rotina "${ss.nome}" concluída`}: ${ss.n} ${ss.n===1?'exercício':'exercícios'}, ${ss.min} minutos.`:pecaDe(ex)?`Meta concluída: ${textoPeca(pecaDe(ex))} a ${ev.bpm} BPM.`:cfg.lista?`Meta concluída: a folha inteira a ${ev.bpm} BPM.`:`Meta concluída: ${ex.nome} a ${ev.bpm} BPM.`;av.hidden=false;
@@ -2252,7 +2272,7 @@ function aplica(ev){
       const vir=!!lista(ev.lista).virada;
       $('#estado').textContent=cfg.ouvir&&!ev.mus?(ev.ouvindo?'Ouça':'Sua vez'):(vir?'Virada':'Tocando');
       if(ev.calado)$('#estado').textContent='Sem clique';
-      $('#rep').textContent=ev.rt?`${ev.rt.tipo==='hoje'||ev.rt.tipo==='plano'?'Treino':ev.rt.tipo==='musica'?'Música':'Rotina'} ${ev.rt.i+1} de ${ev.rt.n}, faltam ${Math.floor(ev.rt.resta/60)}:${String(Math.floor(ev.rt.resta%60)).padStart(2,'0')}`:ev.mus?`Compasso ${ev.mus.k+1+Math.round(ev.passo/ev.porComp)} de ${ev.mus.total}, volta ${ev.mus.volta+1}`:`Repetição ${r} de ${cfg.reps}`;
+      $('#rep').textContent=ev.rt?`${ev.rt.tipo==='hoje'||ev.rt.tipo==='plano'?'Treino':ev.rt.tipo==='musica'?'Música':'Rotina'} ${ev.rt.i+1} de ${ev.rt.n}, faltam ${Math.floor(ev.rt.resta/60)}:${String(Math.floor(ev.rt.resta%60)).padStart(2,'0')}`:ev.mus?`Compasso ${ev.mus.k+1+Math.round(ev.passo/ev.porComp)} de ${ev.mus.total}, volta ${ev.mus.volta+1}`:ev.gt!=null?`Faltam ${Math.floor(ev.gt/60)}:${String(Math.floor(ev.gt%60)).padStart(2,'0')}`:`Repetição ${r} de ${cfg.reps}`;
     }
   }
   if(ev.mus&&ev.inicioComp&&ev.passo!==0&&ev.tipo==='toca')$('#rep').textContent=`Compasso ${ev.mus.k+1+Math.round(ev.passo/ev.porComp)} de ${ev.mus.total}, volta ${ev.mus.volta+1}`;
@@ -3123,7 +3143,25 @@ function atualizaEscada(bpm,frac){
     d.style.setProperty('--p',i===idx?clamp(frac,0,1):0);
   });
 }
+/* Treino com tempo (minEx > 0 na lista): cada exercício toca parado no andamento lembrado dele (o mesmo do Meu treino),
+   por minEx minutos; com "Tocar a folha inteira", passa sozinho para o próximo. Ao acabar ou ao parar, a tela pergunta
+   como foi: "Saiu limpo" sobe o passo da lista no próximo treino, "Ainda não" repete o andamento. */
+const guiadoLigado=()=>cfg.minEx>0;
+function bpmGuiado(ex){const e=planoEx[ex.id];return clamp(Math.min(Math.max(cfg.fim,cfg.inicio),e&&Number.isFinite(e.bpm)?e.bpm:cfg.inicio),30,300);}
+function marcaPendGuiado(ex,bpm){
+  if(!ex||!ex.id)return;
+  if(!planoPend||planoPend.dia!==diaHoje())planoPend={dia:diaHoje(),itens:[]};
+  const p=planoPend.itens.find(x=>x.id===ex.id),meta=Math.max(cfg.fim,cfg.inicio),passo=Math.max(1,cfg.passo);
+  if(p){p.bpm=bpm;p.meta=meta;p.passo=passo;}else planoPend.itens.push({id:ex.id,bpm,meta,passo});
+  LS.set('planoPend',planoPend);
+}
+function mostraPergunta(){
+  const box=$('#pergTreino');if(!box)return;box.innerHTML='';
+  const pg=tela==='treino'&&!eng?perguntaPlano():null;
+  box.hidden=!pg;if(pg)box.append(pg);
+}
 function resumo(){
+  if(guiadoLigado()&&!musTem(lista(sel.lista),exAtual()))return `${cfg.minEx} min${cfg.lista?' em cada exercício':''}, andamento parado`;
   if(!cfg.progressao)return 'Andamento fixo';
   if(iniBpm()>=fimBpm())return `${iniBpm()} BPM, ${cfg.reps} ${cfg.reps===1?'repetição':'repetições'}`;
   return `${iniBpm()} a ${fimBpm()} BPM, +${cfg.passo} a cada ${cfg.reps} ${cfg.reps===1?'repetição':'repetições'}`;
@@ -3139,8 +3177,8 @@ function renderAndamento(){
   const lm=lista(sel.lista),daMus=musTem(lm,exAtual());$('#escada').parentElement.classList.toggle('na-musica',daMus);
   if(!eng&&daMus){mostraBpm(bpmDaParte(lm,exAtual())*moVel);$('#estado').textContent='Pronto';$('#rep').textContent=moVel===1?'No andamento da música':`${Math.round(moVel*100)}% do andamento da música`;}
   else if(!eng){
-    mostraBpm(cfg.progressao?cfg.inicio:cfg.bpmFixo);
-    if(cfg.progressao)atualizaEscada(cfg.inicio,0);
+    mostraBpm(guiadoLigado()?bpmGuiado(exAtual()):cfg.progressao?cfg.inicio:cfg.bpmFixo);
+    if(cfg.progressao&&!guiadoLigado())atualizaEscada(cfg.inicio,0);
     $('#estado').textContent='Pronto';$('#rep').textContent=resumo();
   }else{
     mostraBpm(eng.bpm);
@@ -3164,7 +3202,8 @@ const STEPPERS=[
   {k:'fim',l:'Chegar a (BPM)',prog:true},
   {k:'passo',l:'Aumentar a cada vez (BPM)',prog:true},
   {k:'bpmFixo',l:'Andamento (BPM)',prog:false},
-  {k:'reps',l:'Repetições em cada andamento',prog:null}
+  {k:'reps',l:'Repetições em cada andamento',prog:null},
+  {k:'minEx',l:'Minutos em cada exercício (0 = livre)',prog:null}
 ];
 (function montaSteppers(){
   const box=$('#steppers');
@@ -3175,7 +3214,7 @@ const STEPPERS=[
     box.append(d);
   });
 })();
-const CAMPOS_AND=['inicio','fim','passo','reps','bpmFixo'],AND_PADRAO={inicio:60,fim:100,passo:5,reps:4,bpmFixo:80};
+const CAMPOS_AND=['inicio','fim','passo','reps','bpmFixo','minEx'],AND_PADRAO={inicio:60,fim:100,passo:5,reps:4,bpmFixo:80,minEx:0};
 let listaAnd=null;
 function carregaAndamento(lid){
   const l=lista(lid),v=Object.assign({},AND_PADRAO,l.andamento||{},cfg.porLista[l.id]||{});
@@ -3193,7 +3232,7 @@ function renderAjustes(){
   $$('.sw').forEach(s=>s.setAttribute('aria-checked',cfg[s.dataset.k]?'true':'false'));
   $('#linhaDeitar').hidden=!celular()||!podeTravar();
   STEPPERS.forEach(s=>{
-    $('#o-'+s.k).textContent=cfg[s.k];
+    $('#o-'+s.k).textContent=s.k==='minEx'&&!cfg.minEx?'Livre':cfg[s.k];
     const box=$(`.stp[data-k="${s.k}"]`);box.hidden=s.prog!==null&&s.prog!==cfg.progressao;
   });
   renderFerr();
@@ -3308,12 +3347,14 @@ function segurar(btn,fn){
 /* ---------- Transporte ---------- */
 function ajustaBpm(d){
   if(eng?eng.mus:musTem(lista(sel.lista),exAtual())){const vs=moVels(),i=vs.indexOf(moVel)+d;if(vs[i])musVel(vs[i]);return;}
-  if(eng){eng.bpm=clamp(eng.bpm+d,30,300);mostraBpm(eng.bpm);if(cfg.progressao)atualizaEscada(eng.bpm,0);return;}
+  if(eng){eng.bpm=clamp(eng.bpm+d,30,300);mostraBpm(eng.bpm);if(eng.guiado&&!eng.rotina){marcaPendGuiado(exDe(eng.lista,eng.ex),eng.bpm);return;}if(cfg.progressao)atualizaEscada(eng.bpm,0);return;}
+  if(guiadoLigado()){const ex=exAtual(),e=planoEx[ex.id]||(planoEx[ex.id]={bpm:bpmGuiado(ex),ok:0});e.bpm=clamp(bpmGuiado(ex)+d,30,300);salvaPlanoEx();renderAndamento();return;}
   mudaValor(cfg.progressao?'inicio':'bpmFixo',d);
 }
 segurar($('#tpMenos'),()=>ajustaBpm(-1));
 segurar($('#tpMais'),()=>ajustaBpm(1));
 $('#tpPlay').addEventListener('click',()=>{tocar();});
+$('#pergTreino').addEventListener('click',e=>{if(e.target.closest('button'))setTimeout(mostraPergunta,0);});
 
 
 /* ---------- Telas: hub, categoria e treino ---------- */
@@ -3339,6 +3380,7 @@ function aplicaTela(t){
   if(t==='louvor'){$('#navSup').textContent='Repertório';$('#navTit').textContent=lista(louvorSel).titulo;}
   if(t==='hub'||t==='estudo'||t==='louvor')renderHub();
   if(t==='categoria'){const ant=camadas[camadas.length-1];$('#navSup').textContent=ant&&ant.tela==='hub'?'Início':nomeArea(abaAtiva)||(abaAtiva==='repertorio'?'Início':'Estudo');$('#navTit').textContent=nomeAba(abaAtiva);renderColecao();}
+  {const pb=$('#pergTreino');if(pb&&t!=='treino')pb.hidden=true;}
   if(t==='treino'){
     atualizaNav();
     renderColecao();renderPartitura();renderPulsos();renderAjustes();if(!eng)renderAndamento();
@@ -4683,7 +4725,7 @@ function musAdianta(){
   },250);
 }
 function tocar(){
-  if(eng){parar();return;}
+  if(eng){const pend=!!(eng.guiado||(eng.rotina&&eng.rotina.tipo==='plano'));parar();if(pend)mostraPergunta();return;}
   if(moPrep){moPrep=0;renderAndamento();return;}
   if(musPode())iniciarMus();
   else if(moEst==='abre'&&moDe===sel.lista&&cfg.comMus!==false){const eu=moPrep=Math.random()+1;audio();$('#estado').textContent='Abrindo o MP3';const v=setInterval(()=>{if(moPrep!==eu||eng){clearInterval(v);return;}if(moEst!=='abre'){clearInterval(v);moPrep=0;tocar();}},100);}
@@ -5362,7 +5404,7 @@ function perguntaPlano(){
     const pl=el('button','mt-pular');pl.type='button';pl.textContent='Já domino, pular';pl.addEventListener('click',()=>{respondePlano(p.id,'pular');renderHub();});
     ac.append(pl);lin.append(ac);box.append(lin);
   });
-  const ex=el('p','mt-perg-dica');ex.textContent='Limpo é tocar 3 vezes seguidas de 4 compassos sem erro de mão, com o pé firme e o acento bem claro. Se saiu limpo, o próximo treino sobe 4 BPM. Se não, repete o mesmo andamento.';
+  const ex=el('p','mt-perg-dica');ex.textContent='Limpo é tocar 3 vezes seguidas de 4 compassos sem erro de mão, com o pé firme e o acento bem claro. Se saiu limpo, o próximo treino sobe um pouco. Se não, repete o mesmo andamento.';
   box.append(ex);
   return box;
 }

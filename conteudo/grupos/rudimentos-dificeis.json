@@ -4,12 +4,13 @@
   "ordem": 1,
   "nivel": 4,
   "titulo": "Os difíceis: flam, flam tap e rulo de 5",
-  "descricao": "Os rudimentos que ainda pedem mais estudo, separados para achar rápido. Cada um vem em passos: sozinho na caixa, com o bumbo marcando os tempos e aplicado no groove ou na virada. No flam, a nota pequena (com a outra mão) cai logo antes da principal: quase juntas, mas não ao mesmo tempo. O rulo de 5 toques é o five stroke roll: dois duplos e um acento. Comece devagar e só suba quando sair limpo.",
+  "descricao": "Os rudimentos que ainda pedem mais estudo, separados para achar rápido. Cada um vem em passos: sozinho na caixa, com o bumbo marcando os tempos e aplicado no groove ou na virada. Cada exercício toca 3 minutos parado no andamento dele; no fim, diga como foi: se saiu limpo, o próximo treino sobe 2 BPM, se não, repete. No flam, a nota pequena (com a outra mão) cai logo antes da principal: quase juntas, mas não ao mesmo tempo. O rulo de 5 toques é o five stroke roll: dois duplos e um acento.",
   "andamento": {
-    "inicio": 50,
+    "inicio": 46,
     "fim": 90,
-    "passo": 4,
-    "reps": 8
+    "passo": 2,
+    "reps": 8,
+    "minEx": 3
   },
   "maosPes": true,
   "panMao": true,
