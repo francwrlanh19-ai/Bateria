@@ -2299,10 +2299,16 @@ const composto=ex=>ex.compasso[1]===8&&ex.compasso[0]%3===0;
 /* sub 6 em 4/4 ("sexta"): a tercina de colcheias com a semicolcheia de tercina no meio, para o bumbo ou a caixa caírem
    entre as notas da tercina (no "&", exatamente na metade do tempo). O tempo que só tem notas no 1 e no "&" é escrito
    em colcheias normais; o resto vai numa chave de 3, com colcheias e semicolcheias de tercina */
+/* sub 12 em 4/4 ("mista"): cada tempo tem 12 casas e é escrito conforme as notas que tem. De 3 em 3 casas são semicolcheias;
+   as 3 casas seguidas de uma semicolcheia são o ruff (tercina de fusas); de 4 em 4, tercina de colcheias; de 2 em 2, sextina.
+   Serve para a folha que mistura essas figuras. Cada voz (pratos, tambores) decide a sua figura em cada tempo. */
+const MISTA={reta:{3:'16',6:'8',9:'8d',12:'q'},terc:{4:'8',8:'q'},sext:{2:'16',4:'8',6:'8d',8:'q'}};
+const ruffEm=(on,s)=>{const k=s-s%3;return on.includes(k)&&on.includes(k+1)&&on.includes(k+2);};
+const figuraMista=on=>on.every(s=>s%3===0||ruffEm(on,s))?'reta':on.every(s=>s%4===0)?'terc':on.every(s=>s%2===0)?'sext':null;
 function escritaDe(ex){
-  const bv=ex.compasso[1],sub=ex.sub,grupo=(composto(ex)?3:1)*sub,tercina=bv===4&&sub===3,sexta=bv===4&&sub===6;
-  const dmap=tercina?{3:'q'}:sexta?{3:'8',6:'q'}:mapaValores(1/(bv*sub),grupo);
-  return {grupo,tercina,sexta,dmap,ok:tercina||sexta||Object.keys(dmap).length>0};
+  const bv=ex.compasso[1],sub=ex.sub,grupo=(composto(ex)?3:1)*sub,tercina=bv===4&&sub===3,sexta=bv===4&&sub===6,mista=bv===4&&sub===12;
+  const dmap=tercina?{3:'q'}:sexta?{3:'8',6:'q'}:mista?MISTA.reta:mapaValores(1/(bv*sub),grupo);
+  return {grupo,tercina,sexta,mista,dmap,ok:tercina||sexta||mista||Object.keys(dmap).length>0};
 }
 /* Marcas de chimbal em cima da nota: o no aberto, + no fechado e ø no meio aberto, todas do mesmo tamanho
    ([símbolo da fonte Bravura, escala]) */
@@ -2460,7 +2466,23 @@ function desenhaNotacao(){
         return p;
       });
       const vozesL=Array.from({length:NL},()=>[]),vigas=[],tercinas=[];
-      const pausa=(d,dir,p)=>{const n=new VF.StaveNote({keys:[unica?'b/4':dir===1?'e/5':'a/4'],duration:d+'r',stem_direction:dir,clef:'percussion'});if(d.includes('d'))VF.Dot.buildAndAttach([n],{all:true});n.__passo=p;return n;};
+      const pausa=(d,dir,p)=>{const n=new VF.StaveNote({keys:[unica?'b/4':dir===1?(ESC.mista?'a/5':'e/5'):'a/4'],duration:d+'r',stem_direction:dir,clef:'percussion'});if(d.includes('d'))VF.Dot.buildAndAttach([n],{all:true});n.__passo=p;return n;};
+      const fazNota=(i,grupo,dir,dn)=>{
+        const ks=grupo.filter(k=>hit(tr[k][i]));
+        const keys=[...new Set(ks.map(chave))];
+        const n=new VF.StaveNote({keys,duration:dn,stem_direction:dir,clef:'percussion'});
+        if(dn.includes('d'))VF.Dot.buildAndAttach([n],{all:true});
+        if(ks.every(k=>tr[k][i]==='g'))VF.Parenthesis.buildAndAttach([n]);
+        const fk=ks.filter(k=>tr[k][i]==='f');
+        if(fk.length){const gn=new VF.GraceNote({keys:[...new Set(fk.map(chave))],duration:'8',slash:true,stem_direction:1,clef:'percussion'});n.addModifier(new VF.GraceNoteGroup([gn],false),0);}
+        if(ks.some(k=>tr[k][i]==='X'))n.addModifier(new VF.Articulation('a>').setPosition(dir===1?ACIMA:ABAIXO),0);
+        /* chimbal: o aberto, + no fechado logo depois de abrir, ø no meio aberto */
+        if(ks.includes('ho'))n.addModifier(marca('aberto'),0);
+        if(ks.includes('hm'))n.addModifier(marca('meio'),0);
+        if(ks.includes('hh')&&fechaEm.has(i))n.addModifier(marca('fechado'),0);
+        if(dir===1&&rotuloEm[i])n.__rotulo=rotuloEm[i];
+        n.__passo=i;return n;
+      };
       const pausas=(len,dir,p,dm)=>partes(len,dm).map((q,j)=>pausa(dm[q],dir,j===0?p:null));
       for(const dir of (unica?[1]:[1,-1])){
         const grupo=ORDEM.filter(k=>tr[k]&&(unica||vozDe(k)===dir));
@@ -2478,6 +2500,28 @@ function desenhaNotacao(){
             const c0=Math.floor(b0/porCompasso)*porCompasso,toca=d=>ORDEM.some(k=>tr[k]&&vozDe(k)===d&&/[^.]/.test(tr[k].slice(c0,c0+porCompasso)));
             if(!unica&&!toca(dir)&&toca(-dir)){notas.push(new VF.GhostNote({duration:composto(ex)?'qd':G*4/sub===4?'q':'8'}));continue;}
           }
+          if(ESC.mista&&on.length){
+            const tp=figuraMista(on)||'sext',m=MISTA[tp],ev=[],feixe=[];
+            for(let j=0;j<on.length;j++){const r=tp==='reta'&&ruffEm(on,on[j]);ev.push([on[j],r]);if(r)j+=2;}
+            if(ev[0][0]>0)notas.push(...pausas(ev[0][0],dir,b0,m));
+            ev.forEach(([p0,ruff],j)=>{
+              const prox=j+1<ev.length?ev[j+1][0]:G;
+              if(ruff){
+                const tres=[0,1,2].map(q=>fazNota(b0+p0+q,grupo,dir,'32'));notas.push(...tres);feixe.push(...tres);
+                tercinas.push({li,t:new VF.Tuplet(tres,{num_notes:3,notes_occupied:2,ratioed:false,bracketed:true,location:dir})});
+                if(prox-p0>3)notas.push(...pausas(prox-p0-3,dir,null,m));
+                return;
+              }
+              const pd=partes(prox-p0,m),n=fazNota(b0+p0,grupo,dir,m[pd[0]]);notas.push(n);
+              if(pd.length>1)notas.push(...pd.slice(1).map(q=>pausa(m[q],dir,null)));
+              if(/^(8|16)/.test(m[pd[0]]))feixe.push(n);
+            });
+            if(feixe.length>=2)vigas.push({li,b:new VF.Beam(feixe)});
+            if(tp!=='reta')tercinas.push({li,t:new VF.Tuplet(notas.slice(ini),{num_notes:tp==='terc'?3:6,notes_occupied:tp==='terc'?2:4,ratioed:false,location:dir})});
+            continue;
+          }
+          /* folha mista: o tempo em que só a outra voz toca não ganha pausa, para a pausa não cair em cima das notas */
+          if(ESC.mista&&!unica&&!on.length&&ORDEM.some(k=>tr[k]&&vozDe(k)===-dir&&/[^.]/.test(tr[k].slice(b0,b0+G)))){notas.push(new VF.GhostNote({duration:'q'}));continue;}
           if(!on.length){notas.push(...pausas(G,dir,b0,ESC.tercina?{3:'q'}:ESC.sexta?{6:'q'}:dm));continue;}
           if(on[0]>0)notas.push(...pausas(on[0],dir,b0,dm));
           const doGrupo=[];
@@ -2485,21 +2529,8 @@ function desenhaNotacao(){
             const prox=j+1<on.length?on[j+1]:G;let len=prox-s;
             /* estilo curto: a última nota do grupo tem o mesmo valor da anterior, e o resto vira pausa */
             if(curto&&j===on.length-1&&j>0){const gap=s-on[j-1];if(gap<len)len=gap;}
-            const i=b0+s,ks=grupo.filter(k=>hit(tr[k][i]));
-            const keys=[...new Set(ks.map(chave))];
-            const pd=partes(len,dm),dn=dm[pd[0]];
-            const n=new VF.StaveNote({keys,duration:dn,stem_direction:dir,clef:'percussion'});
-            if(dn.includes('d'))VF.Dot.buildAndAttach([n],{all:true});
-            if(ks.every(k=>tr[k][i]==='g'))VF.Parenthesis.buildAndAttach([n]);
-            const fk=ks.filter(k=>tr[k][i]==='f');
-            if(fk.length){const gn=new VF.GraceNote({keys:[...new Set(fk.map(chave))],duration:'8',slash:true,stem_direction:1,clef:'percussion'});n.addModifier(new VF.GraceNoteGroup([gn],false),0);}
-            if(ks.some(k=>tr[k][i]==='X'))n.addModifier(new VF.Articulation('a>').setPosition(dir===1?ACIMA:ABAIXO),0);
-            /* chimbal: o aberto, + no fechado logo depois de abrir, ø no meio aberto */
-            if(ks.includes('ho'))n.addModifier(marca('aberto'),0);
-            if(ks.includes('hm'))n.addModifier(marca('meio'),0);
-            if(ks.includes('hh')&&fechaEm.has(i))n.addModifier(marca('fechado'),0);
-            if(dir===1&&rotuloEm[i])n.__rotulo=rotuloEm[i];
-            n.__passo=i;notas.push(n);
+            const i=b0+s,pd=partes(len,dm),dn=dm[pd[0]],n=fazNota(i,grupo,dir,dn);
+            notas.push(n);
             if(pd.length>1)notas.push(...pd.slice(1).map(q=>pausa(dm[q],dir,null)));
             if(prox-s>len)notas.push(...pausas(prox-s-len,dir,null,dm));
             if(/^(8|16|32)/.test(dn))doGrupo.push(n);
@@ -2614,6 +2645,7 @@ function conta(i,sub,bpc){
   if(s===0)return String(b);
   if(sub===4)return ['','e','&','a'][s];
   if(sub===8)return s%2?'·':['','e','&','a'][s/2];
+  if(sub===12)return s%3?'':['','e','&','a'][s/3];
   if(sub===2)return '&';
   if(sub===3)return ['','&','a'][s];
   if(sub===6)return ['','','·','&','·',''][s];
@@ -2648,7 +2680,7 @@ function renderGrade(){
   colunas=Array.from({length:n},()=>[]);ultimaCol=-1;
   const linhas=ORDEM.filter(k=>k in tr);
   /* Com fusas (8 casas por tempo) a grade vira blocos de 2 tempos, para caber no celular */
-  const porBloco=sub>=6?2:bpc,pulados=[];
+  const porBloco=sub>=12?1:sub>=6?2:bpc,pulados=[];
   const vazio=(a,b)=>linhas.every(k=>!/[^.]/.test(tr[k].slice(a*sub,b*sub)));
   for(let b0=pc?pc.a*bpc:0,fim=pc?(pc.b+1)*bpc:beats;b0<fim;b0+=porBloco){
     const b1=Math.min(fim,b0+porBloco),i0=b0*sub,i1=b1*sub;
@@ -2656,7 +2688,7 @@ function renderGrade(){
     const bl=el('div','grade-bloco');bl.style.setProperty('--n',i1-i0);
     bl.append(el('span'));
     for(let i=i0;i<i1;i++){
-      const s=el('span','g-conta'+(i%sub===0?' g-tempo':'')+(sub>=8&&i%2||sub===6&&i%sub%2&&i%sub!==3?' g-fusa':''));s.textContent=conta(i,sub,bpc);bl.append(s);colunas[i].push(s);
+      const s=el('span','g-conta'+(i%sub===0?' g-tempo':'')+(sub===8&&i%2||sub===12&&i%sub%3||sub===6&&i%sub%2&&i%sub!==3?' g-fusa':''));s.textContent=conta(i,sub,bpc);bl.append(s);colunas[i].push(s);
     }
     if(temMao(ex)||editando){
       const r=el('span','g-mao-rot');r.textContent='Mãos';r.title='D = mão direita, E = mão esquerda';bl.append(r);
@@ -2706,8 +2738,15 @@ function renderDica(ex,tr){
     d.hidden=false;d.innerHTML=t.map(x=>`<span>${esc(x)}</span>`).join('');return;
   }
   const tem=ch=>Object.values(tr).some(v=>v.includes(ch));
-  const temFusa=ex.sub>=8&&Object.values(tr).some(v=>[...v].some((c,i)=>i%2===1&&c!=='.'));
+  const temFusa=ex.sub===8&&Object.values(tr).some(v=>[...v].some((c,i)=>i%2===1&&c!=='.'));
   if(temFusa)t.push('Fusas: as casas com ponto (·) ficam no meio das semicolcheias. Cabem duas fusas no espaço de uma semicolcheia; na partitura, elas têm três traços.');
+  if(ex.sub===12&&ex.compasso[1]===4){
+    const fg=new Set(),porT=Object.values(tr);
+    for(let b=0;b<passos(ex)/12;b++)porT.forEach(v=>{const on=[];for(let q=0;q<12;q++)if(v[b*12+q]!=='.')on.push(q);if(!on.length)return;if(on.some(q=>q%3&&ruffEm(on,q)))fg.add('ruff');else{const f=figuraMista(on);if(f&&f!=='reta')fg.add(f);}});
+    if(fg.has('ruff'))t.push('Ruff (três notas rápidas com um 3): as três cabem no espaço de uma semicolcheia e caem na nota seguinte. São 4 toques ao todo. Comece devagar, com os quatro bem iguais.');
+    if(fg.has('terc'))t.push('Tercina (3): três notas iguais em um tempo.');
+    if(fg.has('sext'))t.push('Sextina (6): seis notas iguais em um tempo, o dobro da tercina.');
+  }
   if(ex.sub===6&&ex.compasso[1]===4)t.push('Tercina com nota no meio: o chimbal toca a tercina (o tempo e os dois pontos ·) e o bumbo ou a caixa caem no "&", na metade exata do tempo, entre a segunda e a terceira nota da tercina. Conte "1 & 2 &" em voz alta e encaixe a tercina por cima, bem devagar.');
   if(tem('f'))t.push('Flam (eD): a esquerda toca bem fraquinho, quase junto, logo antes da direita.');
   if(ex.desloca&&ex.desloca.length)t.push('Semicolcheias com balanço: nesta folha, a segunda nota de alguns pares vem um pouquinho atrasada, quase uma tercina. Ouça a gravação e copie o balanço.');
@@ -5384,6 +5423,7 @@ function marcasDe(ex,l){
   if(tem(6))t.push('sextina sextinas');
   if(tem(7))t.push('septina septinas quialtera');
   if(tem(8))t.push('fusa fusas');
+  if(tem(12))t.push('ruff tercina sextina fusa fusas quialtera');
   if(/g/.test(tudo))t.push('fantasma fantasmas nota fantasma ghost');
   if(/f/.test(tudo))t.push('flam');
   if(/X/.test(tudo)||ex.acentos)t.push('acento acentos');

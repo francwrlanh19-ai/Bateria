@@ -123,6 +123,17 @@ export function validar() {
         else if (/[^.xXgf]/.test(v)) E(`${P}: trilha "${k}" tem caractere inválido (use . x X g f)`);
       }
 
+      // sub 12 em 4/4: cada tempo, em cada voz, precisa ser semicolcheia (com ou sem ruff), tercina ou sextina
+      if (ex.sub === 12 && den === 4 && !ex.subs) {
+        const PES = ['bd', 'hp'], PRATOS = ['hh', 'ho', 'hm', 'rd', 'rb', 'cr'], voz = k => (g.vozUnica ? 0 : g.maosPes ? (PES.includes(k) ? 1 : 0) : (PRATOS.includes(k) ? 0 : 1));
+        for (const v of [0, 1]) for (let b = 0; b < casas / 12; b++) {
+          const on = [];
+          for (let q = 0; q < 12; q++) if (Object.entries(trilhas).some(([k, tr]) => voz(k) === v && tr[b * 12 + q] && tr[b * 12 + q] !== '.')) on.push(q);
+          const trio = q => { const k = q - q % 3; return on.includes(k) && on.includes(k + 1) && on.includes(k + 2); };
+          if (!on.every(q => q % 3 === 0 || trio(q)) && !on.every(q => q % 4 === 0) && !on.every(q => q % 2 === 0)) E(`${P}: com "sub" 12, o tempo ${b % num + 1} do compasso ${Math.floor(b / num) + 1} mistura figuras que não cabem juntas (casas ${on.join(', ')})`);
+        }
+      }
+
       // Crescendo: o volume da caixa e dos tons sobe contínuo da casa "de" até a casa "ate" (a primeira casa é 0)
       if (ex.cresc != null) {
         if (ex.subs) E(`${P}: "cresc" não funciona com "subs"`);

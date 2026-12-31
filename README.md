@@ -44,6 +44,7 @@ Site: https://francwrlanh19-ai.github.io/Bateria/
 - Em cada casa: `.` pausa, `x` nota, `X` acento, `g` nota fantasma, `f` flam.
 - Volume que sobe contínuo: `"cresc":[[96,127]]` desenha o sinal de crescendo da casa 96 até a 127 (a primeira casa é 0) e a caixa e os tons sobem de volume nesse trecho. As notas ficam `x`, sem `g` nem `X`.
 - Nota com balanço: `"desloca":[[1,0.33]]` faz a nota da casa 1 soar um terço de casa depois. A partitura não muda; o app mostra um aviso.
+- **Folha com figuras misturadas:** `"sub": 12` em 4/4, com 12 casas por tempo. De 3 em 3 casas são semicolcheias; as 3 casas seguidas de uma semicolcheia são o ruff (tercina de fusas); de 4 em 4, tercina de colcheias; de 2 em 2, sextina. O app escreve cada tempo com a figura certa. Em cada tempo, a voz dos pratos e a dos tambores podem ter figuras diferentes, mas uma mesma voz não mistura tercina com semicolcheia.
 - Louvor com parte em outra fórmula (6/8 no meio de um 4/4): `bpmMusica` continua sendo o da semínima, e `parte` conta em compassos da fórmula da folha.
 - `mao` (opcional): uma letra por casa, `D` direita e `E` esquerda.
 - `leitura` (opcional): transforma o exercício num *sistema com leitura*. O valor é a peça que lê (`bd`, `sn`, `ft`, `hp`…), que precisa estar livre no sistema. O sistema tem 1 compasso, em 4/4 com `sub` 2 ou 4; o app repete o sistema por 1 ou 2 compassos e gera por cima uma linha de leitura nova, em 5 níveis (curso **Sistemas com leitura**, em Coordenação).
