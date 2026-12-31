@@ -2,7 +2,7 @@
 """Abre o site montado (dist/) num navegador sem tela e confere todos os exercícios.
 
 Uso, na raiz do repositório: python3 scripts/conferir.py dist
-Passa pelos três caminhos do início e por todos os exercícios do Estudo. As partes dos louvores só aparecem com o MP3
+Passa pelos caminhos do início (Repertório, Estudo, Rudimentos e Pad) e por todos os exercícios do Estudo. As partes dos louvores só aparecem com o MP3
 no aparelho: a forma delas é conferida por validar.mjs.
 Precisa de Playwright com Chromium (já disponível no ambiente do Claude).
 """
@@ -33,8 +33,14 @@ async def conferir(pasta):
         await pg.goto(f'http://127.0.0.1:{porta}/')
         await pg.wait_for_timeout(1200)
         portas = await pg.locator('.porta b').all_text_contents()
-        if portas != ['Repertório', 'Estudo', 'Pad']:
-            problemas.append(f'início: esperava Repertório, Estudo e Pad, veio {portas}')
+        if portas != ['Repertório', 'Estudo', 'Rudimentos', 'Pad']:
+            problemas.append(f'início: esperava Repertório, Estudo, Rudimentos e Pad, veio {portas}')
+        # Rudimentos abre direto a categoria, com Os difíceis primeiro
+        await pg.locator('.porta', has_text='Rudimentos').click(); await pg.wait_for_timeout(200)
+        prim = await pg.locator('.lista-topo h2').first.text_content() if await pg.locator('.lista-topo h2').count() else ''
+        if await pg.text_content('#navTit') != 'Rudimentos' or not prim.startswith('Os difíceis'):
+            problemas.append(f'Rudimentos: esperava a categoria com Os difíceis primeiro, veio "{prim}"')
+        await pg.go_back(); await pg.wait_for_timeout(200)
         await pg.locator('.porta').nth(0).click(); await pg.wait_for_timeout(200)
         if not await pg.get_by_text('Escolher arquivos').count():
             problemas.append('Repertório: sem o botão de escolher arquivos')

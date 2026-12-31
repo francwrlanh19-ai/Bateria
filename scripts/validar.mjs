@@ -210,12 +210,16 @@ export function validar() {
     const PL = m => erros.push(`plano.json: ${m}`);
     if (!pl || !Array.isArray(pl.treinos) || !pl.treinos.length) PL('precisa de "treinos" com pelo menos um treino');
     else {
-      const idsT = new Set();
+      const idsT = new Set(), diasT = new Map();
       pl.treinos.forEach((t, i) => {
         const P = `treino ${(t && t.id) || '#' + (i + 1)}`;
         if (!t || !t.id || /\s/.test(t.id)) { PL(`${P}: "id" vazio ou com espaço`); return; }
         if (idsT.has(t.id)) PL(`${P}: id repetido`); idsT.add(t.id);
         if (!t.nome) PL(`${P}: falta "nome"`);
+        if (t.dias != null) {
+          if (!Array.isArray(t.dias) || !t.dias.length || t.dias.some(d => !Number.isInteger(d) || d < 0 || d > 6)) PL(`${P}: "dias" precisa ser uma lista de 0 (domingo) a 6 (sábado)`);
+          else for (const d of t.dias) { if (diasT.has(d)) PL(`${P}: o dia ${d} já é do treino ${diasT.get(d)}`); diasT.set(d, t.id); }
+        }
         if (!Array.isArray(t.blocos) || !t.blocos.length) { PL(`${P}: precisa de "blocos"`); return; }
         t.blocos.forEach((b, j) => {
           const Q = `${P}, bloco ${j + 1}`;

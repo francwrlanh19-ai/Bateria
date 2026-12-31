@@ -947,7 +947,8 @@ body.sub-louvor .topo,body.sub-estudo .marca{display:none}body.sub-estudo .barra
 .dobra>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 24px;align-items:center}
 .dobra>summary::-webkit-details-marker{display:none}.dobra>summary::after{content:"";width:10px;height:10px;border-right:2.5px solid var(--muted);border-bottom:2.5px solid var(--muted);transform:rotate(45deg);justify-self:center;margin-top:-5px}
 .dobra[open]>summary::after{transform:rotate(225deg);margin-top:5px}.dobra>summary .area-topo{margin:0}.dobra[open]>summary{margin-bottom:12px}
-@media(min-width:760px){.portas{grid-template-columns:repeat(3,minmax(0,1fr))}.porta{grid-template-columns:minmax(0,1fr);row-gap:18px;align-content:start;min-height:230px;padding:24px}.porta .porta-vai{display:none}}
+@media(min-width:760px){.portas{grid-template-columns:repeat(2,minmax(0,1fr))}.porta{grid-template-columns:minmax(0,1fr);row-gap:18px;align-content:start;min-height:230px;padding:24px}.porta .porta-vai{display:none}}
+@media(min-width:1100px){.portas{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .enviar{background:var(--surface);border:2px dashed var(--line);border-radius:22px;padding:18px 16px;display:grid;gap:10px}
 .enviar h3,.louvores h3{font-family:var(--f-display);font-weight:800;font-size:22px;line-height:1.1}
 .enviar p{font-size:15px;line-height:1.4;color:var(--muted)}.enviar .enviar-aviso{color:var(--ink);font-weight:600}.enviar .enviar-aviso:empty{display:none}
@@ -1006,6 +1007,7 @@ body.sub-louvor .topo,body.sub-estudo .marca{display:none}body.sub-estudo .barra
 .hub-celular .mt-cab h2{font-size:21px}
 .hub-celular .mt-cab p{font-size:13px}
 .hub-celular .mt-letra{width:38px;height:38px;font-size:19px}
+.mt-letra.dia,.hub-celular .mt-letra.dia{font-size:14px;letter-spacing:.02em}
 .hub-celular .mt-play{min-height:54px;font-size:20px;border-radius:18px}
 .hub-celular .mt-play svg{width:24px;height:24px}
 .hub-celular .continuar-fino{padding-top:8px;padding-bottom:8px}
@@ -3336,7 +3338,7 @@ function aplicaTela(t){
   if(t==='estudo'){$('#navSup').textContent='Início';$('#navTit').textContent='Estudo';}
   if(t==='louvor'){$('#navSup').textContent='Repertório';$('#navTit').textContent=lista(louvorSel).titulo;}
   if(t==='hub'||t==='estudo'||t==='louvor')renderHub();
-  if(t==='categoria'){$('#navSup').textContent=nomeArea(abaAtiva)||(abaAtiva==='repertorio'?'Início':'Estudo');$('#navTit').textContent=nomeAba(abaAtiva);renderColecao();}
+  if(t==='categoria'){const ant=camadas[camadas.length-1];$('#navSup').textContent=ant&&ant.tela==='hub'?'Início':nomeArea(abaAtiva)||(abaAtiva==='repertorio'?'Início':'Estudo');$('#navTit').textContent=nomeAba(abaAtiva);renderColecao();}
   if(t==='treino'){
     atualizaNav();
     renderColecao();renderPartitura();renderPulsos();renderAjustes();if(!eng)renderAndamento();
@@ -3368,13 +3370,14 @@ $('#btnBusca').addEventListener('click',()=>{
   renderHub();
   if(abrir){const i=$('#busca');if(i)i.focus();}
 });
-/* Início: só os três caminhos. O que era o início antigo (treino, áreas, rotinas) fica em Estudo */
+/* Início: os caminhos (Repertório, Estudo, Rudimentos e Pad). O que era o início antigo (treino, áreas, rotinas) fica em Estudo */
 let louvorSel='';
 function renderHub(){if(tela==='estudo')renderEstudo();else if(tela==='louvor')renderLouvor();else renderInicio();}
 const ICO={
   rep:'<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 18V6l11-2v12"/><ellipse cx="6.5" cy="18" rx="2.5" ry="2.1" fill="currentColor"/><ellipse cx="17.5" cy="16" rx="2.5" ry="2.1" fill="currentColor"/></svg>',
   est:'<svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="11" rx="8" ry="3"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6M3 3l7 6.5M21 3l-7 6.5"/></g></svg>',
   pad:'<svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" fill="currentColor"/></g></svg>',
+  rud:'<svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4.5 20.5L17 8M19.5 20.5L7 8"/></g><circle cx="18.2" cy="6.8" r="2" fill="currentColor"/><circle cx="5.8" cy="6.8" r="2" fill="currentColor"/></svg>',
   vai:'<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>'};
 function renderInicio(){
   const h=$('#hub');h.innerHTML='';
@@ -3389,7 +3392,8 @@ function renderInicio(){
   };
   const n=meusLouvores().length;
   porta('--sn',ICO.rep,'Repertório',n?`${n} ${n===1?'louvor':'louvores'} para tocar junto com a música`:'Adicione os louvores do culto e toque junto',()=>{abaAtiva='repertorio';filtroCat='todos';musEdit=null;mudaTela('categoria');});
-  porta('--tom',ICO.est,'Estudo','Treino do dia, leitura, rudimentos e levadas',()=>mudaTela('estudo'));
+  porta('--tom',ICO.est,'Estudo','Treino do dia, leitura e levadas',()=>mudaTela('estudo'));
+  porta('--bd',ICO.rud,'Rudimentos','Os difíceis primeiro: flam, flam tap e rulo de 5',()=>{abaAtiva='rudimentos';filtroCat='todos';mudaTela('categoria');});
   porta('--cym',ICO.pad,'Pad','Som de fundo para o culto','pad.html');
   h.append(box);
 }
@@ -5285,9 +5289,13 @@ function novoPlanoHoje(){planoHoje=null;LS.set('hoje',null);}
    Os treinos se revezam: passa para o próximo só depois de terminar um (guardado em "plano": {ult, dia}).
    Em cada bloco toca o primeiro exercício ainda não dominado (novo ou treinando), depois um para revisar, senão o último. */
 const PLANO=CONTEUDO.plano&&Array.isArray(CONTEUDO.plano.treinos)?CONTEUDO.plano:null;
+const NOME_DIA=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 function treinoDoDia(){
   if(!PLANO||!PLANO.treinos.length)return null;
   const T=PLANO.treinos,st=LS.get('plano',{})||{},iu=T.findIndex(t=>t.id===st.ult);
+  /* com "dias" no plano, cada dia da semana tem o seu treino; sem eles, os treinos se revezam na ordem */
+  const dow=new Date().getDay(),doDia=T.find(t=>Array.isArray(t.dias)&&t.dias.includes(dow));
+  if(doDia)return {t:doDia,feito:st.ult===doDia.id&&st.dia===diaHoje(),dia:NOME_DIA[dow]};
   if(iu>=0&&st.dia===diaHoje())return {t:T[iu],feito:true};
   return {t:T[(iu+1)%T.length],feito:false};
 }
@@ -5361,9 +5369,9 @@ function perguntaPlano(){
 function cartaoMeuTreino(){
   const td=treinoDoDia();if(!td)return null;
   const t=td.t,itens=itensDoTreino(t);if(!itens.length)return null;
-  const total=minDe(itens),nome=`Treino ${t.id}: ${t.nome}`;
+  const total=minDe(itens),nome=td.dia?`${td.dia}: ${t.nome}`:`Treino ${t.id}: ${t.nome}`;
   const sec=el('section','meu-treino');sec.setAttribute('aria-labelledby','mtTit');
-  sec.innerHTML=`<div class="mt-cab"><div><span class="mini-rot">${esc(PLANO.nome||'Meu treino')}</span><h2 id="mtTit">${esc(nome)}</h2><p>${td.feito?'Feito hoje. Amanhã vem o próximo; se quiser, dá para repetir.':`${itens.length} ${itens.length===1?'exercício':'exercícios'}, ${total} minutos`}</p></div><span class="mt-letra" aria-hidden="true">${esc(t.id)}</span></div>`;
+  sec.innerHTML=`<div class="mt-cab"><div><span class="mini-rot">${esc(PLANO.nome||'Meu treino')}</span><h2 id="mtTit">${esc(nome)}</h2><p>${td.feito?(td.dia?'Feito hoje. Amanhã vem o treino do outro dia; se quiser, dá para repetir.':'Feito hoje. Amanhã vem o próximo; se quiser, dá para repetir.'):`${itens.length} ${itens.length===1?'exercício':'exercícios'}, ${total} minutos`}</p></div><span class="mt-letra${td.dia?' dia':''}" aria-hidden="true">${esc(td.dia?td.dia.slice(0,3):t.id)}</span></div>`;
   const go=el('button','mt-play');go.type='button';
   go.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>${td.feito?'Treinar de novo':'Começar'}`;
   go.setAttribute('aria-label',`${td.feito?'Treinar de novo':'Começar'} o ${nome}, ${total} minutos`);

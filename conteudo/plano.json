@@ -1,22 +1,203 @@
 {
   "nome": "Meu treino",
-  "descricao": "Coordenação: baião nos pés e os 16 padrões de acento nas mãos. Cada exercício toca parado no andamento do dia. No fim, diga como foi: se saiu limpo, o próximo treino sobe 4 BPM; o padrão só passa depois de sair limpo na meta em dois dias.",
+  "descricao": "Um treino por dia da semana, de uns 25 minutos: primeiro o que é mais difícil, depois uma revisão mais leve. Todo dia começa com flam devagar para aquecer, passa pelo rudimento difícil do dia (flam tap na segunda, quarta e sexta; rulo de 5 na terça, quinta e sábado) e pelo baião nos pés com os 16 padrões de acento, e termina revisando o que você já sabe: Rock Beats ou o bumbo lendo sobre colcheias. No domingo, dia de culto, só o aquecimento e o baião. Cada exercício toca parado no andamento do dia. No fim, diga como foi: se saiu limpo, o próximo treino sobe 4 BPM; o exercício só passa depois de sair limpo na meta em dois dias. O que você já domina, marque Já domino para pular.",
   "treinos": [
     {
       "id": "A",
-      "nome": "Baião + acentos",
+      "nome": "Flam tap, baião e Rock Beats",
+      "dias": [
+        1,
+        3,
+        5
+      ],
       "blocos": [
         {
-          "nome": "Pés",
-          "min": 6,
+          "nome": "Aquecimento: flam",
+          "min": 3,
+          "ids": [
+            "rdf-1",
+            "rdf-2"
+          ],
+          "meta": 80
+        },
+        {
+          "nome": "Difícil: flam tap",
+          "min": 5,
+          "ids": [
+            "rdf-3",
+            "rdf-4",
+            "rdf-5"
+          ],
+          "meta": 80
+        },
+        {
+          "nome": "Baião: pés",
+          "min": 3,
           "ids": [
             "cb-p1",
             "cb-p2"
           ]
         },
         {
-          "nome": "Padrão do dia",
-          "min": 18,
+          "nome": "Baião: padrão do dia",
+          "min": 8,
+          "ids": [
+            "cb-16",
+            "cb-1",
+            "cb-2",
+            "cb-3",
+            "cb-4",
+            "cb-5",
+            "cb-6",
+            "cb-7",
+            "cb-8",
+            "cb-9",
+            "cb-10",
+            "cb-11",
+            "cb-12",
+            "cb-13",
+            "cb-14",
+            "cb-15",
+            "cb-c2-6",
+            "cb-c4-10",
+            "cb-c8-12",
+            "cb-c9-14",
+            "cb-c5-13",
+            "cb-c7-11"
+          ],
+          "meta": 70
+        },
+        {
+          "nome": "Revisão: Rock Beats",
+          "min": 6,
+          "ids": [
+            "rk-1",
+            "rk-2",
+            "rk-3",
+            "rk-4",
+            "rk-5",
+            "rk-6",
+            "rk-7",
+            "rk-8",
+            "rk-9",
+            "rk-10",
+            "rk-11",
+            "rk-12",
+            "rk-13",
+            "rk-14",
+            "rk-15",
+            "rk-16"
+          ],
+          "meta": 100
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "nome": "Rulo de 5, baião e bumbo lê",
+      "dias": [
+        2,
+        4,
+        6
+      ],
+      "blocos": [
+        {
+          "nome": "Aquecimento: flam",
+          "min": 3,
+          "ids": [
+            "rdf-1",
+            "rdf-2"
+          ],
+          "meta": 80
+        },
+        {
+          "nome": "Difícil: rulo de 5 toques",
+          "min": 5,
+          "ids": [
+            "rdf-6",
+            "rdf-7",
+            "rdf-8"
+          ],
+          "meta": 70
+        },
+        {
+          "nome": "Baião: pés",
+          "min": 3,
+          "ids": [
+            "cb-p1",
+            "cb-p2"
+          ]
+        },
+        {
+          "nome": "Baião: padrão do dia",
+          "min": 8,
+          "ids": [
+            "cb-16",
+            "cb-1",
+            "cb-2",
+            "cb-3",
+            "cb-4",
+            "cb-5",
+            "cb-6",
+            "cb-7",
+            "cb-8",
+            "cb-9",
+            "cb-10",
+            "cb-11",
+            "cb-12",
+            "cb-13",
+            "cb-14",
+            "cb-15",
+            "cb-c2-6",
+            "cb-c4-10",
+            "cb-c8-12",
+            "cb-c9-14",
+            "cb-c5-13",
+            "cb-c7-11"
+          ],
+          "meta": 70
+        },
+        {
+          "nome": "Revisão: bumbo lê em colcheias",
+          "min": 6,
+          "ids": [
+            "lb-3",
+            "lb-4",
+            "lb-5",
+            "lb-6",
+            "lbe-2",
+            "lbe-3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "nome": "Flam e baião",
+      "dias": [
+        0
+      ],
+      "blocos": [
+        {
+          "nome": "Aquecimento: flam",
+          "min": 3,
+          "ids": [
+            "rdf-1",
+            "rdf-2"
+          ],
+          "meta": 80
+        },
+        {
+          "nome": "Baião: pés",
+          "min": 3,
+          "ids": [
+            "cb-p1",
+            "cb-p2"
+          ]
+        },
+        {
+          "nome": "Baião: padrão do dia",
+          "min": 8,
           "ids": [
             "cb-16",
             "cb-1",
