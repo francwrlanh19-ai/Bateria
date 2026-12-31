@@ -1514,7 +1514,7 @@ const maoEm=(ex,i)=>{
 /* Cada trilha tem uma casa por semicolcheia: x nota, X acento, g nota fantasma, . pausa */
 /* O conteúdo (categorias e grupos de exercícios) vem de conteudo/*.json, juntado em conteudo.js na montagem */
 const CONTEUDO=window.CONTEUDO||{categorias:[],grupos:[]};
-const FOLHAS=CONTEUDO.grupos.map(g=>{const {categoria,ordem,...r}=g;return Object.assign({aba:categoria},r);});
+const FOLHAS=CONTEUDO.grupos.map(g=>{const {categoria,...r}=g;return Object.assign({aba:categoria},r);});
 /* O Pad de louvor (categoria especial pad) é uma página à parte, pad.html: aparece só como linha no início, não como aba */
 const ABAS=CONTEUDO.categorias.filter(c=>c.id!=='pad').map(c=>({id:c.id,nome:c.nome}));
 /* exercício de qualquer lista pelo id, com a lista dele (as viradas buscam as levadas assim) */
@@ -3356,7 +3356,10 @@ function renderInicio(){
 }
 /* louvores com o MP3 neste aparelho */
 const comMp3=new Set();
-const meusLouvores=()=>FOLHAS.filter(l=>l.audio&&comMp3.has(l.id)).sort((a,b)=>a.titulo.localeCompare(b.titulo,'pt',{sensitivity:'base'}));
+/* ordem da lista: os adicionados por último em cima, ou por nome. Sem data guardada (ou no mesmo lote), vale a ordem em que o louvor foi feito */
+let louvorOrdem=LS.get('louvorOrdem','')==='nome'?'nome':'data',louvorData=LS.get('louvorData',{})||{};
+const porTitulo=(a,b)=>a.titulo.localeCompare(b.titulo,'pt',{sensitivity:'base'});
+const meusLouvores=()=>FOLHAS.filter(l=>l.audio&&comMp3.has(l.id)).sort((a,b)=>louvorOrdem==='nome'?porTitulo(a,b):(louvorData[b.id]||0)-(louvorData[a.id]||0)||(b.ordem||0)-(a.ordem||0)||porTitulo(a,b));
 const nomeParte=n=>String(n).replace(/\s*\(conferir\)/i,'');
 /* página do louvor: todas as partes, na ordem da música */
 function renderLouvor(){
@@ -3387,7 +3390,7 @@ async function tiraLouvor(id){
   if(eng)parar();
   const b=await moBanco();
   await new Promise((ok,er)=>{const t=b.transaction('mp3','readwrite'),o=t.objectStore('mp3');[id,'info:'+id,'timbre:'+id,'louvor:'+id].forEach(k=>o.delete(k));t.oncomplete=ok;t.onerror=()=>er(t.error);});b.close();
-  comMp3.delete(id);delete kitsMus[id];if(moDe===id){moDe=null;moIdx=null;moEst='';moCache.clear();}
+  comMp3.delete(id);delete louvorData[id];LS.set('louvorData',louvorData);delete kitsMus[id];if(moDe===id){moDe=null;moIdx=null;moEst='';moCache.clear();}
   const i=FOLHAS.findIndex(l=>l.id===id&&l.pacote);
   if(i>=0){FOLHAS.splice(i,1);const k=REP.findIndex(m=>m.id===id);if(k>=0)REP.splice(k,1);if(sel.lista===id)escolhe(FOLHAS[0].id,0);}
   avisoRep='';
@@ -4456,7 +4459,7 @@ async function moUsa(id,f,info){
     moIdx=R.X;moDesl=R.desl;moVs=R.vs;moEst='ok';renderMusOuve();return R;
   }catch(e){if(eu===moUsa.vez){moEst='erro';moErro=e.message||'Não consegui abrir este arquivo.';renderMusOuve();}return null;}
 }
-async function moSalva(id,R){try{comMp3.add(id);await moGrava(id,new Blob([R.ab],{type:'audio/mpeg'}));await moGrava('info:'+id,{desl:R.desl,vs:R.vs});return true;}catch(e){comMp3.delete(id);return false;}}
+async function moSalva(id,R,quando){try{comMp3.add(id);await moGrava(id,new Blob([R.ab],{type:'audio/mpeg'}));await moGrava('info:'+id,{desl:R.desl,vs:R.vs});if(quando){louvorData[id]=quando;LS.set('louvorData',louvorData);}return true;}catch(e){comMp3.delete(id);return false;}}
 /* quadros do MP3: a posição de cada um no arquivo, para decodificar só o pedaço da parte (a música inteira não cabe na memória do celular) */
 function indexaMp3(u){
   let p=0,n=0,sr=0,atraso=0;const off=[];
@@ -4809,7 +4812,7 @@ async function enviaPacote(id,diz){
 }
 let louvorAberto='';const louvoresNovos=new Set();
 async function recebeArquivos(fs){
-  const ok=[],nao=[],pac=[];let tim=0;louvorAberto='';
+  const ok=[],nao=[],pac=[],agora=Date.now();let tim=0;louvorAberto='';
   for(const f of fs){
     if(/json/i.test(f.type)||/\.json(\.txt)?$/i.test(f.name)){const n=await guardaTimbres(f).catch(()=>0);if(n)tim=n;else nao.push(f.name);continue;}
     try{
@@ -4818,7 +4821,7 @@ async function recebeArquivos(fs){
       if(!l){const F=await batidas(X),q=musicaDoArquivo(f.name),t=FOLHAS.filter(x=>x.marca).map(x=>({x,e:encaixa(F,x,X)})).filter(o=>o.e).sort((a,b)=>b.e.nota-a.e.nota);
         const o=(q&&t.find(o=>o.x.id===q.id))||t[0];if(o){l=o.x;R={X,ab,desl:o.e.desl,vs:false};}}
       if(!l){nao.push(`${f.name} (${moTempo(X.dur)})`);continue;}
-      if(await moSalva(l.id,R)){if(moDe===l.id){if(eng)parar();moDe=null;}louvorAberto=l.id;louvoresNovos.add(l.id);(P&&P.grupo.id===l.id?pac:ok).push(l.titulo);}else nao.push(`${f.name} (sem espaço no navegador)`);
+      if(await moSalva(l.id,R,agora)){if(moDe===l.id){if(eng)parar();moDe=null;}louvorAberto=l.id;louvoresNovos.add(l.id);(P&&P.grupo.id===l.id?pac:ok).push(l.titulo);}else nao.push(`${f.name} (sem espaço no navegador)`);
     }catch(e){nao.push(`${f.name} (não consegui ler; baixe para o celular antes)`);}
   }
   const p=[];
@@ -5046,6 +5049,14 @@ function renderRepertorio(box){
   const ms=meusLouvores(),sec=el('section','louvores');
   sec.innerHTML=`<h3>Meus louvores${ms.length?` <span>${ms.length}</span>`:''}</h3>`;
   if(ms.length){
+    if(ms.length>1){
+      const fo=el('div','filtros');fo.setAttribute('role','group');fo.setAttribute('aria-label','Ordem dos louvores');
+      [['data','Mais recentes'],['nome','Por nome']].forEach(([v,t])=>{
+        const b=el('button','filtro');b.type='button';b.textContent=t;b.dataset.ordem=v;b.setAttribute('aria-pressed',louvorOrdem===v?'true':'false');
+        b.addEventListener('click',()=>{if(louvorOrdem===v)return;louvorOrdem=v;LS.set('louvorOrdem',v);renderColecao();const n=$(`[data-ordem="${v}"]`);if(n)n.focus({preventScroll:true});});fo.append(b);
+      });
+      sec.append(fo);
+    }
     const ul=el('ul');
     ms.forEach(l=>{
       const m=REP.find(x=>x.id===l.id)||{},li=el('li'),b=el('button','louvor');b.type='button';
